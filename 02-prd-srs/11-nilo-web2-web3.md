@@ -1,202 +1,200 @@
-# 11. Platform NILO Web2/Web3 (termasuk HERO)
+# 11. NILO Web2/Web3 platform (including HERO)
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](11-nilo-web2-web3.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Company profile website that combines a normal website with Web3 features. Requirements document in Indonesian.
+The NILO website introduces the company to prospective clients and provides a separate Web3 layer. The public part comes first.
 
-Situs NILO memperkenalkan perusahaan kepada calon klien dan menyediakan lapisan Web3 yang terpisah. Bagian publik dikerjakan lebih dulu.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian, sedang dikerjakan |
-| Tahap | Prototipe atau aplikasi |
-| Isi | 37 kebutuhan fungsional, 8 nonfungsional, 8 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly, in progress |
+| Stage | Prototype or application |
+| Details | 37 functional and 8 non-functional requirements, 8 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** SRS, prototipe interaktif, dan situs yang pernah tayang pada November 2026. Pengujian web dan pengembangan Web3 masih berjalan.
-- **Belum:** Fitur on-chain yang terverifikasi dan audit keamanan.
-- **Kenapa:** Situs melayani pengunjung lebih dulu; fitur Web3 menyusul setelah diuji.
+- **Done:** SRS, an interactive prototype, and a website that went live in November 2026. Web testing and Web3 development are still in progress.
+- **Not done:** Verified on-chain features and a security audit.
+- **Why:** The website serves visitors first; Web3 features follow after testing.
 - **To do:**
-  - [ ] Selesaikan perbaikan situs
-  - [ ] Jalankan dan catat uji pada situs asli
-  - [ ] Pakai jaringan uji sampai diaudit
+  - [ ] Finish website fixes
+  - [ ] Run and record tests on the real website
+  - [ ] Keep Web3 on a test network until audited
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Calon klien belum punya tempat memeriksa profil dan layanan.
-- Pengunjung awam bingung dengan istilah Web3.
+- Prospective clients have nowhere to check the company profile and services.
+- Everyday visitors are confused by Web3 terms.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Situs dipercaya | Produk yang belum ada diberi label "Segera" |
-| Situs cepat | Halaman di bawah 2 detik |
-| Web3 aman | Tidak ada fitur dana sebelum audit dan kajian hukum |
+| A website people trust | Products that do not exist yet are labeled "Coming soon" |
+| A fast website | Pages load in under 2 seconds |
+| Safe Web3 | No features that handle funds before an audit and legal review |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pengunjung | Paham layanan | Beranda, layanan, kontak |
-| Calon klien | Menghubungi | Formulir kontak |
-| Pengguna dompet kripto | Masuk tanpa kata sandi | Koneksi dompet |
-| Admin | Memperbarui isi | CMS |
+| Visitor | Understand the services | Home, services, contact |
+| Prospective client | Get in touch | Contact form |
+| Crypto wallet user | Log in without a password | Wallet connection |
+| Admin | Update content | CMS |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** beranda, tentang, layanan, blog, kontak, dan pratinjau koneksi dompet.
+- **First version:** home, about, services, blog, contact, and a preview of wallet connection.
 
-### Aturan bisnis
+### Business rules
 
-1. Situs tidak menyimpan kunci pribadi pengguna.
-2. Semua transaksi dikonfirmasi pengguna di dompetnya.
-3. Kontrak pintar diaudit sebelum jaringan utama.
-4. Identitas visual dibuat sendiri; situs lain hanya acuan pola fungsi.
+1. The website does not store users' private keys.
+2. Users confirm every transaction in their wallet.
+3. Smart contracts are audited before mainnet.
+4. The visual identity is our own; other websites are only references for how features work.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Web React dan TypeScript, API Node.js, PostgreSQL, dan CMS. Lapisan Web3 terpisah dan memakai jaringan uji.
+A React and TypeScript web app, Node.js API, PostgreSQL, and CMS. The Web3 layer is separate and uses a test network.
 
-### Alur utama
+### Main flow
 
-1. Pengunjung membuka beranda dan layanan.
-2. Pengunjung mengirim formulir kontak.
-3. Pengguna Web3 menghubungkan dompet dan menandatangani pesan masuk.
-4. Bila jaringan salah, sistem menawarkan pindah jaringan.
-5. Dompet terputus, halaman publik tetap berfungsi.
+1. A visitor opens the home and services pages.
+2. The visitor sends the contact form.
+3. A Web3 user connects a wallet and signs a login message.
+4. If the network is wrong, the system offers to switch.
+5. If the wallet disconnects, public pages still work.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini. Tanda – berarti prioritas belum ditetapkan.
+Priority: M must have, S should have, C could follow later, W will not be done in this version. A dash (–) means the priority is not set yet.
 
-#### Situs NILO v1.0
+#### NILO website v1.0
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-001 | Tombol Connect Wallet: Tombol "Connect Wallet" muncul di navbar kanan atas; Klik tombol → muncul modal RainbowKit dengan pilihan wallet; Support wallet: MetaMask, Coinbase Wallet, WalletConnect | – |
-| FR-002 | SIWE (Sign-In With Ethereum): Setelah wallet connect, user diminta tanda tangan pesan di wallet mereka; Ini seperti "verifikasi bahwa kamu memang pemilik wallet ini"; Server generate nonce (kode acak sekali pakai, expired 10 menit) | – |
-| FR-003 | Network Switching: Jika user di jaringan salah (Ethereum mainnet, Polygon, dll); Muncul banner: "Kamu perlu pindah ke Base L2 untuk fitur ini"; Tombol "Switch Network" → auto-switch via Wagmi | – |
-| FR-004 | Disamarkan: rincian internal perusahaan | – |
-| FR-005 | Disamarkan: rincian internal perusahaan | – |
-| FR-006 | Disamarkan: rincian internal perusahaan | – |
-| FR-007 | Disamarkan: rincian internal perusahaan | – |
-| FR-008 | Disamarkan: rincian internal perusahaan | – |
-| FR-009 | Disamarkan: rincian internal perusahaan | – |
-| FR-010 | Disamarkan: rincian internal perusahaan | – |
-| FR-011 | Disamarkan: rincian internal perusahaan | – |
-| FR-012 | Disamarkan: rincian internal perusahaan | – |
-| FR-013 | Disamarkan: rincian internal perusahaan | – |
-| FR-014 | Disamarkan: rincian internal perusahaan | – |
-| FR-015 | Disamarkan: rincian internal perusahaan | – |
-| FR-016 | Disamarkan: rincian internal perusahaan | – |
-| FR-017 | Disamarkan: rincian internal perusahaan | – |
-| FR-018 | Homepage: Hero section: animasi headline + tagline + tombol CTA; Counter real-time: total proyek, klien, TVL pool (data dari on-chain); Preview layanan (3-4 kartu layanan unggulan) | – |
-| FR-019 | Halaman Tentang Kami: Profil perusahaan, nilai-nilai, dan cerita founding; Profil tim dengan foto, nama, role, dan link sosial; Timeline pencapaian perusahaan (dikelola via CMS) | – |
-| FR-020 | Disamarkan: rincian internal perusahaan | – |
-| FR-021 | Blog & Insights: Artikel dikelola via Sanity.io CMS (antarmuka ramah newbie); Kategori: Tech, Web3, AI, Workflow, Case Study; Fitur: search, filter kategori, estimasi waktu baca, penulis | – |
-| FR-022 | Halaman Kontak: Form Web2 standar: nama, email, pesan, budget; Alternatif: tombol "Ajukan On-Chain" untuk wallet user (redirect ke NILO Request); Link sosial: GitHub, LinkedIn, Twitter/X, Discord, Telegram | – |
+| FR-001 | Connect Wallet button: shown at the top right of the navbar; clicking it opens a RainbowKit window with wallet choices; supported wallets are MetaMask, Coinbase Wallet, and WalletConnect | – |
+| FR-002 | SIWE (Sign-In With Ethereum): after connecting, users sign a message in their wallet to show that they own it; the server generates a nonce (a one-time random code that expires in 10 minutes) | – |
+| FR-003 | Network switching: if the user is on the wrong network (such as Ethereum mainnet or Polygon), a banner says "You need to switch to Base L2 for this feature"; the "Switch Network" button switches automatically through Wagmi | – |
+| FR-004 | Masked: internal company details | – |
+| FR-005 | Masked: internal company details | – |
+| FR-006 | Masked: internal company details | – |
+| FR-007 | Masked: internal company details | – |
+| FR-008 | Masked: internal company details | – |
+| FR-009 | Masked: internal company details | – |
+| FR-010 | Masked: internal company details | – |
+| FR-011 | Masked: internal company details | – |
+| FR-012 | Masked: internal company details | – |
+| FR-013 | Masked: internal company details | – |
+| FR-014 | Masked: internal company details | – |
+| FR-015 | Masked: internal company details | – |
+| FR-016 | Masked: internal company details | – |
+| FR-017 | Masked: internal company details | – |
+| FR-018 | Homepage: hero section with an animated headline, tagline, and call-to-action button; real-time counters for total projects, clients, and pool TVL (on-chain data); preview of 3–4 key services | – |
+| FR-019 | About page: company profile, values, and founding story; team profile with photo, name, role, and social links; timeline of company milestones (managed in the CMS) | – |
+| FR-020 | Masked: internal company details | – |
+| FR-021 | Blog & Insights: articles managed in Sanity.io CMS (beginner-friendly interface); categories: Tech, Web3, AI, Workflow, Case Study; search, category filter, estimated reading time, and author | – |
+| FR-022 | Contact page: standard Web2 form with name, email, message, and budget; a "Submit On-Chain" button for wallet users (redirects to NILO Request); social links to GitHub, LinkedIn, Twitter/X, Discord, and Telegram | – |
 
-#### Pengembangan Web3 lanjutan
+#### Advanced Web3 development
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-W3-01 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-02 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-03 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-04 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-05 | Disamarkan: rincian internal perusahaan | S |
-| FR-W3-06 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-07 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-08 | Disamarkan: rincian internal perusahaan | S |
-| FR-W3-09 | Disamarkan: rincian internal perusahaan | S |
-| FR-W3-10 | Disamarkan: rincian internal perusahaan | S |
-| FR-W3-11 | Disamarkan: rincian internal perusahaan | M |
-| FR-W3-12 | Disamarkan: rincian internal perusahaan | S |
+| FR-W3-01 | Masked: internal company details | M |
+| FR-W3-02 | Masked: internal company details | M |
+| FR-W3-03 | Masked: internal company details | M |
+| FR-W3-04 | Masked: internal company details | M |
+| FR-W3-05 | Masked: internal company details | S |
+| FR-W3-06 | Masked: internal company details | M |
+| FR-W3-07 | Masked: internal company details | M |
+| FR-W3-08 | Masked: internal company details | S |
+| FR-W3-09 | Masked: internal company details | S |
+| FR-W3-10 | Masked: internal company details | S |
+| FR-W3-11 | Masked: internal company details | M |
+| FR-W3-12 | Masked: internal company details | S |
 
-#### Halaman perusahaan dan bantuan
+#### Company and help pages
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-W2-01 | Halaman Company (About, Careers, Blog, Brand Assets) dikelola lewat CMS headless agar non-engineer dapat update konten | S |
-| FR-W2-02 | Help Center mendukung pencarian full-text dan kategori artikel | S |
-| FR-W2-03 | Bug Bounty page terhubung ke form submission terenkripsi/tervalidasi anti-spam | C |
+| FR-W2-01 | Company pages (About, Careers, Blog, Brand Assets) are managed in a headless CMS so that non-engineers can update content | S |
+| FR-W2-02 | The Help Center supports full-text search and article categories | S |
+| FR-W2-03 | The Bug Bounty page links to an encrypted, spam-protected submission form | C |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Kinerja | Halaman di bawah 2 detik; API di bawah 200 ms untuk 95% permintaan |
-| NFR-02 | Ketersediaan | 99,9% untuk halaman publik |
-| NFR-03 | Kapasitas | 1.000 pengguna bersamaan |
-| NFR-04 | Keamanan | Kode masuk sekali pakai 10 menit, batas permintaan, validasi masukan |
-| NFR-05 | Kontrak pintar | Audit, jeda darurat, dan persetujuan banyak pihak |
-| NFR-06 | Keandalan jaringan | Minimal dua penyedia RPC dengan pengalihan otomatis |
-| NFR-07 | Transparansi | Semua biaya tampil sebelum konfirmasi |
-| NFR-08 | Pemeliharaan | Cakupan uji minimal 80% kontrak dan 70% komponen |
+| NFR-01 | Performance | Pages in under 2 seconds; API in under 200 ms for 95% of requests |
+| NFR-02 | Availability | 99.9% for public pages |
+| NFR-03 | Capacity | 1,000 users at the same time |
+| NFR-04 | Security | One-time login code valid for 10 minutes, request limits, input validation |
+| NFR-05 | Smart contracts | Audit, emergency pause, and multi-party approval |
+| NFR-06 | Network reliability | At least two RPC providers with automatic failover |
+| NFR-07 | Transparency | All fees are shown before confirmation |
+| NFR-08 | Maintainability | Test coverage of at least 80% for contracts and 70% for components |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Halaman, Artikel, Tim | isi dan status terbit |
-| KontakMasuk | nama, email, kebutuhan |
-| WalletSession | alamat, jaringan, masa berlaku |
-| ServiceRequest, Badge | status dan bukti kerja |
+| Page, Article, Team | content and publishing status |
+| ContactMessage | name, email, need |
+| WalletSession | address, network, validity period |
+| ServiceRequest, Badge | status and proof of work |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Buka semua halaman publik tanpa dompet | Tampil lengkap di ponsel dan desktop |
-| UAT-02 | Kirim formulir kontak kosong | Ditolak dengan pesan jelas |
-| UAT-03 | Hubungkan dompet di jaringan salah | Muncul tawaran pindah jaringan |
-| UAT-04 | Pakai ulang kode masuk yang sudah terpakai | Ditolak |
-| UAT-05 | Putuskan dompet | Kembali ke tampilan publik tanpa galat |
-| UAT-06 | Periksa daftar produk | Produk belum ada berlabel "Segera" |
-| UAT-07 | Disamarkan: rincian internal perusahaan | Disamarkan: rincian internal perusahaan |
-| UAT-08 | Satu penyedia RPC mati | Data tetap terbaca lewat penyedia kedua |
+| UAT-01 | Open all public pages without a wallet | They display fully on phone and desktop |
+| UAT-02 | Send an empty contact form | Rejected with a clear message |
+| UAT-03 | Connect a wallet on the wrong network | An offer to switch networks appears |
+| UAT-04 | Reuse a login code that has been used | Rejected |
+| UAT-05 | Disconnect the wallet | The public view returns without errors |
+| UAT-06 | Check the product list | Products that do not exist yet are labeled "Coming soon" |
+| UAT-07 | Masked: internal company details | Masked: internal company details |
+| UAT-08 | One RPC provider goes down | Data can still be read through the second provider |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Klien butuh profil | FR-018 sampai FR-022 | UAT-01, UAT-02 |
-| Awam bingung Web3 | FR-001, FR-003 | UAT-03, UAT-05 |
+| Clients need a profile | FR-018 to FR-022 | UAT-01, UAT-02 |
+| Everyday visitors find Web3 confusing | FR-001, FR-003 | UAT-03, UAT-05 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| 1. Situs publik | Semua halaman Web2 |
-| 2. Dompet | Koneksi dan masuk di jaringan uji |
-| 3. Fitur dana | Hanya bila dibutuhkan |
-| 4. Jaringan utama | Rilis terbatas |
+| 1. Public website | All Web2 pages |
+| 2. Wallet | Connection and login on a test network |
+| 3. Features that handle funds | Only if needed |
+| 4. Mainnet | Limited release |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Celah kontrak pintar | Dana hilang | Audit dan jeda darurat |
-| Tim pemula butuh waktu lebih lama | Jadwal mundur | Modul kecil dan pustaka teruji |
+| Smart contract vulnerability | Lost funds | Audit and emergency pause |
+| A beginner team needs more time | The schedule slips | Small modules and tested libraries |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| Web2 didahulukan | Lebih dekat dengan kebutuhan calon klien |
+| Web2 comes first | It is closer to what prospective clients need |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat. Sebanyak 27 kebutuhan disamarkan.
+Prices, capital, partner names, permits, security details, and source code are not included. 27 requirements are masked.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

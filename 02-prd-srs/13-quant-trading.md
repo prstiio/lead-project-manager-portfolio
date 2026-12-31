@@ -1,142 +1,140 @@
 # 13. Quant Trading
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](13-quant-trading.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Study of rule-based trading, from data to backtesting. Requirements document in Indonesian.
+Study of rule-based trading, from data to backtesting.
 
-Belajar trading berbasis aturan, dari data sampai backtest.
+**Note:** this is an early draft written on 31 December 2026. It has not been checked with prospective users.
 
-**Catatan:** ini draf awal yang ditulis 31 Desember 2026. Isinya belum diperiksa bersama calon pengguna.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | Draf awal PRD dan SRS |
-| Hasil sejauh ini | Tahap belajar |
-| Tahap | Kajian atau konsep |
-| Isi | 8 kebutuhan fungsional, 4 nonfungsional, 4 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Early PRD and SRS draft |
+| Result so far | Learning |
+| Stage | Study or concept |
+| Details | 8 functional and 4 non-functional requirements, 4 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Rencana belajar, catatan materi, dan latihan backtest.
-- **Belum:** Strategi yang terbukti pada data baru dan hasil nyata yang terverifikasi.
-- **Kenapa:** Ini pembelajaran jangka panjang, bukan sumber pendapatan saat ini.
+- **Done:** Study plan, learning notes, and backtesting practice.
+- **Not done:** A strategy proven on new data, and verified live results.
+- **Why:** It is a long-term study, not a source of income today.
 - **To do:**
-  - [ ] Uji satu strategi beserta biayanya
-  - [ ] Periksa pada data yang belum pernah dipakai
-  - [ ] Simulasi tanpa uang nyata selama tiga bulan
+  - [ ] Test one strategy with costs included
+  - [ ] Check it on unseen data
+  - [ ] Paper trade for three months
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Ide trading sering dinilai dari perasaan, bukan data.
-- Hasil uji masa lalu mudah terlihat bagus karena terlalu disesuaikan.
+- Trading ideas are often judged by feeling, not data.
+- Past test results easily look good because they are fitted too closely to old data.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Pengujian bisa diulang | Data dan aturan yang sama memberi hasil yang sama |
-| Hasil jujur | Biaya, kerugian terbesar, dan data baru selalu dilaporkan |
-| Belajar tanpa risiko uang | Simulasi berjalan sebelum uang nyata |
+| Tests can be repeated | The same data and rules give the same results |
+| Honest results | Costs, the largest loss, and results on new data are always reported |
+| Learn without risking money | Simulation runs before real money |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Saya sebagai pembelajar | Memahami apakah aturan bekerja | Laporan uji |
-| Rekan tim | Memeriksa ulang hasil | Data dan pengaturan yang sama |
+| Me as a learner | Understand whether a rule works | Test report |
+| Teammate | Recheck results | The same data and settings |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** data harga, aturan strategi, uji data masa lalu, laporan risiko, dan simulasi.
-- **Belum termasuk:** mengelola uang orang lain, menjual sinyal, dan transaksi nyata otomatis.
+- **First version:** price data, strategy rules, backtesting, risk reports, and simulation.
+- **Not included yet:** managing other people's money, selling signals, and automatic real trades.
 
-### Aturan bisnis
+### Business rules
 
-1. Strategi hanya memakai data yang sudah tersedia pada waktu itu.
-2. Biaya transaksi selalu dihitung.
-3. Sebagian data disimpan khusus untuk uji akhir.
-4. Hasil simulasi tidak disebut sebagai keuntungan nyata.
+1. A strategy uses only data that was available at that time.
+2. Transaction costs are always included.
+3. Part of the data is kept only for the final test.
+4. Simulation results are not described as real profit.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Program Python membaca data harga, menjalankan strategi, menerapkan batas risiko, lalu menulis laporan. Setiap pengujian menyimpan data dan pengaturannya.
+A Python program reads price data, runs a strategy, applies risk limits, then writes a report. Every test stores its data and settings.
 
-### Alur utama
+### Main flow
 
-1. Data diambil dan diperiksa.
-2. Aturan strategi ditulis sebelum pengujian.
-3. Strategi diuji pada data masa lalu.
-4. Hasil diperiksa pada data yang belum dipakai.
-5. Strategi yang lolos masuk simulasi.
+1. Data is collected and checked.
+2. Strategy rules are written before testing.
+3. The strategy is tested on past data.
+4. Results are checked on unused data.
+5. A strategy that passes moves to simulation.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Kebutuhan utama
+#### Main requirements
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Sistem mengimpor dan memeriksa data harga | M |
-| FR-02 | Pengguna menetapkan aturan masuk, keluar, dan ukuran posisi | M |
-| FR-03 | Sistem menghitung biaya dan selisih harga | M |
-| FR-04 | Sistem menjalankan uji data masa lalu | M |
-| FR-05 | Sistem memisahkan data latihan dan data uji | M |
-| FR-06 | Laporan memuat hasil, kerugian terbesar, dan jumlah transaksi | M |
-| FR-07 | Sistem menghentikan simulasi saat batas kerugian tercapai | S |
-| FR-08 | Pengguna membandingkan beberapa strategi | C |
+| FR-01 | The system imports and checks price data | M |
+| FR-02 | The user sets rules for entry, exit, and position size | M |
+| FR-03 | The system calculates costs and price differences | M |
+| FR-04 | The system runs a backtest | M |
+| FR-05 | The system separates training data from test data | M |
+| FR-06 | The report includes results, the largest loss, and the number of trades | M |
+| FR-07 | The system stops the simulation when the loss limit is reached | S |
+| FR-08 | The user compares several strategies | C |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Pengulangan | Pengujian yang sama memberi hasil yang sama |
-| NFR-02 | Ketepatan | Data kosong atau ganda dilaporkan |
-| NFR-03 | Keamanan | Kunci akun tidak disimpan di repositori |
-| NFR-04 | Kejelasan | Laporan membedakan uji, simulasi, dan hasil nyata |
+| NFR-01 | Repeatability | The same test gives the same result |
+| NFR-02 | Accuracy | Missing or duplicate data is reported |
+| NFR-03 | Security | Account keys are not stored in the repository |
+| NFR-04 | Clarity | The report separates tests, simulations, and real results |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Harga | aset, waktu, buka, tertinggi, terendah, tutup |
-| Strategi | aturan, versi, pengaturan |
-| Transaksi simulasi | waktu, arah, ukuran, biaya |
-| Laporan | hasil, risiko, periode data |
+| Price | asset, time, open, high, low, close |
+| Strategy | rules, version, settings |
+| Simulated trade | time, direction, size, cost |
+| Reports | results, risk, data period |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Pengujian yang sama dijalankan dua kali | Hasil identik |
-| UAT-02 | Data memiliki tanggal kosong | Peringatan muncul sebelum pengujian |
-| UAT-03 | Biaya transaksi dinaikkan | Hasil bersih turun |
-| UAT-04 | Batas kerugian tercapai | Simulasi berhenti |
+| UAT-01 | The same test is run twice | Identical results |
+| UAT-02 | The data has missing dates | A warning appears before the test |
+| UAT-03 | Transaction costs are raised | Net results fall |
+| UAT-04 | The loss limit is reached | The simulation stops |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Penilaian memakai perasaan | FR-02, FR-04 | UAT-01 |
-| Hasil terlalu bagus | FR-05, FR-06 | UAT-01 |
-| Biaya diabaikan | FR-03 | UAT-03 |
+| Judging by feeling | FR-02, FR-04 | UAT-01 |
+| Results look too good | FR-05, FR-06 | UAT-01 |
+| Costs are ignored | FR-03 | UAT-03 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Strategi hanya cocok dengan data lama | Kesimpulan salah | Uji pada data baru |
-| Terburu-buru memakai uang nyata | Kerugian | Simulasi minimal tiga bulan |
+| A strategy fits only old data | Wrong conclusion | Test on new data |
+| Using real money too soon | Losses | Simulate for at least three months |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf ini disusun dengan bantuan AI dan masih perlu saya tinjau.
+This draft was prepared with AI help and still needs my review.

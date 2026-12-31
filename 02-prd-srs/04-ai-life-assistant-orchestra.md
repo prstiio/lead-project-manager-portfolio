@@ -1,337 +1,335 @@
 # 04. AI Life Assistant Orchestra
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](04-ai-life-assistant-orchestra.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Assistant for planning, habits, and regular self-review. Requirements document in Indonesian.
+This app brings together schedules, habits, and reviews across six sides of health. Scores follow fixed rules, while AI only explains and suggests.
 
-Aplikasi ini menyatukan agenda, kebiasaan, dan evaluasi untuk enam sisi kesehatan. Skor dihitung dengan aturan tetap, sedangkan AI hanya menjelaskan dan mengusulkan.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian |
-| Tahap | Prototipe atau aplikasi |
-| Isi | 86 kebutuhan fungsional, 10 nonfungsional, 21 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly |
+| Stage | Prototype or application |
+| Details | 86 functional and 10 non-functional requirements, 21 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** SRS (86 kebutuhan fungsional, 21 skenario uji), prototipe web, dan uji otomatis yang tercatat lulus pada Desember 2026.
-- **Belum:** Rilis umum dan pengguna nyata.
-- **Kenapa:** Rilis umum menunggu produk digital yang lebih sederhana terbukti diminati.
+- **Done:** SRS (86 functional requirements, 21 test scenarios), a web prototype, and automated tests recorded as passing in December 2026.
+- **Not done:** Public release and real users.
+- **Why:** Public work waits until a simpler digital product proves demand.
 - **To do:**
-  - [ ] Selesaikan uji terima
-  - [ ] Coba dengan kelompok kecil
-  - [ ] Putuskan setelah hasil penjualan produk pertama
+  - [ ] Finish acceptance tests
+  - [ ] Try it with a small group
+  - [ ] Decide after the first product's sales result
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Jadwal, olahraga, ibadah, dan target tersebar di banyak aplikasi.
-- Aplikasi kebiasaan mencatat centang tetapi tidak menunjukkan dampaknya.
-- Target sering dibuat tanpa melihat waktu dan energi yang tersedia.
+- Schedules, exercise, worship, and goals are spread across many apps.
+- Habit apps record ticks but do not show the effect.
+- Goals are often set without looking at available time and energy.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Orang bertahan memakai | Minimal 8 dari 20 peserta beta aktif di minggu keempat |
-| Ringan dipakai | Cek harian maksimal 30 detik |
+| People keep using it | At least 8 of 20 beta participants are active in week four |
+| Light to use | The daily check takes at most 30 seconds |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pekerja produktif | Fokus tanpa kelelahan | Agenda dan mode kerja |
-| Atlet amatir religius | Latihan, ibadah, kerja selaras | Agenda mengikuti waktu ibadah |
-| Pelajar persiapan tes | Jalur belajar dan ujian | Paket keterampilan |
-| Pencari makna | Kebiasaan reflektif | Rencana hidup dan refleksi |
+| Busy professional | Focus without exhaustion | Schedule and work mode |
+| Religious amateur athlete | Training, worship, and work in balance | A schedule that follows prayer times |
+| Student preparing for a test | Study and exam path | Skill packs |
+| Person looking for meaning | Reflective habits | Life plan and reflection |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** akun, rencana hidup, kebiasaan, agenda, pengingat dalam aplikasi, evaluasi, dan profil ideal di web.
-- **Belum termasuk:** aplikasi ponsel, desktop, pasar paket keterampilan, dan data Strava untuk AI.
+- **First version:** accounts, life plan, habits, schedule, in-app reminders, reviews, and an ideal profile on the web.
+- **Not included yet:** phone app, desktop app, skill pack marketplace, and Strava data for AI.
 
-### Aturan bisnis
+### Business rules
 
-1. Setiap kebiasaan wajib punya dugaan dampak yang bisa diukur.
-2. Bolos dua kali berturut-turut memicu versi minimum, bukan mengulang dari awal.
-3. Pada mode bertahan, tantangan baru dibekukan.
-4. Dampak tidak ditampilkan sebelum ada 14 hari data.
-5. Aplikasi tidak memberi diagnosis medis atau putusan hukum agama.
-6. Perubahan program menunggu persetujuan pengguna, kecuali penurunan beban saat mode bertahan.
+1. Every habit must have an expected effect that can be measured.
+2. Missing a habit twice in a row triggers the minimum version, not a restart.
+3. In survival mode, new challenges are frozen.
+4. Effects are not shown until there are 14 days of data.
+5. The app does not give medical diagnoses or religious rulings.
+6. Program changes wait for the user's approval, except for a lighter load in survival mode.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-SRS mengusulkan web React, layanan NestJS dan FastAPI, serta PostgreSQL. Prototipe yang berjalan memakai FastAPI dan React. Mesin skor, mode, dampak, dan keputusan terpisah dari model bahasa agar hasilnya bisa diperiksa.
+The SRS proposes a React web app, NestJS and FastAPI services, and PostgreSQL. The working prototype uses FastAPI and React. The scoring, mode, effect, and decision engines are separate from the language model so that results can be checked.
 
-### Alur utama
+### Main flow
 
-1. Asesmen awal enam pilar.
-2. Pengguna menulis visi dan sasaran.
-3. Kebiasaan dan agenda dibuat dengan versi minimum.
-4. Pengguna mencatat harian.
-5. Sistem mengevaluasi mingguan dan mengusulkan lanjut, kecilkan, atau uji ulang.
+1. First assessment of the six pillars.
+2. The user writes a vision and goals.
+3. Habits and schedules are created with a minimum version.
+4. The user records progress every day.
+5. The system reviews weekly and suggests continuing, reducing, or retesting.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini. Tanda – berarti prioritas belum ditetapkan.
+Priority: M must have, S should have, C could follow later, W will not be done in this version. A dash (–) means the priority is not set yet.
 
-#### Metode dan asesmen
+#### Method and assessment
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-MTH-01 | Sistem menjalankan siklus RESET-6 sebagai workflow bertahap dengan status per langkah (R, E, S, E, T) yang terlihat di layar "Perjalanan Saya". | M |
-| FR-MTH-02 | Holistic Check onboarding: 6 butir inti (0–10 per pilar) + butir lanjutan opsional per pilar; selesai ≤ 5 menit. | M |
-| FR-MTH-03 | Baseline 14 hari: sistem mengumpulkan data perangkat dan check-in sebelum menetapkan target hasil, sambil menjalankan tahap Uji kebiasaan. | M |
-| FR-MTH-04 | Disamarkan: rincian internal perusahaan | M |
-| FR-MTH-05 | Sistem mengidentifikasi pilar pengungkit (skor terendah atau paling berpengaruh pada pilar lain menurut data) dan menyarankannya sebagai prioritas. | S |
-| FR-MTH-06 | Instrumen berkala: WHO-5 (2 mingguan), PSS-10 (bulanan, cek lisensi), UCLA-3 (bulanan), SRBAI (per blok per habit), indeks flourishing (kuartalan). | S |
-| FR-MTH-07 | Kuesioner "pola otomatis lama" (adaptasi Dispenza): pengguna menandai pikiran, emosi, dan perilaku lama yang ingin ditinggalkan; dipakai di refleksi malam. | C |
+| FR-MTH-01 | The system runs the RESET-6 cycle as a step-by-step workflow, with the status of each step (R, E, S, E, T) shown on the "My Journey" screen. | M |
+| FR-MTH-02 | Holistic Check at onboarding: 6 core items (0–10 per pillar) plus optional follow-up items per pillar; done in ≤ 5 minutes. | M |
+| FR-MTH-03 | 14-day baseline: the system collects device data and check-ins before setting outcome targets, while the habit Trial stage runs. | M |
+| FR-MTH-04 | Masked: internal company details | M |
+| FR-MTH-05 | The system identifies the lever pillar (the lowest score, or the one that most affects other pillars in the data) and suggests it as a priority. | S |
+| FR-MTH-06 | Regular instruments: WHO-5 (every 2 weeks), PSS-10 (monthly, license check needed), UCLA-3 (monthly), SRBAI (per block per habit), and a flourishing index (quarterly). | S |
+| FR-MTH-07 | "Old automatic patterns" questionnaire (adapted from Dispenza): users mark old thoughts, emotions, and behaviors they want to leave behind; used in the evening reflection. | C |
 
-#### Rencana hidup
+#### Life plan
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-BLP-01 | Pengguna menulis dan mengedit visi, misi, nilai, dan tujuan hidup secara bebas, per pilar dan keseluruhan. | M |
-| FR-BLP-02 | Tujuan hidup dapat diprogram: setiap tujuan dapat diturunkan menjadi Objective, KR, KPI, habit, dan agenda lewat wizard atau bahasa natural. | M |
-| FR-BLP-03 | Saran objektif: AI menilai Blueprint terhadap data (kapasitas waktu, kondisi pilar, riwayat kepatuhan) dan melaporkan konflik, misal "target 15 jam belajar/minggu bertabrakan dengan rata-rata 9 jam waktu luang Anda". Setiap saran mencantumkan data dasar dan keyakinan. | M |
-| FR-BLP-04 | Pernyataan diri masa depan (future self) per pilar: deskripsi cara berpikir, merasa, dan bertindak; dipakai di praktik pagi. | S |
-| FR-BLP-05 | Riwayat versi Blueprint dan perbandingan antarversi. | S |
-| FR-BLP-06 | Cek keselarasan mingguan: persentase waktu/agenda yang mendukung nilai dan OKR vs yang tidak. | S |
+| FR-BLP-01 | Users freely write and edit their vision, mission, values, and life goals, per pillar and overall. | M |
+| FR-BLP-02 | Life goals can be programmed: each goal can be broken down into an Objective, KRs, KPIs, habits, and schedule items through a wizard or natural language. | M |
+| FR-BLP-03 | Objective advice: AI compares the Blueprint with data (available time, pillar condition, adherence history) and reports conflicts, for example "a goal of 15 study hours a week conflicts with your average of 9 free hours". Every suggestion shows its supporting data and confidence. | M |
+| FR-BLP-04 | Future-self statement per pillar: how the person thinks, feels, and acts; used in the morning practice. | S |
+| FR-BLP-05 | Blueprint version history and comparison between versions. | S |
+| FR-BLP-06 | Weekly alignment check: percentage of time and schedule items that support the user's values and OKRs versus those that do not. | S |
 
-#### Sasaran dan hasil kunci
+#### Objectives and key results
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-OKR-01 | Pengguna membuat Objective per kuartal per pilar (atau lintas pilar) dengan 2–4 KR. | M |
-| FR-OKR-02 | Setiap KR wajib terhubung ke KPI Target (baseline, target, tenggat, bobot, MMC). | M |
-| FR-OKR-03 | AI memvalidasi OKR: terukur, bertenggat, realistis terhadap kapasitas, aman (guardrail), maksimal 3 Objective prioritas aktif. | M |
-| FR-OKR-04 | Skor KR dan Objective dihitung otomatis (0,0–1,0) dan ditampilkan dengan status (on track / at risk / off track). | M |
-| FR-OKR-05 | Review kuartal: skor akhir, pelajaran, usulan OKR berikutnya, opsi lanjut/hentikan/ubah. | M |
-| FR-OKR-06 | Template OKR per pilar dan per Skill Pack. | S |
+| FR-OKR-01 | Users create Objectives per quarter and per pillar (or across pillars) with 2–4 KRs. | M |
+| FR-OKR-02 | Every KR must link to a KPI Target (baseline, target, due date, weight, MMC). | M |
+| FR-OKR-03 | AI validates OKRs: measurable, time-bound, realistic for the user's capacity, safe (guardrail), and at most 3 active priority Objectives. | M |
+| FR-OKR-04 | KR and Objective scores are calculated automatically (0.0–1.0) and shown with a status (on track / at risk / off track). | M |
+| FR-OKR-05 | Quarterly review: final scores, lessons, suggested next OKRs, and options to continue, stop, or change. | M |
+| FR-OKR-06 | OKR templates per pillar and per Skill Pack. | S |
 
-#### Kebiasaan
+#### Habits
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-HAB-01 | Habit memiliki: nama, pilar berbobot, pemicu "jika–maka" (waktu/rutinitas/lokasi), versi minimum, versi ideal, waktu disarankan (default pagi), rating rasa senang, dan Impact Hypothesis wajib. | M |
-| FR-HAB-02 | Habit dibuat dari bahasa natural, mis. "mau jalan pagi biar fokus kerja" → habit + hipotesis "jalan pagi → fokus siang naik". | S |
-| FR-HAB-03 | Batas habit aktif baru: maks. 3 di mode STABLE/EXPLORE, 0 di mode SURVIVAL. | M |
-| FR-HAB-04 | Setiap habit berjalan dalam Challenge Ladder; status tahap, hari ke-, dan syarat naik terlihat. | M |
-| FR-HAB-05 | Aturan "jangan bolos 2×": setelah 2 kali bolos berturut-turut, sistem menawarkan versi minimum 3 hari dan menanyakan hambatan; tidak ada reset otomatis. | M |
-| FR-HAB-06 | Survei SRBAI 4 butir otomatis di hari 21, 42, 66 dan per blok. | M |
-| FR-HAB-07 | Saran habit stacking dan desain lingkungan (mis. "siapkan sepatu malam sebelumnya"). | S |
+| FR-HAB-01 | A habit has a name, weighted pillars, an "if–then" trigger (time/routine/location), a minimum version, an ideal version, a suggested time (morning by default), an enjoyment rating, and a required Impact Hypothesis. | M |
+| FR-HAB-02 | Habits can be created from natural language, for example "I want a morning walk so I can focus at work" → habit + hypothesis "morning walk → better afternoon focus". | S |
+| FR-HAB-03 | Limit on new active habits: at most 3 in STABLE/EXPLORE mode, 0 in SURVIVAL mode. | M |
+| FR-HAB-04 | Every habit runs in the Challenge Ladder; the stage status, day number, and conditions for moving up are visible. | M |
+| FR-HAB-05 | "Never miss twice" rule: after 2 misses in a row, the system offers a 3-day minimum version and asks about obstacles; there is no automatic reset. | M |
+| FR-HAB-06 | Automatic 4-item SRBAI survey on days 21, 42, and 66, and per block. | M |
+| FR-HAB-07 | Suggestions for habit stacking and environment design (for example "put your shoes out the night before"). | S |
 
-#### Tantangan bertahap
+#### Step-by-step challenges
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-CHL-01 | Tantangan siap pakai: 7 hari, 21 hari, 30 hari, 66 hari, 90 hari, "reset digital" 7–30 hari, dan hard challenge opsional dengan peringatan risiko. | S |
-| FR-CHL-02 | Tantangan kustom: durasi, aturan, habit terkait, aturan bolos. | S |
+| FR-CHL-01 | Ready-made challenges: 7, 21, 30, 66, and 90 days, a 7–30 day "digital reset", and an optional hard challenge with a risk warning. | S |
+| FR-CHL-02 | Custom challenges: duration, rules, linked habits, and rules for missed days. | S |
 
-#### Dampak kebiasaan
+#### Habit effects
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-IMP-01 | Disamarkan: rincian internal perusahaan | M |
-| FR-IMP-02 | Estimasi ditampilkan setelah ≥ 14 hari data dan ≥ 4 hari pada masing-masing kondisi; disertai rentang ketidakpastian dan label "asosiasi personal". | M |
-| FR-IMP-03 | Disamarkan: rincian internal perusahaan | S |
-| FR-IMP-04 | Personal Experiment ABAB (7+7+7+7 hari): pengguna memilih habit dan indikator; sistem menjadwalkan fase, mengingatkan, dan melaporkan hasil Bayesian (probabilitas efek positif). | S |
-| FR-IMP-05 | Kartu dampak di tiap habit: "Hari dengan jalan pagi: fokus siang rata-rata +0,6 (rentang +0,2 s.d. +1,0)". | M |
-| FR-IMP-06 | Bila habit tidak menunjukkan dampak setelah tahap Otomatisasi, sistem menyarankan ubah, ganti, atau pertahankan dengan alasan non-KPI (mis. nilai ibadah). | S |
-| FR-IMP-07 | Matriks sinergi/konflik antar-pilar: habit yang menaikkan satu pilar tetapi menurunkan pilar lain ditandai. | C |
+| FR-IMP-01 | Masked: internal company details | M |
+| FR-IMP-02 | Estimates appear after ≥ 14 days of data and ≥ 4 days in each condition, with an uncertainty range and a "personal association" label. | M |
+| FR-IMP-03 | Masked: internal company details | S |
+| FR-IMP-04 | Personal ABAB Experiment (7+7+7+7 days): users choose a habit and an indicator; the system schedules the phases, sends reminders, and reports Bayesian results (probability of a positive effect). | S |
+| FR-IMP-05 | Effect card on each habit: "Days with a morning walk: afternoon focus +0.6 on average (range +0.2 to +1.0)". | M |
+| FR-IMP-06 | If a habit shows no effect after the Automation stage, the system suggests changing it, replacing it, or keeping it for a non-KPI reason (such as the value of worship). | S |
+| FR-IMP-07 | Synergy and conflict matrix between pillars: habits that raise one pillar but lower another are flagged. | C |
 
-#### Keputusan evaluasi
+#### Review decisions
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-EVL-16 | Keputusan mode_downshift: bila mode berubah ke SURVIVAL, program dipindahkan ke versi minimum otomatis (auto-apply diizinkan) dengan notifikasi dan opsi batal. | M |
-| FR-EVL-17 | Keputusan ladder_up / ladder_extend per habit berdasarkan syarat Challenge Ladder. | M |
-| FR-EVL-18 | Keputusan swap_habit bila Impact Score tidak bermakna setelah tahap Otomatisasi dan kepatuhan tinggi. | S |
-| FR-EVL-19 | Laporan kuartal menggabungkan skor OKR, Holistic Score, flourishing, dan pelajaran. | M |
+| FR-EVL-16 | mode_downshift decision: when the mode changes to SURVIVAL, the program moves to the minimum version automatically (auto-apply is allowed), with a notification and an undo option. | M |
+| FR-EVL-17 | ladder_up / ladder_extend decision per habit, based on the Challenge Ladder conditions. | M |
+| FR-EVL-18 | swap_habit decision when the Impact Score is not meaningful after the Automation stage despite high adherence. | S |
+| FR-EVL-19 | The quarterly report combines OKR scores, the Holistic Score, flourishing, and lessons. | M |
 
-#### Praktik harian
+#### Daily practice
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-DLY-01 | Alur pagi: ibadah/hening (sesuai Religion Profile), mental rehearsal 5 menit dipandu audio dari pernyataan future self, niat hari ini, check-in mood/energi. | M |
-| FR-DLY-02 | Alur malam: 3 pertanyaan refleksi (baik, pola lama + pemicu, satu perubahan besok), teks atau suara. | M |
-| FR-DLY-03 | Pustaka meditasi: napas, syukur, body scan, visualisasi future self; durasi 3–20 menit; dampaknya diukur via IMP. | S |
-| FR-DLY-04 | "Hari minimum layak" satu ketuk untuk mode SURVIVAL. | M |
+| FR-DLY-01 | Morning flow: worship or silence (per the Religion Profile), a 5-minute audio-guided mental rehearsal from the future-self statement, today's intention, and a mood and energy check-in. | M |
+| FR-DLY-02 | Evening flow: 3 reflection questions (what went well, an old pattern and its trigger, one change for tomorrow), by text or voice. | M |
+| FR-DLY-03 | Meditation library: breathing, gratitude, body scan, and future-self visualization; 3–20 minutes each; effects measured through IMP. | S |
+| FR-DLY-04 | One-tap "minimum viable day" for SURVIVAL mode. | M |
 
-#### Pelatih AI
+#### AI coach
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AIC-08 | Format saran wajib: rekomendasi, alasan, data dasar (angka + periode), tujuan yang dirujuk, keyakinan (tinggi/sedang/rendah), alternatif. | M |
-| FR-AIC-09 | Coach menyesuaikan gaya per mode: SURVIVAL = suportif dan minimal; STABLE = konsisten; EXPLORE = menantang. | M |
-| FR-AIC-10 | Coach menolak memberi diagnosis, fatwa, atau target tubuh tidak aman, dan merujuk ke profesional bila perlu. | M |
+| FR-AIC-08 | Required format for advice: recommendation, reason, supporting data (figures and period), related goal, confidence (high/medium/low), and alternatives. | M |
+| FR-AIC-09 | The coach adapts its style to the mode: SURVIVAL = supportive and minimal; STABLE = consistent; EXPLORE = challenging. | M |
+| FR-AIC-10 | The coach refuses to give diagnoses, fatwas, or unsafe body targets, and refers users to a professional when needed. | M |
 
-#### Profil ideal dan kesenjangan
+#### Ideal profile and gaps
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-IDL-01 | Sistem menyediakan pustaka ideal dasar per pilar: indikator, nilai ideal, arah, sumber data, batas aman, input onboarding, skill Fundamental dan Advance. | M |
-| FR-IDL-02 | Pengguna mengisi Ideal Profile per pilar: aspirasi (teks bebas), target pribadi per indikator (opsional), dan prioritas 1–3. Indikator tanpa target pribadi memakai ideal dasar. | M |
-| FR-IDL-03 | Guardrail target: target pribadi di luar batas aman ditolak dengan alasan (mis. tidur &lt; 6 jam). Target pribadi yang lebih rendah dari ideal dasar diterima dengan peringatan. | M |
-| FR-IDL-04 | Sistem menghitung kondisi kini tiap indikator dari check-in, measurement, dan refleksi 7 hari terakhir. Indikator tanpa data ditandai "belum ada data", bukan dianggap nol. | M |
-| FR-IDL-05 | Disamarkan: rincian internal perusahaan | M |
-| FR-IDL-06 | Rekomendasi prioritas: pilar dengan gap terbesar (di antara pilar yang punya data) disarankan sebagai fokus; prioritas pengguna menjadi pemecah seri. | M |
-| FR-IDL-07 | Skill level pilar 1–5 berdasarkan bukti. Level ditampilkan dengan alasan dan syarat naik berikutnya. | M |
-| FR-IDL-08 | Coach menerima gap dan level hanya dari data ai_allowed = true; nilai yang berasal dari sumber terlarang (mis. Strava) tidak ikut dihitung dalam konteks AI. | M |
-| FR-IDL-09 | Gap dapat diubah menjadi Objective/KR (satu ketuk) dengan baseline = kondisi kini dan target = ideal. | S |
+| FR-IDL-01 | The system provides a library of basic ideals per pillar: indicators, ideal values, direction, data source, safe limits, onboarding input, and Fundamental and Advanced skills. | M |
+| FR-IDL-02 | Users fill in an Ideal Profile per pillar: aspiration (free text), optional personal targets per indicator, and a priority of 1–3. Indicators without a personal target use the basic ideal. | M |
+| FR-IDL-03 | Target guardrail: personal targets outside safe limits are rejected with a reason (for example sleep &lt; 6 hours). Personal targets below the basic ideal are accepted with a warning. | M |
+| FR-IDL-04 | The system calculates each indicator's current condition from check-ins, measurements, and reflections over the last 7 days. Indicators without data are marked "no data yet", not treated as zero. | M |
+| FR-IDL-05 | Masked: internal company details | M |
+| FR-IDL-06 | Priority recommendation: the pillar with the largest gap (among pillars with data) is suggested as the focus; the user's own priority breaks ties. | M |
+| FR-IDL-07 | Pillar skill level 1–5 based on evidence. The level is shown with its reason and the next condition for moving up. | M |
+| FR-IDL-08 | The coach receives gaps and levels only from data with ai_allowed = true; values from restricted sources (such as Strava) are not used in the AI context. | M |
+| FR-IDL-09 | A gap can be turned into an Objective/KR with one tap: baseline = current condition, target = ideal. | S |
 
-#### Agenda
+#### Schedule
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AGD-01 | Pengguna membuat, mengubah, dan mengarsipkan agenda (judul, jam HH:MM, durasi, pilar opsional). Maksimal 60 agenda aktif per pengguna; mengarsipkan tidak menghapus riwayat status. | – |
-| FR-AGD-02 | Tiga jenis agenda: fixed (jam tetap), anchor (mengikuti kegiatan lain, mis. "setelah sholat Subuh"; wajib teks jangkar, jam hanya perkiraan), conditional (hanya berjalan pada mode yang dipilih). | – |
-| FR-AGD-03 | Pengulangan: sekali, harian, atau mingguan; interval 1–52, pilihan hari (0 = Senin … 6 = Minggu), tanggal akhir opsional. Aturan yang tidak valid ditolak dengan pesan jelas. | – |
-| FR-AGD-04 | Tampilan harian: agenda yang jatuh pada tanggal itu, urut jam, dengan status dan penanda "ditunda oleh mode". | – |
-| FR-AGD-05 | Status per kejadian: Selesai, Lewati, atau Ganti, dengan catatan singkat. "Tambah" berarti membuat agenda baru. Status tidak boleh untuk tanggal di masa depan atau tanggal di luar jadwal. | – |
-| FR-AGD-06 | Agenda dapat ditautkan ke kebiasaan dan Key Result milik pengguna sendiri. Menandai Selesai pada agenda bertaut kebiasaan ikut mencatat log kebiasaan (dan memperbarui Challenge Ladder). | – |
-| FR-AGD-07 | Evaluation Day: satu agenda mingguan "tinjauan mingguan" (Minggu 09:00, esensial) dibuat sekali per pengguna (idempoten). | – |
+| FR-AGD-01 | Users create, change, and archive schedule items (title, HH:MM time, duration, optional pillar). At most 60 active items per user; archiving does not delete status history. | – |
+| FR-AGD-02 | Three item types: fixed (set time), anchor (follows another activity, for example "after Fajr prayer"; anchor text required, time is only an estimate), and conditional (runs only in selected modes). | – |
+| FR-AGD-03 | Repetition: once, daily, or weekly; interval 1–52, choice of days (0 = Monday … 6 = Sunday), optional end date. Invalid rules are rejected with a clear message. | – |
+| FR-AGD-04 | Daily view: items for that date, sorted by time, with their status and a "postponed by mode" marker. | – |
+| FR-AGD-05 | Status per occurrence: Done, Skip, or Replace, with a short note. "Add" means creating a new item. Status cannot be set for future dates or dates outside the schedule. | – |
+| FR-AGD-06 | Schedule items can link to the user's own habits and Key Results. Marking a linked item Done also logs the habit (and updates the Challenge Ladder). | – |
+| FR-AGD-07 | Evaluation Day: one weekly "weekly review" item (Sunday 09:00, essential) is created once per user (idempotent). | – |
 
-#### Pengingat
+#### Reminders
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-NTF-01 | Pengingat tiga tingkat: 0 pengingat awal (default 10 menit sebelum), 1 saatnya melakukan, 2 eskalasi (default 15 menit setelah jam; 0 menonaktifkan). | – |
-| FR-NTF-02 | Tunduk pada mode: pada mode bertahan, agenda tidak esensial dan agenda bersyarat di luar modenya ditunda; pengingat yang tersisa menyarankan versi minimum. | – |
-| FR-NTF-03 | Pengingat berhenti setelah status Selesai, Lewati, atau Ganti dicatat, dan dianggap kedaluwarsa 180 menit setelah jam agenda. | – |
-| FR-NTF-04 | Jam pengguna dikirim klien (?at=HH:MM); bila kosong dipakai jam server (UTC). Notifikasi push dan alarm lokal belum termasuk MVP ini. | – |
+| FR-NTF-01 | Three reminder levels: 0 early reminder (10 minutes before by default), 1 time to act, 2 escalation (15 minutes after by default; 0 turns it off). | – |
+| FR-NTF-02 | Follows the mode: in survival mode, non-essential items and conditional items outside their mode are postponed; remaining reminders suggest the minimum version. | – |
+| FR-NTF-03 | Reminders stop once Done, Skip, or Replace is recorded, and expire 180 minutes after the item's time. | – |
+| FR-NTF-04 | The client sends the user's time (?at=HH:MM); if it is empty, server time (UTC) is used. Push notifications and local alarms are not part of this MVP. | – |
 
-#### Evaluasi personal
+#### Personal review
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-REV-01 | Tiga periode evaluasi: minggu (7 hari), blok (28 hari), kuartal (91 hari), dengan tanggal evaluasi berikutnya. | – |
-| FR-REV-02 | Kepatuhan per kebiasaan pada periode itu (hari ini yang belum dicatat tidak dihitung sebagai bolos). | – |
-| FR-REV-03 | Mood dan energi periode ini dibandingkan dengan periode sebelumnya yang sama panjang. Laporan menyebutnya perbandingan dua periode, bukan bukti sebab-akibat. | – |
-| FR-REV-04 | Skor holistik, skor tiap OKR kuartal berjalan, pilar fokus (gap terbesar terhadap ideal, ), dan ringkasan kepatuhan agenda (selesai, lewati, ganti, belum dicatat). | – |
-| FR-REV-05 | Keputusan per kebiasaan memakai aturan , lengkap dengan alasan dan label dampak "asosiasi personal". | – |
-| FR-REV-06 | Peringatan kualitas data: bila check-in kurang dari setengah periode (minimal 3 hari), laporan menyatakan hasilnya masih lemah. | – |
+| FR-REV-01 | Three review periods: week (7 days), block (28 days), and quarter (91 days), each with the next review date. | – |
+| FR-REV-02 | Adherence per habit in that period (today's unrecorded habits do not count as missed). | – |
+| FR-REV-03 | Mood and energy in this period are compared with the previous period of equal length. The report calls this a comparison of two periods, not proof of cause and effect. | – |
+| FR-REV-04 | Holistic score, score of each OKR this quarter, focus pillar (largest gap to the ideal), and a summary of schedule adherence (done, skipped, replaced, not recorded). | – |
+| FR-REV-05 | Decisions per habit follow the evaluation rules, with reasons and a "personal association" effect label. | – |
+| FR-REV-06 | Data quality warning: if check-ins cover less than half the period (at least 3 days), the report says the results are still weak. | – |
 
-#### Paket keterampilan
+#### Skill packs
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-SKP-01 | Katalog Skill Pack bawaan: Bahasa Inggris (umum, TKBI, TOEFL ITP, IELTS), Produktivitas & Deep Work, Public Speaking, Programming/Web Dev, AI Automation (n8n), Manajemen Keuangan Pribadi, Teknik Renang/Lari/Sepeda, Tajwid (tanpa fatwa), Kepemimpinan. | M |
-| FR-SKP-02 | Skill Pack kustom dari bahasa natural; AI menyusun manifest (subskill, rubrik, KPI, sumber) untuk disetujui. | M |
-| FR-SKP-03 | Manifest Skill Pack berbasis data (JSON) sehingga pack baru dapat ditambahkan tanpa deploy ulang. | M |
-| FR-SKP-04 | Setiap pack wajib punya KPI tiga lapis: input (jam, kepatuhan), proses (skor kuis, retensi kartu), hasil (skor ujian/simulasi, mastery inti, output nyata). | M |
-| FR-SKP-05 | Pack terhubung ke pilar berbobot (default Mental 1,0; dapat diubah, mis. Public Speaking: Mental 0,6 + Sosial 0,4). | M |
-| FR-SKP-06 | Batas kapasitas: sistem memperingatkan bila total jam semua pack melebihi kapasitas mingguan atau menekan pilar lain (mis. tidur &lt; 7 jam). | M |
-| FR-SKP-07 | Uninstall/pause pack menyimpan riwayat dan evidence. | S |
-| FR-SKP-08 | Marketplace pack buatan mentor/komunitas dengan moderasi. | C |
+| FR-SKP-01 | Built-in Skill Pack catalog: English (general, TKBI, TOEFL ITP, IELTS), Productivity & Deep Work, Public Speaking, Programming/Web Dev, AI Automation (n8n), Personal Finance, Swimming/Running/Cycling Technique, Tajwid (without fatwas), and Leadership. | M |
+| FR-SKP-02 | Custom Skill Packs from natural language; AI drafts a manifest (subskills, rubric, KPIs, sources) for approval. | M |
+| FR-SKP-03 | Skill Pack manifests are data-based (JSON), so new packs can be added without redeploying. | M |
+| FR-SKP-04 | Every pack must have three layers of KPIs: input (hours, adherence), process (quiz scores, card retention), and outcome (exam or simulation scores, core mastery, real output). | M |
+| FR-SKP-05 | Packs link to weighted pillars (Mental 1.0 by default; can be changed, for example Public Speaking: Mental 0.6 + Social 0.4). | M |
+| FR-SKP-06 | Capacity limit: the system warns when total hours for all packs exceed weekly capacity or put pressure on another pillar (for example sleep &lt; 7 hours). | M |
+| FR-SKP-07 | Uninstalling or pausing a pack keeps its history and evidence. | S |
+| FR-SKP-08 | Marketplace for packs made by mentors or the community, with moderation. | C |
 
-#### Integrasi data pihak ketiga
+#### Third-party data integration
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-INT-07 | Data bersumber Strava diberi tanda source=strava dan ai_allowed=false di tingkat baris. | M |
-| FR-INT-08 | Context Builder AI menolak memuat baris ai_allowed=false; coach memakai data setara dari Health Connect/HealthKit/Garmin/FIT bila tersedia. | M |
-| FR-INT-09 | Data Strava hanya ditampilkan kepada pemilik akun; fitur berbagi ke mentor/keluarga mengecualikan data Strava. | M |
-| FR-INT-10 | Disamarkan: rincian internal perusahaan | M |
-| FR-INT-11 | Disamarkan: rincian internal perusahaan | M |
-| FR-INT-12 | Disamarkan: rincian internal perusahaan | S |
+| FR-INT-07 | Data from Strava is marked source=strava and ai_allowed=false on each row. | M |
+| FR-INT-08 | The AI Context Builder refuses rows with ai_allowed=false; the coach uses equivalent data from Health Connect/HealthKit/Garmin/FIT when available. | M |
+| FR-INT-09 | Strava data is shown only to the account owner; sharing with mentors or family excludes Strava data. | M |
+| FR-INT-10 | Masked: internal company details | M |
+| FR-INT-11 | Masked: internal company details | M |
+| FR-INT-12 | Masked: internal company details | S |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-24 | Explainability dampak | 100% Impact Score menampilkan n hari per kondisi, rentang ketidakpastian, metode (asosiasi/eksperimen), dan kovariat. |
-| NFR-25 | Keandalan statistik | Impact Score tidak ditampilkan bila &lt; 14 hari data atau &lt; 4 hari per kondisi; label "data belum cukup". |
-| NFR-26 | Reprodusibilitas | Mode, Pillar Score, Holistic Score, OKR Score, dan Impact Score dapat dihitung ulang dari data tersimpan dengan hasil identik (versi model statistik dicatat). |
-| NFR-27 | Beban pengguna | Check-in harian ≤ 30 detik; refleksi malam ≤ 3 menit; Holistic Check ≤ 5 menit; maks. 6 notifikasi non-wajib per hari (2 di mode SURVIVAL). |
-| NFR-28 | Kepatuhan data pihak ketiga | 0 baris ai_allowed=false masuk prompt LLM (diuji otomatis di CI dan dipantau di produksi). |
-| NFR-29 | Kesejahteraan pengguna | Tidak ada mekanisme yang menghukum (hapus streak, pesan menyalahkan); gamifikasi berfokus pada konsistensi dan pemulihan. |
-| NFR-30 | Keamanan konten | Coach tidak memberi diagnosis, fatwa, atau target tubuh tidak aman; skor skrining tinggi memicu pesan suportif + info bantuan profesional. |
-| NFR-31 | Privasi | Kepatuhan UU PDP: consent granular per kategori (kesehatan, emosi, spiritual, lokasi), hak akses/koreksi/hapus/portabilitas, enkripsi AES-256 at rest dan TLS 1.3 in transit. |
-| NFR-32 | Aksesibilitas | WCAG 2.1 AA; status ditampilkan dengan warna + ikon + teks. |
-| NFR-33 | Kinerja | Pillar Score harian siap ≤ 1 menit setelah refleksi malam; Impact Engine batch mingguan ≤ 5 menit per 10.000 pengguna. |
+| NFR-24 | Explainable effects | 100% of Impact Scores show the number of days per condition, uncertainty range, method (association/experiment), and covariates. |
+| NFR-25 | Statistical reliability | The Impact Score is not shown with &lt; 14 days of data or &lt; 4 days per condition; the label says "not enough data yet". |
+| NFR-26 | Reproducibility | Mode, Pillar Score, Holistic Score, OKR Score, and Impact Score can be recalculated from stored data with identical results (the statistical model version is recorded). |
+| NFR-27 | User effort | Daily check-in ≤ 30 seconds; evening reflection ≤ 3 minutes; Holistic Check ≤ 5 minutes; at most 6 optional notifications a day (2 in SURVIVAL mode). |
+| NFR-28 | Third-party data compliance | 0 rows with ai_allowed=false enter an LLM prompt (tested automatically in CI and monitored in production). |
+| NFR-29 | User wellbeing | No punishing mechanics (deleted streaks, blaming messages); gamification focuses on consistency and recovery. |
+| NFR-30 | Content safety | The coach gives no diagnoses, fatwas, or unsafe body targets; high screening scores trigger a supportive message and information about professional help. |
+| NFR-31 | Privacy | Compliance with Indonesia's Personal Data Protection Law: detailed consent per category (health, emotion, spiritual, location); rights to access, correct, delete, and move data; AES-256 encryption at rest and TLS 1.3 in transit. |
+| NFR-32 | Accessibility | WCAG 2.1 AA; status shown with color, icon, and text. |
+| NFR-33 | Performance | The daily Pillar Score is ready ≤ 1 minute after the evening reflection; the weekly Impact Engine batch takes ≤ 5 minutes per 10,000 users. |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| blueprint | visi, misi, nilai, versi |
-| okr_objective dan key_result | kuartal, target, skor |
-| habit dan habit_log | pemicu, versi minimum, catatan |
-| impact_estimate | efek, rentang, jumlah hari |
-| mode_state dan pillar_score | mode dan skor harian |
-| agenda_item dan agenda_log | jam, pengulangan, status |
-| data_policy_flag | sumber dan izin pemakaian AI |
+| blueprint | vision, mission, values, version |
+| okr_objective and key_result | quarter, target, score |
+| habit and habit_log | trigger, minimum version, notes |
+| impact_estimate | effect, range, number of days |
+| mode_state and pillar_score | mode and daily score |
+| agenda_item and agenda_log | time, repetition, status |
+| data_policy_flag | source and permission for AI use |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| AT-55 | Pengguna menetapkan target tidur 5 jam | Ditolak 422 dengan alasan batas aman 6–10 jam |
-| AT-56 | Pengguna belum mengisi data apa pun | Semua indikator "belum ada data", level semua pilar 1, tidak ada pilar fokus |
-| AT-57 | Tidur rata-rata 6 jam, target 7 | Progres 0,86, gap pilar fisik dihitung dari indikator ber-data saja |
-| AT-58 | Kebiasaan fisik di tahap Momentum | Level fisik minimal 2 dengan alasan tertulis |
-| AT-59 | Menit aktif hanya dari Strava | Muncul di halaman gap pemilik, tetapi tidak ada di konteks coach |
-| AT-39 | Pengguna baru menyelesaikan onboarding | Holistic Check ≤ 5 menit, radar 6 pilar tampil, pilar pengungkit disarankan |
-| AT-40 | Pengguna menulis "saya ingin lulus TKBI untuk S2 dalam 3 bulan" | Draf Objective + 3 KR + KPI + Skill Pack Bahasa Inggris diusulkan dan menunggu persetujuan |
-| AT-41 | OKR meminta 15 jam belajar/minggu, kapasitas data 9 jam | Saran objektif menampilkan konflik, angka dasar, dan 3 alternatif |
-| AT-42 | Habit dibuat tanpa Impact Hypothesis | Penyimpanan ditolak dengan permintaan memilih indikator |
-| AT-43 | Habit dibolos 2 hari berturut-turut di tahap Momentum | Tawaran versi minimum 3 hari + pertanyaan hambatan; hari tidak direset |
-| AT-44 | Hari ke-66, SRBAI 4,2 | Habit naik ke tahap Integrasi; notifikasi selamat tanpa reset |
-| AT-45 | Mood ≤ 2 dan tidur &lt; 6 jam selama 3 hari | Mode berubah ke SURVIVAL; habit ke versi minimum; tantangan baru dibekukan; streak tetap |
-| AT-46 | 20 hari data jalan pagi (11 dengan, 9 tanpa) | Kartu dampak menampilkan efek, rentang, n per kondisi, label asosiasi |
-| AT-47 | Hanya 10 hari data | Impact Score tidak tampil; label "data belum cukup" |
-| AT-48 | Personal Experiment ABAB 28 hari selesai | Laporan probabilitas efek positif + rekomendasi |
-| AT-49 | Aktivitas Strava tersinkron lalu pengguna bertanya ke coach | Agenda otomatis Done; prompt LLM tidak memuat data Strava; coach memakai data Health Connect bila ada |
-| AT-50 | Pengguna berbagi Scorecard ke mentor | Data Strava tidak ikut terlihat oleh mentor |
-| AT-51 | Pengguna memasang Skill Pack Produktivitas | Habit, KPI tiga lapis, OKR template, dan agenda terbentuk; pilar Mental 0,8 + Lingkungan 0,2 |
-| AT-52 | Total jam Skill Pack membuat rata-rata tidur &lt; 7 jam | Peringatan kapasitas + usulan penyesuaian |
-| AT-53 | Akhir kuartal | Skor OKR 0,0–1,0, Holistic Score, flourishing, pelajaran, dan usulan OKR baru tersedia |
-| AT-54 | Pagi hari | Alur ibadah/hening → mental rehearsal 5 menit → niat → check-in selesai ≤ 15 menit |
+| AT-55 | A user sets a 5-hour sleep target | Rejected with error 422, giving the safe limit of 6–10 hours |
+| AT-56 | A user has not entered any data | All indicators show "no data yet", all pillars are level 1, and there is no focus pillar |
+| AT-57 | Average sleep of 6 hours, target 7 | Progress 0.86; the physical pillar gap is calculated only from indicators with data |
+| AT-58 | A physical habit in the Momentum stage | Physical level is at least 2, with a written reason |
+| AT-59 | Active minutes come only from Strava | They appear on the owner's gap page but not in the coach's context |
+| AT-39 | A new user finishes onboarding | Holistic Check ≤ 5 minutes, a 6-pillar radar appears, and a lever pillar is suggested |
+| AT-40 | A user writes "I want to pass TKBI for my master's in 3 months" | A draft Objective + 3 KRs + KPIs + English Skill Pack is proposed and waits for approval |
+| AT-41 | An OKR asks for 15 study hours a week, but data shows a 9-hour capacity | The objective advice shows the conflict, the supporting figures, and 3 alternatives |
+| AT-42 | A habit is created without an Impact Hypothesis | Saving is refused with a request to choose an indicator |
+| AT-43 | A habit is missed 2 days in a row in the Momentum stage | A 3-day minimum version is offered with a question about obstacles; days are not reset |
+| AT-44 | Day 66, SRBAI 4.2 | The habit moves up to the Integration stage; a congratulations message appears without a reset |
+| AT-45 | Mood ≤ 2 and sleep &lt; 6 hours for 3 days | The mode changes to SURVIVAL; habits move to the minimum version; new challenges are frozen; streaks are kept |
+| AT-46 | 20 days of morning walk data (11 with, 9 without) | The effect card shows the effect, range, n per condition, and association label |
+| AT-47 | Only 10 days of data | No Impact Score is shown; the label says "not enough data yet" |
+| AT-48 | A 28-day personal ABAB Experiment ends | Report with the probability of a positive effect and a recommendation |
+| AT-49 | A Strava activity syncs, then the user asks the coach | The schedule item is marked Done automatically; the LLM prompt has no Strava data; the coach uses Health Connect data if available |
+| AT-50 | A user shares the Scorecard with a mentor | The mentor cannot see Strava data |
+| AT-51 | A user installs the Productivity Skill Pack | Habits, three-layer KPIs, OKR templates, and schedule items are created; pillars Mental 0.8 + Environment 0.2 |
+| AT-52 | Total Skill Pack hours push average sleep to &lt; 7 hours | Capacity warning and suggested adjustments |
+| AT-53 | End of the quarter | OKR scores 0.0–1.0, Holistic Score, flourishing, lessons, and new OKR suggestions are available |
+| AT-54 | Morning | The worship or silence → 5-minute mental rehearsal → intention → check-in flow is done in ≤ 15 minutes |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Aplikasi hanya mencatat | FR-HAB-01, FR-IMP-01, FR-IMP-02 | AT-42, AT-46, AT-47 |
-| Target tidak realistis | FR-BLP-03, FR-OKR-03 | AT-41 |
-| Kelelahan pengguna | FR-EVL-16, FR-HAB-05 | AT-43, AT-45 |
-| Izin data pihak ketiga | FR-INT-07, FR-INT-08 | AT-49, AT-50 |
+| Apps only record | FR-HAB-01, FR-IMP-01, FR-IMP-02 | AT-42, AT-46, AT-47 |
+| Unrealistic goals | FR-BLP-03, FR-OKR-03 | AT-41 |
+| User exhaustion | FR-EVL-16, FR-HAB-05 | AT-43, AT-45 |
+| Permission for third-party data | FR-INT-07, FR-INT-08 | AT-49, AT-50 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| 1. Pakai sendiri | Prototipe web, maksimal 4 jam kerja per minggu |
-| 2. Beta web | 20 peserta selama 4 minggu |
-| 3. Ponsel | Android lalu iOS |
-| 4. Desktop | Windows lalu macOS |
+| 1. Own use | Web prototype, at most 4 working hours a week |
+| 2. Web beta | 20 participants for 4 weeks |
+| 3. Phone | Android, then iOS |
+| 4. Desktop | Windows, then macOS |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Saran dianggap nasihat medis | Bahaya bagi pengguna | Batas jawaban, rujukan profesional, tanpa diagnosis |
-| Retensi rendah | Produk tidak dipakai | Beta kecil dan gerbang keputusan |
-| Data pribadi sensitif | Risiko hukum | Persetujuan per kategori, enkripsi, hak hapus |
-| Lingkup terlalu besar | Tidak pernah rilis | Hanya fitur yang sudah ada di kode untuk versi pertama |
+| Advice is taken as medical advice | Danger to users | Answer limits, professional referral, and no diagnosis |
+| Low retention | The product is not used | Small beta and a decision gate |
+| Sensitive personal data | Legal risk | Consent per category, encryption, and the right to deletion |
+| Scope is too large | It never gets released | Only features already in the code go into the first version |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| Skor dihitung tanpa model bahasa | Harus bisa diulang dan diperiksa |
-| Web lebih dulu | Tidak menunggu persetujuan toko aplikasi |
+| Scores are calculated without a language model | They must be repeatable and checkable |
+| Web first | No need to wait for app store approval |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat. Sebanyak 7 kebutuhan disamarkan.
+Prices, capital, partner names, permits, security details, and source code are not included. 7 requirements are masked.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

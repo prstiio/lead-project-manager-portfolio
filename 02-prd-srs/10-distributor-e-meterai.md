@@ -1,200 +1,198 @@
-# 10. Distributor e-Meterai
+# 10. e-Meterai distributor
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](10-distributor-e-meterai.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Portal to buy and apply electronic stamps on digital documents. Requirements document in Indonesian.
+This portal helps users buy electronic stamps and apply them to digital documents.
 
-Portal ini membantu pengguna membeli dan membubuhkan meterai elektronik pada dokumen digital.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Ditahan |
-| Tahap | Kebutuhan siap, produk belum dibangun |
-| Isi | 34 kebutuhan fungsional, 8 nonfungsional, 7 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | On hold |
+| Stage | Requirements ready, product not built |
+| Details | 34 functional and 8 non-functional requirements, 7 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** SRS (34 kebutuhan fungsional).
-- **Belum:** Aplikasi.
-- **Kenapa:** Produk lain didahulukan.
+- **Done:** SRS (34 functional requirements).
+- **Not done:** Application.
+- **Why:** Other products come first.
 - **To do:**
-  - [ ] Selesaikan tinjauan internal
-  - [ ] Wawancara calon pembeli
-  - [ ] Putuskan lanjut atau berhenti
+  - [ ] Finish internal review
+  - [ ] Interview potential buyers
+  - [ ] Decide to continue or stop
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Pembubuhan manual lambat untuk dokumen dalam jumlah besar.
-- Perusahaan perlu menyambungkan meterai ke sistem dokumennya.
-- Reseller perlu laporan dan harga yang rapi.
+- Stamping by hand is slow for large numbers of documents.
+- Companies need to connect stamps to their document systems.
+- Resellers need clear reports and prices.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Pembelian cepat | Di bawah 5 detik, di luar waktu API distributor |
-| Semua transaksi bisa diaudit | 100% punya jejak |
+| Fast purchase | Under 5 seconds, excluding the distributor API's time |
+| Every transaction can be audited | 100% leave a trail |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Personal | Beli satuan | Pembelian dan pembubuhan |
-| Perusahaan | Volume besar | Unggah massal dan API |
-| Reseller | Jual ulang | Harga dan komisi |
-| Admin | Kepatuhan | Persetujuan dan audit |
+| Individual | Buy single stamps | Purchase and stamping |
+| Company | Large volume | Bulk upload and API |
+| Reseller | Resell | Prices and commission |
+| Admin | Compliance | Approval and audit |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** akun terverifikasi, pembelian satuan, pembubuhan PDF, verifikasi, laporan, audit.
+- **First version:** verified accounts, single purchases, PDF stamping, verification, reports, and audit.
 
-### Aturan bisnis
+### Business rules
 
-1. Nomor seri hanya berasal dari distributor resmi.
-2. Kegagalan pembubuhan tidak boleh menghabiskan nomor seri tanpa pemulihan.
-3. Dokumen pengguna disimpan sesuai batas waktu yang disetujui.
+1. Serial numbers come only from an official distributor.
+2. A failed stamping must not use up a serial number without recovery.
+3. User documents are kept only for the agreed period.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Aplikasi web memakai layanan penyedia meterai. Dokumen disimpan terenkripsi, dan permintaan yang gagal dicoba ulang tanpa pembelian ganda.
+The web app uses a stamp provider's service. Documents are stored encrypted, and failed requests are retried without buying twice.
 
-### Alur utama
+### Main flow
 
-1. Pengguna diverifikasi.
-2. Pengguna membeli meterai.
-3. Sistem meminta nomor seri ke distributor.
-4. Pengguna mengunggah dokumen dan memilih posisi.
-5. Dokumen final diarsipkan dan bisa diverifikasi.
+1. The user is verified.
+2. The user buys a stamp.
+3. The system requests a serial number from the distributor.
+4. The user uploads a document and chooses the position.
+5. The final document is archived and can be verified.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Akun
+#### Accounts
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-1.1 | Daftar sebagai personal, perusahaan, atau reseller | M |
-| FR-1.2 | Verifikasi identitas dan dokumen usaha | M |
-| FR-1.3 | Masuk dua langkah untuk perusahaan dan reseller | M |
-| FR-1.4 | Peran dan hak akses | M |
+| FR-1.1 | Register as an individual, company, or reseller | M |
+| FR-1.2 | Verify identity and business documents | M |
+| FR-1.3 | Two-step login for companies and resellers | M |
+| FR-1.4 | Roles and access rights | M |
 
-#### Saldo dan pembayaran
+#### Balance and payment
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-2.1 | Isi saldo lewat VA, dompet digital, atau kartu | S |
-| FR-2.2 | Riwayat transaksi dan mutasi | M |
-| FR-2.3 | Tagihan dan dokumen pajak otomatis | S |
-| FR-2.4 | Pencocokan otomatis dengan payment gateway | M |
+| FR-2.1 | Top up through virtual account, e-wallet, or card | S |
+| FR-2.2 | Transaction and balance history | M |
+| FR-2.3 | Automatic invoices and tax documents | S |
+| FR-2.4 | Automatic matching with the payment gateway | M |
 
-#### Pembelian
+#### Purchase
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-3.1 | Pembelian satuan | M |
-| FR-3.2 | Pembelian massal lewat CSV | S |
-| FR-3.3 | Permintaan nomor seri ke API distributor resmi | M |
-| FR-3.4 | Penyimpanan nomor seri dan statusnya | M |
+| FR-3.1 | Single purchase | M |
+| FR-3.2 | Bulk purchase through CSV | S |
+| FR-3.3 | Request serial numbers from the official distributor's API | M |
+| FR-3.4 | Store serial numbers and their status | M |
 
-#### Pembubuhan
+#### Stamping
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-4.1 | Unggah PDF | M |
-| FR-4.2 | Atur posisi manual atau dari template | M |
-| FR-4.3 | Tanda tangan digital tersertifikasi bila diperlukan | C |
-| FR-4.4 | Kode QR untuk verifikasi | M |
-| FR-4.5 | Unduh dan arsip dokumen final | M |
+| FR-4.1 | Upload a PDF | M |
+| FR-4.2 | Set the position manually or from a template | M |
+| FR-4.3 | Certified digital signature when needed | C |
+| FR-4.4 | QR code for verification | M |
+| FR-4.5 | Download and archive the final document | M |
 
 #### Reseller
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-5.1 | Harga per tingkat | S |
-| FR-5.2 | Dashboard komisi dan penjualan | S |
-| FR-5.3 | Logo dan domain sendiri | C |
-| FR-5.4 | Batas kuota dan kredit | S |
+| FR-5.1 | Tiered prices | S |
+| FR-5.2 | Commission and sales dashboard | S |
+| FR-5.3 | Own logo and domain | C |
+| FR-5.4 | Quota and credit limits | S |
 
-#### API perusahaan
+#### Company API
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-6.1 | API pembelian dan pembubuhan | S |
-| FR-6.2 | Dokumentasi dan pengelolaan kunci | S |
-| FR-6.3 | Webhook status | S |
-| FR-6.4 | Batas laju dan log per kunci | S |
+| FR-6.1 | API for purchase and stamping | S |
+| FR-6.2 | Documentation and key management | S |
+| FR-6.3 | Status webhook | S |
+| FR-6.4 | Rate limit and log per key | S |
 
-#### Verifikasi, laporan, dan bantuan
+#### Verification, reports, and support
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-7.1 | Halaman cek keaslian tanpa login | M |
-| FR-8.1 | Laporan penjualan, kuota, dan stok | M |
-| FR-8.2 | Ekspor Excel, CSV, PDF | S |
-| FR-8.3 | Panel persetujuan akun, harga, dan pemantauan | M |
-| FR-8.4 | Jejak audit semua transaksi | M |
-| FR-9.1 | Notifikasi pembelian, pembubuhan, dan saldo rendah | S |
-| FR-9.2 | Notifikasi masa berlaku bila ada | C |
-| FR-10.1 | Tiket atau obrolan bantuan | S |
-| FR-10.2 | Panduan dan tanya jawab | M |
+| FR-7.1 | Authenticity check page without login | M |
+| FR-8.1 | Sales, quota, and stock reports | M |
+| FR-8.2 | Export to Excel, CSV, and PDF | S |
+| FR-8.3 | Panel for account approval, prices, and monitoring | M |
+| FR-8.4 | Audit trail for all transactions | M |
+| FR-9.1 | Notifications for purchases, stamping, and low balance | S |
+| FR-9.2 | Expiry notifications where they apply | C |
+| FR-10.1 | Support tickets or chat | S |
+| FR-10.2 | Guides and questions and answers | M |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Keamanan | TLS 1.2+, enkripsi data, perlindungan OWASP Top 10 |
-| NFR-02 | Kinerja | Pembelian di bawah 5 detik di luar API distributor |
-| NFR-03 | Kapasitas | Tahan lonjakan musiman dengan antrean |
-| NFR-04 | Ketersediaan | 99,5% |
-| NFR-05 | Audit | Log transaksi tidak bisa diubah |
-| NFR-06 | Kepatuhan | Aturan bea meterai dan pelindungan data |
-| NFR-07 | Kemudahan | Nyaman di ponsel dan desktop |
-| NFR-08 | Keterhubungan | API REST dan JSON |
+| NFR-01 | Security | TLS 1.2+, data encryption, OWASP Top 10 protection |
+| NFR-02 | Performance | Purchase in under 5 seconds, excluding the distributor API |
+| NFR-03 | Capacity | Handles seasonal peaks with a queue |
+| NFR-04 | Availability | 99.5% |
+| NFR-05 | Audit | Transaction logs cannot be changed |
+| NFR-06 | Compliance | Stamp duty and data protection rules |
+| NFR-07 | Ease of use | Comfortable on phone and desktop |
+| NFR-08 | Connectivity | REST API and JSON |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| User, Organisasi | peran, status verifikasi |
-| Order, Payment | jumlah, status, bukti |
-| StampSerial | nomor, status, dokumen |
-| Document | berkas, posisi, hasil, masa simpan |
-| Reseller, Commission | tingkat, kuota, komisi |
-| AuditLog | pelaku, dokumen, waktu |
+| User, Organization | role, verification status |
+| Order, Payment | amount, status, proof |
+| StampSerial | number, status, document |
+| Document | file, position, result, retention period |
+| Reseller, Commission | tier, quota, commission |
+| AuditLog | actor, document, time |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Beli satu meterai | Nomor seri tersimpan dengan status belum dipakai |
-| UAT-02 | API distributor gagal setelah bayar | Pesanan tertunda, dicoba ulang, tidak terbeli dua kali |
-| UAT-03 | Bubuhkan ke PDF | Dokumen final terunduh dan QR terbaca |
-| UAT-04 | Pakai nomor seri yang sudah terpakai | Ditolak |
-| UAT-05 | Cek nomor seri tidak dikenal | Muncul keterangan tidak ditemukan |
-| UAT-06 | Akun belum terverifikasi membeli massal | Ditolak |
-| UAT-07 | Ubah log transaksi | Tidak tersedia jalurnya |
+| UAT-01 | Buy one stamp | The serial number is saved with an unused status |
+| UAT-02 | The distributor API fails after payment | The order is held and retried, and is not bought twice |
+| UAT-03 | Stamp a PDF | The final document downloads and the QR code can be read |
+| UAT-04 | Use a serial number that is already used | Rejected |
+| UAT-05 | Check an unknown serial number | A "not found" message appears |
+| UAT-06 | An unverified account tries a bulk purchase | Rejected |
+| UAT-07 | Change a transaction log | There is no way to do it |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Dokumen banyak | FR-3.2, FR-6.1 | UAT-02 |
-| Keaslian | FR-4.4, FR-7.1 | UAT-03, UAT-05 |
-| Kepatuhan | FR-1.2, FR-8.4 | UAT-06, UAT-07 |
+| Many documents | FR-3.2, FR-6.1 | UAT-02 |
+| Authenticity | FR-4.4, FR-7.1 | UAT-03, UAT-05 |
+| Compliance | FR-1.2, FR-8.4 | UAT-06, UAT-07 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-Rencana kerja, risiko, dan keputusan project ini tidak dimuat karena bersifat internal.
+The work plan, risks, and decisions for this project are internal and are not included.
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

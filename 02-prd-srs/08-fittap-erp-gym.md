@@ -1,193 +1,191 @@
-# 08. FitTap (ERP gym)
+# 08. FitTap (gym ERP)
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](08-fittap-erp-gym.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Membership, payment, and card check-in for small gyms. Requirements document in Indonesian.
+FitTap uses a card members already own as their gym entry card. The system does not read national ID numbers or personal details.
 
-FitTap memakai kartu yang sudah dimiliki member sebagai kartu masuk gym. Sistem tidak membaca NIK atau biodata.
+![FitTap demo with sample data](../04-images/08-fittap.png)
 
-![Demo FitTap dengan data contoh](../04-images/08-fittap.png)
+*FitTap demo with sample data. Screen text is in Indonesian.*
 
-*Demo FitTap dengan data contoh.*
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian |
-| Tahap | Prototipe atau aplikasi |
-| Isi | 18 kebutuhan fungsional, 6 nonfungsional, 9 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly |
+| Stage | Prototype or application |
+| Details | 18 functional and 6 non-functional requirements, 9 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** SRS (18 kebutuhan fungsional) dan demo web.
-- **Belum:** Uji dengan kartu dan alat baca asli, serta mitra gym.
-- **Kenapa:** Hasil uji perangkat menentukan apakah ide ini layak.
+- **Done:** SRS (18 functional requirements) and a web demo.
+- **Not done:** Test with real cards and readers, and a gym partner.
+- **Why:** The hardware result decides whether the idea works.
 - **To do:**
-  - [ ] Beli satu alat baca dan uji 20 kartu
-  - [ ] Tinjau kalimat persetujuan data
-  - [ ] Uji coba di satu gym
+  - [ ] Buy one reader and test 20 cards
+  - [ ] Get consent wording reviewed
+  - [ ] Pilot at one gym
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Gym kecil butuh check-in murah tanpa mencetak kartu baru.
-- Pintu harus bekerja walau internet mati.
+- Small gyms need low-cost check-in without printing new cards.
+- The door must work even when internet is down.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Masuk cepat | Pintu terbuka di bawah 1,5 detik |
-| Tahan gangguan | Sekitar 5.000 catatan tersimpan saat internet mati |
+| Fast entry | The door opens in under 1.5 seconds |
+| Works through outages | About 5,000 records are stored while internet is down |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pemilik gym | Tahu siapa aktif dan sudah bayar | Dashboard dan paket |
-| Staf | Daftar dan perpanjang cepat | Aplikasi admin |
-| Member | Masuk tanpa kartu baru | e-KTP atau QR |
+| Gym owner | Know who is active and has paid | Dashboard and plans |
+| Staff | Register and renew quickly | Admin app |
+| Member | Enter without a new card | e-KTP (national ID card) or QR |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** satu pintu, member, paket, pencatatan bayar manual, check-in, mode tanpa internet.
-- **Belum termasuk:** verifikasi NIK ke Dukcapil, pembayaran otomatis, dan banyak cabang.
+- **First version:** one door, members, plans, manual payment records, check-in, and offline mode.
+- **Not included yet:** national ID checks with the civil registry, automatic payments, and multiple branches.
 
-### Aturan bisnis
+### Business rules
 
-1. Kartu tidak didaftarkan tanpa persetujuan member.
-2. Member yang sama tidak bisa masuk ulang dalam 2 menit.
-3. Catatan masuk disimpan 12 bulan lalu dianonimkan.
+1. A card is not registered without the member's consent.
+2. The same member cannot enter again within 2 minutes.
+3. Entry records are kept for 12 months, then anonymized.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Perangkat pintu, aplikasi ponsel, dan web admin memakai satu layanan pusat. Data tiap gym terpisah, dan rincian pengamanannya disamarkan.
+The door device, phone app, and web admin use one central service. Each gym's data is separate, and security details are masked.
 
-### Alur utama
+### Main flow
 
-1. Member menempelkan kartu.
-2. Sistem memeriksa kartu dan langganan.
-3. Pintu terbuka atau alasan penolakan tampil.
-4. Catatan masuk muncul di dashboard.
+1. The member taps a card.
+2. The system checks the card and subscription.
+3. The door opens or the reason for refusal is shown.
+4. The entry record appears on the dashboard.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Tenant dan member
+#### Tenants and members
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Pemilik gym mendaftar dan mendapat ruang data terpisah | M |
-| FR-02 | Pemilik membuat cabang, paket, dan akun staf dengan peran owner, admin, staff | M |
-| FR-03 | Staf mencatat member; persetujuan data wajib tersimpan sebelum kartu didaftarkan | M |
-| FR-04 | Staf memotret member untuk pemeriksaan visual | M |
+| FR-01 | A gym owner registers and gets a separate data space | M |
+| FR-02 | The owner creates branches, plans, and staff accounts with owner, admin, and staff roles | M |
+| FR-03 | Staff register members; data consent must be saved before a card is registered | M |
+| FR-04 | Staff take a member photo for visual checks | M |
 
-#### Kartu dan perangkat
+#### Cards and devices
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-05 | Disamarkan: rincian internal perusahaan | M |
-| FR-06 | Sistem menerima kartu cadangan dan QR yang berganti tiap 30 detik | S |
-| FR-07 | Disamarkan: rincian internal perusahaan | M |
-| FR-08 | Admin mencabut kartu hilang dan perangkat yang dicuri | M |
+| FR-05 | Masked: internal company details | M |
+| FR-06 | The system accepts backup cards and a QR code that changes every 30 seconds | S |
+| FR-07 | Masked: internal company details | M |
+| FR-08 | The admin revokes lost cards and stolen devices | M |
 
 #### Check-in
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-09 | Sistem memeriksa kartu, langganan, kuota, jam akses, lalu jeda masuk ulang secara berurutan | M |
-| FR-10 | Pintu terbuka 3 detik bila lolos; alasan ditampilkan bila ditolak | M |
-| FR-11 | Pintu tetap memutuskan dari daftar lokal saat internet mati | M |
-| FR-12 | Catatan masuk yang tertunda dikirim setelah tersambung | M |
-| FR-13 | Tombol keluar membuka pintu tanpa internet | M |
+| FR-09 | The system checks the card, subscription, quota, access hours, and re-entry delay, in that order | M |
+| FR-10 | The door opens for 3 seconds when approved; the reason is shown when refused | M |
+| FR-11 | The door still decides from a local list when internet is down | M |
+| FR-12 | Delayed entry records are sent once connected | M |
+| FR-13 | The exit button opens the door without internet | M |
 
-#### Langganan dan laporan
+#### Subscriptions and reports
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-14 | Staf mendaftarkan dan memperpanjang langganan serta mencatat pembayaran tunai atau QRIS | M |
-| FR-15 | Dashboard menampilkan ringkasan hari ini dan riwayat masuk | M |
-| FR-16 | Member meminta ekspor atau penghapusan data | M |
-| FR-17 | Pembayaran otomatis lewat payment gateway | C |
-| FR-18 | Pengingat perpanjangan lewat WhatsApp | C |
+| FR-14 | Staff register and renew subscriptions and record cash or QRIS payments | M |
+| FR-15 | The dashboard shows today's summary and entry history | M |
+| FR-16 | Members request a data export or deletion | M |
+| FR-17 | Automatic payments through a payment gateway | C |
+| FR-18 | Renewal reminders through WhatsApp | C |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Kinerja | Keputusan lokal di bawah 200 ms; total di bawah 1,5 detik |
-| NFR-02 | Keamanan | Disamarkan: rincian internal perusahaan |
-| NFR-03 | Privasi | Mengikuti UU Pelindungan Data Pribadi; NIK dan biometrik tidak dibaca |
-| NFR-04 | Ketahanan | Pintu bekerja tanpa internet dan punya cadangan daya |
-| NFR-05 | Isolasi | Data antargym terpisah dan diuji otomatis |
-| NFR-06 | Keselamatan | Disamarkan: rincian internal perusahaan |
+| NFR-01 | Performance | Local decision in under 200 ms; total under 1.5 seconds |
+| NFR-02 | Security | Masked: internal company details |
+| NFR-03 | Privacy | Follows Indonesia's Personal Data Protection Law; national ID numbers and biometrics are not read |
+| NFR-04 | Resilience | The door works without internet and has backup power |
+| NFR-05 | Isolation | Data is separated between gyms and tested automatically |
+| NFR-06 | Safety | Masked: internal company details |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| tenants, branches, profiles | gym, cabang, staf |
-| members | kode, nama, foto, waktu persetujuan |
-| Kartu | jenis, status |
-| plans, subscriptions, payments | durasi, kuota, jam akses, pembayaran |
-| devices | jenis, versi, terakhir aktif |
-| access_logs | keputusan, sumber, waktu |
+| tenants, branches, profiles | gym, branch, staff |
+| members | code, name, photo, consent time |
+| Card | type, status |
+| plans, subscriptions, payments | duration, quota, access hours, payment |
+| devices | type, version, last active |
+| access_logs | decision, source, time |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Kartu terdaftar dengan langganan aktif | Pintu terbuka dan catatan tersimpan |
-| UAT-02 | Langganan habis | Ditolak dengan alasan masa berlaku |
-| UAT-03 | Internet mati, kartu ada di daftar lokal | Pintu terbuka; catatan terkirim saat tersambung |
-| UAT-04 | Daftar kartu tanpa persetujuan | Ditolak |
-| UAT-05 | Kartu dicabut admin | Ditolak setelah sinkron berikutnya |
-| UAT-06 | Tempel ulang dalam 2 menit | Ditolak karena jeda masuk |
-| UAT-07 | Staf gym A membuka data gym B | Akses ditolak |
-| UAT-08 | Disamarkan: rincian internal perusahaan | Disamarkan: rincian internal perusahaan |
-| UAT-09 | e-KTP asli tipe A dan B | Keduanya terbaca; ini uji penentu sebelum dijual |
+| UAT-01 | Registered card with an active subscription | The door opens and the record is saved |
+| UAT-02 | The subscription has expired | Refused, with the expiry given as the reason |
+| UAT-03 | Internet is down and the card is on the local list | The door opens; the record is sent once connected |
+| UAT-04 | Register a card without consent | Rejected |
+| UAT-05 | The admin revokes a card | Refused after the next sync |
+| UAT-06 | Tap again within 2 minutes | Refused because of the re-entry delay |
+| UAT-07 | Gym A staff open gym B data | Access denied |
+| UAT-08 | Masked: internal company details | Masked: internal company details |
+| UAT-09 | Real e-KTP cards of types A and B | Both can be read; this is the deciding test before any sale |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Tanpa kartu baru | FR-05, FR-06 | UAT-01, UAT-09 |
-| Internet mati | FR-11, FR-12 | UAT-03 |
-| Data kependudukan | FR-03, FR-05, FR-16 | UAT-04 |
-| Keselamatan | FR-13 | UAT-08 |
+| No new cards | FR-05, FR-06 | UAT-01, UAT-09 |
+| Internet down | FR-11, FR-12 | UAT-03 |
+| Population data | FR-03, FR-05, FR-16 | UAT-04 |
+| Safety | FR-13 | UAT-08 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| 1. Uji meja | Kartu asli dan alat terbaca |
-| 2. Aplikasi dan server | Alur daftar sampai masuk |
-| 3. Uji satu gym | Dipakai harian |
-| 4. Berlangganan | Bayar otomatis, banyak cabang |
+| 1. Bench test | Real cards and device can be read |
+| 2. App and server | Flow from registration to entry |
+| 3. Trial at one gym | Used every day |
+| 4. Subscriptions | Automatic payment, multiple branches |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Sebagian e-KTP tidak terbaca | Produk tidak bisa dijual | Uji dua tipe kartu sebelum janji ke klien |
-| Kebocoran data | Pelanggaran hukum | Hanya hasil acak yang disimpan |
+| Some e-KTP cards cannot be read | The product cannot be sold | Test both card types before promising clients |
+| Data leak | Breach of law | Only a hashed value is stored |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| NIK tidak dibaca | Perlu kerja sama resmi dan berisiko tinggi |
-| Satu cabang lebih dulu | Membatasi biaya dan kerumitan |
+| National ID numbers are not read | It needs official cooperation and carries high risk |
+| One branch first | Limits cost and complexity |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat. Sebanyak 2 kebutuhan disamarkan.
+Prices, capital, partner names, permits, security details, and source code are not included. 2 requirements are masked.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

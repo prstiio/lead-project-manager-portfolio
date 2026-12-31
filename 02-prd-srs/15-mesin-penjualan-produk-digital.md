@@ -1,248 +1,246 @@
-# 15. Mesin Penjualan Produk Digital
+# 15. Digital product sales engine
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](15-mesin-penjualan-produk-digital.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Workflow from content to payment, with targets and measurement. Requirements document in Indonesian.
+This document turns marketing into a measurable flow, from prospective buyer to payment.
 
-Dokumen ini mengubah pemasaran menjadi alur yang bisa diukur, dari calon pembeli sampai pembayaran.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian, sedang dikerjakan |
-| Tahap | Kebutuhan siap, produk belum dibangun |
-| Isi | 43 kebutuhan fungsional, 9 nonfungsional, 7 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly, in progress |
+| Stage | Requirements ready, product not built |
+| Details | 43 functional and 9 non-functional requirements, 7 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** SRS (43 kebutuhan fungsional), naskah penjualan, dan konten media sosial yang sudah tayang.
-- **Belum:** Pencatatan calon pembeli, dashboard, dan penjualan pertama.
-- **Kenapa:** Produk pertama harus siap sebelum alat penjualan dibangun.
+- **Done:** SRS (43 functional requirements), sales scripts, and social content that is already published.
+- **Not done:** Lead tracking, dashboard, and first sale.
+- **Why:** The first product must be ready before sales tools are built.
 - **To do:**
-  - [ ] Jual produk pertama ke jaringan kecil
-  - [ ] Catat calon pembeli di spreadsheet
-  - [ ] Otomatiskan yang berulang saja
+  - [ ] Sell the first product to a small network
+  - [ ] Record leads in a spreadsheet
+  - [ ] Automate only what repeats
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Konten dibuat tanpa tahu mana yang menghasilkan pembeli.
-- Calon pembeli terlambat dibalas.
-- Iklan mudah menghabiskan uang sebelum penawaran terbukti.
+- Content is made without knowing which pieces bring buyers.
+- Prospective buyers get late replies.
+- Ads can easily use up money before the offer is proven.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Respons cepat | 90% calon pembeli dibalas dalam 5 menit pada jam kerja |
-| Sumber jelas | Setiap calon pembeli bisa dilacak sampai hasil akhirnya |
+| Fast response | 90% of prospective buyers get a reply within 5 minutes during working hours |
+| Clear source | Every prospective buyer can be tracked to the final outcome |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pemilik | Keputusan mingguan | Dashboard |
-| Pemasar | Jadwal dan hasil konten | Kalender dan pelacakan |
-| Penjual | Tindak lanjut | Daftar calon pembeli |
-| Afiliator | Komisi | Tautan unik |
+| Owner | Weekly decisions | Dashboard |
+| Marketer | Content schedule and results | Calendar and tracking |
+| Salesperson | Follow-up | List of prospective buyers |
+| Affiliate | Commission | Unique link |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** satu produk, konten organik, halaman jual, daftar calon pembeli, tautan bayar, sasaran mingguan.
-- **Belum termasuk:** iklan besar, banyak produk sekaligus, dan promosi kripto.
+- **First version:** one product, organic content, a sales page, a list of prospective buyers, payment links, and weekly targets.
+- **Not included yet:** large ad spending, many products at once, and crypto promotion.
 
-### Aturan bisnis
+### Business rules
 
-1. Tidak ada iklan sebelum penawaran, bukti, dan alur penjualan siap.
-2. Satu produk dan satu kanal utama pada satu waktu.
-3. Penjualan yang gagal wajib punya alasan.
-4. Pesan hanya untuk orang yang menyetujui.
+1. No ads before the offer, evidence, and sales flow are ready.
+2. One product and one main channel at a time.
+3. Every lost sale must have a reason.
+4. Messages go only to people who agreed to receive them.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Halaman jual mengirim calon pembeli ke daftar CRM. n8n memberi tahu penanggung jawab, dan pembayaran memperbarui status. Dashboard membaca data yang sama.
+The sales page sends prospective buyers to the CRM list. n8n notifies the person in charge, and payments update the status. The dashboard reads the same data.
 
-### Alur utama
+### Main flow
 
-1. Riset dan wawancara calon pembeli.
-2. Pesan dan konten disusun.
-3. Pengunjung masuk ke halaman jual.
-4. Calon pembeli dicatat dan dibalas.
-5. Pembayaran diterima dan pembeli dibimbing.
-6. Hasil ditinjau tiap minggu.
+1. Research and interview prospective buyers.
+2. Prepare messages and content.
+3. Visitors reach the sales page.
+4. Prospective buyers are recorded and answered.
+5. Payment is received and the buyer is guided.
+6. Results are reviewed every week.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Merek
+#### Brand
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-BR-01 | Sistem menyimpan brand brief per produk: ICP, janji hasil, pesan inti, tone, bukti. | M |
-| FR-BR-02 | Perpustakaan aset (logo, warna, template, testimoni, studi kasus) dengan versi dan label produk. | S |
-| FR-BR-03 | Papan bukti sosial: setiap testimoni/studi kasus punya sumber dan izin tayang. | S |
+| FR-BR-01 | The system stores a brand brief per product: ideal customer profile, promised result, key message, tone, and evidence. | M |
+| FR-BR-02 | Asset library (logos, colors, templates, testimonials, case studies) with versions and product labels. | S |
+| FR-BR-03 | Social proof board: every testimonial or case study has a source and permission to publish. | S |
 
-#### Konten
+#### Content
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-CT-01 | Kalender konten mingguan per kanal dengan pilar, status (ide, draft, review, terjadwal, terbit), dan penanggung jawab. | M |
-| FR-CT-02 | Generator UTM standar (sumber, medium, kampanye, konten) agar atribusi konsisten. | M |
-| FR-CT-03 | Alur review dan persetujuan sebelum terbit; checklist kepatuhan (klaim, kebijakan iklan). | S |
-| FR-CT-04 | Pelacakan performa per aset (jangkauan, ER, klik, lead) terhubung ke KPI. | S |
+| FR-CT-01 | Weekly content calendar per channel with pillar, status (idea, draft, review, scheduled, published), and person in charge. | M |
+| FR-CT-02 | Standard UTM generator (source, medium, campaign, content) for consistent attribution. | M |
+| FR-CT-03 | Review and approval before publishing; compliance checklist (claims, ad policies). | S |
+| FR-CT-04 | Performance tracking per asset (reach, engagement rate, clicks, leads) linked to KPIs. | S |
 
-#### Halaman jual
+#### Sales page
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-LP-01 | Template landing page per produk dengan blok: janji hasil, bukti, demo, harga, FAQ, CTA. | M |
-| FR-LP-02 | Form lead dan tombol WhatsApp yang menangkap UTM, perangkat, dan consent. | M |
-| FR-LP-03 | Pemasangan pixel/conversion API dan event standar (view, lead, checkout, purchase). | M |
-| FR-LP-04 | Dukungan uji A/B untuk judul dan CTA; laporan CVR per varian. | S |
-| FR-LP-05 | Pemantauan kecepatan halaman dan tampilan mobile. | S |
+| FR-LP-01 | Landing page template per product with blocks for promised result, evidence, demo, price, FAQ, and call to action. | M |
+| FR-LP-02 | Lead form and WhatsApp button that capture UTM, device, and consent. | M |
+| FR-LP-03 | Pixel and conversion API setup with standard events (view, lead, checkout, purchase). | M |
+| FR-LP-04 | A/B testing for titles and calls to action; conversion rate report per variant. | S |
+| FR-LP-05 | Monitor page speed and mobile display. | S |
 
-#### Iklan
+#### Ads
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AD-01 | Registri kampanye: tujuan, audiens, kreatif, budget harian/bulanan, target CPL. | M |
-| FR-AD-02 | Impor biaya dan hasil harian dari platform iklan (manual CSV di fase 1, API di fase 2). | M |
-| FR-AD-03 | Aturan kill/scale otomatis berupa rekomendasi dan peringatan | S |
-| FR-AD-04 | Hard cap budget; peringatan saat 80% dan 100% terpakai. | M |
+| FR-AD-01 | Campaign register: goal, audience, creative, daily or monthly budget, and target cost per lead. | M |
+| FR-AD-02 | Import daily costs and results from ad platforms (manual CSV in phase 1, API in phase 2). | M |
+| FR-AD-03 | Automatic stop or scale rules, shown as recommendations and warnings | S |
+| FR-AD-04 | Hard budget cap; warnings at 80% and 100% used. | M |
 
-#### Calon pembeli
+#### Prospective buyers
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-CRM-01 | Pencatatan lead dari form, WhatsApp, dan impor; deduplikasi berdasarkan nomor/email. | M |
-| FR-CRM-02 | Skor lead berdasarkan profil, sumber, dan perilaku; penetapan otomatis ke MQL/SQL. | S |
-| FR-CRM-03 | Pipeline dengan tahap sesuai 4.3, catatan, riwayat, dan stempel waktu perpindahan. | M |
-| FR-CRM-04 | Notifikasi lead baru ke penanggung jawab dan alarm jika belum direspons dalam 5 menit jam kerja. | M |
-| FR-CRM-05 | Urutan follow-up (WhatsApp/email) otomatis dengan opt-in dan opsi berhenti. | S |
-| FR-CRM-06 | Segmentasi dan tag per produk, sumber, dan tahap. | S |
+| FR-CRM-01 | Record leads from forms, WhatsApp, and imports; remove duplicates by phone number or email. | M |
+| FR-CRM-02 | Lead score based on profile, source, and behavior; automatic MQL/SQL assignment. | S |
+| FR-CRM-03 | Pipeline with stages, notes, history, and a timestamp for each move. | M |
+| FR-CRM-04 | Notify the person in charge of a new lead, with an alarm if there is no response within 5 working-hour minutes. | M |
+| FR-CRM-05 | Automatic follow-up sequence (WhatsApp/email) with opt-in and a stop option. | S |
+| FR-CRM-06 | Segments and tags by product, source, and stage. | S |
 
-#### Penutupan penjualan
+#### Closing sales
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-CL-01 | Pembuatan penawaran/invoice dari template per produk. | M |
-| FR-CL-02 | Tautan pembayaran (QRIS/VA/e-wallet) dan pencatatan status bayar otomatis. | M |
-| FR-CL-03 | Perpustakaan jawaban keberatan (harga, kepercayaan, waktu, kompetitor) yang dapat dipanggil dari CRM. | S |
-| FR-CL-04 | Pencatatan Closed Lost wajib dengan alasan; laporan win/loss per produk. | M |
-| FR-CL-05 | Penjadwalan demo dan pengingat otomatis untuk menaikkan show rate. | S |
+| FR-CL-01 | Create quotes and invoices from templates per product. | M |
+| FR-CL-02 | Payment links (QRIS/virtual account/e-wallet) and automatic payment status. | M |
+| FR-CL-03 | Library of answers to objections (price, trust, time, competitors) available from the CRM. | S |
+| FR-CL-04 | Closed Lost needs a reason; win/loss report per product. | M |
+| FR-CL-05 | Demo scheduling and automatic reminders to raise attendance. | S |
 
-#### Pelanggan baru dan lama
+#### New and existing customers
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-ON-01 | Urutan onboarding per produk (hari 0, 1, 3, 7) dan pelacakan aktivasi. | M |
-| FR-ON-02 | Pelacakan penggunaan, churn, dan pemicu penawaran upgrade. | S |
-| FR-ON-03 | Survei NPS/CSAT otomatis dan permintaan testimoni setelah momen sukses. | S |
+| FR-ON-01 | Onboarding sequence per product (days 0, 1, 3, 7) and activation tracking. | M |
+| FR-ON-02 | Track usage, churn, and triggers for upgrade offers. | S |
+| FR-ON-03 | Automatic NPS/CSAT surveys and testimonial requests after a success moment. | S |
 
-#### Afiliasi
+#### Affiliates
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AF-01 | Pendaftaran mitra dan pembuatan link/kode unik. | S |
-| FR-AF-02 | Pelacakan klik, lead, dan penjualan per mitra; komisi hanya untuk penjualan valid. | S |
-| FR-AF-03 | Dasbor mitra, aturan komisi, dan pencatatan pembayaran komisi. | C |
+| FR-AF-01 | Partner registration and unique links or codes. | S |
+| FR-AF-02 | Track clicks, leads, and sales per partner; commission only for valid sales. | S |
+| FR-AF-03 | Partner dashboard, commission rules, and commission payment records. | C |
 
-#### Sasaran dan ukuran
+#### Targets and measures
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-OK-01 | Pembuatan Objective dan Key Result per kuartal, per produk, dan per pemilik. | M |
-| FR-OK-02 | Key Result dapat ditautkan ke metrik sistem (lead, CPL, close rate, CAC, aktivasi) sehingga nilai terisi otomatis. | M |
-| FR-OK-03 | Check-in mingguan: nilai terkini, skor kepercayaan 0-10, catatan hambatan. | M |
-| FR-OK-04 | Dasbor funnel dari impresi hingga closing dengan filter produk, kanal, dan periode. | M |
-| FR-OK-05 | Perhitungan CAC, LTV, LTV/CAC, ROAS, dan payback otomatis. | S |
-| FR-OK-06 | Peringatan saat KPI keluar ambang (CPL tinggi, respons lambat, close rate turun). | S |
-| FR-OK-07 | Penilaian OKR akhir kuartal (0,0-1,0) dan ekspor laporan. | S |
+| FR-OK-01 | Create Objectives and Key Results per quarter, product, and owner. | M |
+| FR-OK-02 | Key Results can link to system metrics (leads, cost per lead, close rate, CAC, activation) so values fill in automatically. | M |
+| FR-OK-03 | Weekly check-in: current value, confidence score 0–10, and notes on obstacles. | M |
+| FR-OK-04 | Funnel dashboard from impression to closing, filtered by product, channel, and period. | M |
+| FR-OK-05 | Automatic calculation of CAC, LTV, LTV/CAC, ROAS, and payback. | S |
+| FR-OK-06 | Warnings when a KPI leaves its range (high cost per lead, slow response, falling close rate). | S |
+| FR-OK-07 | End-of-quarter OKR scoring (0.0–1.0) and report export. | S |
 
-#### Otomasi
+#### Automation
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AU-01 | Orkestrasi alur (lead masuk, notifikasi, follow-up, pengingat) melalui n8n atau setara. | M |
-| FR-AU-02 | Ringkasan harian dan mingguan KPI dikirim otomatis (WhatsApp/email). | S |
-| FR-AU-03 | Log setiap otomasi dan penanganan kegagalan dengan percobaan ulang. | S |
+| FR-AU-01 | Orchestrate flows (new lead, notification, follow-up, reminder) with n8n or a similar tool. | M |
+| FR-AU-02 | Daily and weekly KPI summaries sent automatically (WhatsApp/email). | S |
+| FR-AU-03 | Log every automation and handle failures with retries. | S |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Keamanan | Autentikasi, role-based access (owner, marketing, sales, mitra), enkripsi saat transit dan diam, audit log perubahan data. |
-| NFR-02 | Privasi | Kepatuhan UU Pelindungan Data Pribadi: consent eksplisit, hak hapus/ekspor data, minimalisasi data, opt-out pesan. |
-| NFR-03 | Kinerja | Landing page LCP &lt; 2,5 detik pada 4G; dasbor termuat &lt; 3 detik untuk 12 bulan data. |
-| NFR-04 | Ketersediaan | Target 99,5% untuk landing page dan form lead; cadangan data harian. |
-| NFR-05 | Keandalan data | Atribusi UTM konsisten; deduplikasi lead; idempoten pada webhook pembayaran. |
-| NFR-06 | Skalabilitas | Mampu menangani peningkatan 10x lead tanpa perubahan arsitektur besar. |
-| NFR-07 | Observabilitas | Log, metrik, dan peringatan untuk otomasi dan integrasi gagal. |
-| NFR-08 | Kegunaan | Responsif seluler; antarmuka berbahasa Indonesia; alur kerja harian selesai dalam 15 menit. |
-| NFR-09 | Kepatuhan pesan | Pengiriman WhatsApp/email hanya untuk kontak ber-opt-in dan mengikuti kebijakan platform. |
+| NFR-01 | Security | Authentication, role-based access (owner, marketing, sales, partner), encryption in transit and at rest, and an audit log of data changes. |
+| NFR-02 | Privacy | Compliance with Indonesia's Personal Data Protection Law: explicit consent, rights to delete and export data, data minimization, and message opt-out. |
+| NFR-03 | Performance | Landing page LCP &lt; 2.5 seconds on 4G; the dashboard loads 12 months of data in &lt; 3 seconds. |
+| NFR-04 | Availability | 99.5% target for the landing page and lead form; daily data backup. |
+| NFR-05 | Data reliability | Consistent UTM attribution; lead deduplication; idempotent payment webhooks. |
+| NFR-06 | Scalability | Handles 10x more leads without major architecture changes. |
+| NFR-07 | Observability | Logs, metrics, and alerts for failed automations and integrations. |
+| NFR-08 | Usability | Mobile responsive; Indonesian interface; daily work done within 15 minutes. |
+| NFR-09 | Messaging compliance | WhatsApp and email go only to contacts who opted in and follow platform policies. |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Product, Segment | masalah, janji, bukti |
-| ContentAsset, Campaign | kanal, jadwal, hasil |
-| Lead, Interaction, Deal | sumber, tahap, alasan |
-| Payment, Customer | status, aktivasi |
-| AffiliatePartner, Commission | kode, komisi |
-| Objective, KeyResult, CheckIn | target, nilai, hambatan |
+| Product, Segment | problem, promise, evidence |
+| ContentAsset, Campaign | channel, schedule, results |
+| Lead, Interaction, Deal | source, stage, reason |
+| Payment, Customer | status, activation |
+| AffiliatePartner, Commission | code, commission |
+| Objective, KeyResult, CheckIn | target, value, obstacles |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Isi formulir dari tautan berkode | Calon pembeli tercatat lengkap dengan sumbernya |
-| UAT-02 | Nomor yang sama mengisi dua kali | Data digabung |
-| UAT-03 | Tidak dibalas 5 menit pada jam kerja | Alarm terkirim |
-| UAT-04 | Tutup penjualan gagal tanpa alasan | Ditolak |
-| UAT-05 | Pembayaran berhasil | Status berubah dan panduan awal terkirim |
-| UAT-06 | Anggaran iklan 100% terpakai | Peringatan dan penghentian |
-| UAT-07 | Orang meminta berhenti dihubungi | Tidak masuk pengiriman berikutnya |
+| UAT-01 | Fill in the form from a coded link | The prospective buyer is recorded with the source |
+| UAT-02 | The same number fills in the form twice | The data is merged |
+| UAT-03 | No reply within 5 minutes during working hours | An alarm is sent |
+| UAT-04 | Close a lost sale without a reason | Rejected |
+| UAT-05 | A payment succeeds | The status changes and the starter guide is sent |
+| UAT-06 | 100% of the ad budget is used | Warning and stop |
+| UAT-07 | A person asks not to be contacted | They are left out of the next message |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Konten tak terukur | FR-CT-02, FR-CRM-01 | UAT-01 |
-| Respons lambat | FR-CRM-04 | UAT-03 |
-| Iklan boros | FR-AD-04 | UAT-06 |
+| Content is not measured | FR-CT-02, FR-CRM-01 | UAT-01 |
+| Slow response | FR-CRM-04 | UAT-03 |
+| Wasted ad spending | FR-AD-04 | UAT-06 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| 2. Bukti dan ulasan | Ulasan jujur, perbaikan pesan |
-| 3. Kanal sosial | Jual di akun yang siap |
-| 4. Iklan kecil | Uji pesan |
+| 2. Evidence and reviews | Honest reviews and better messages |
+| 3. Social channels | Sell on accounts that are ready |
+| 4. Small ads | Message testing |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Terlalu banyak kanal | Tidak ada yang tumbuh | Satu kanal utama |
-| Klaim kesehatan salah | Merugikan pembaca | Setiap klaim punya sumber |
+| Too many channels | None of them grow | One main channel |
+| Wrong health claims | Readers are harmed | Every claim has a source |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| Iklan ditahan | Penawaran belum terbukti |
-| Produk utama berganti ke buku | Paling dekat dengan penjualan |
+| Ads are on hold | The offer is not proven yet |
+| The main product is now a book | It is closest to a sale |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

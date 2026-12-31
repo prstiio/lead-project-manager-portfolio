@@ -1,148 +1,146 @@
 # 06. Solo Orchestra
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](06-solo-orchestra.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** AI-assisted operations package for solo founders and small agencies. Requirements document in Indonesian.
+AI-assisted operations package for solo founders and small agencies.
 
-Paket operasional berbantuan AI untuk pendiri tunggal dan agensi kecil.
+**Note:** this is an early draft written on 31 December 2026. It has not been checked with prospective users.
 
-**Catatan:** ini draf awal yang ditulis 31 Desember 2026. Isinya belum diperiksa bersama calon pengguna.
+![Solo Orchestra landing page design](../04-images/06-solo-orchestra.png)
 
-![Desain halaman Solo Orchestra](../04-images/06-solo-orchestra.png)
+*Solo Orchestra landing page design. Screen text is in Indonesian.*
 
-*Desain halaman Solo Orchestra.*
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | Draf awal PRD dan SRS |
-| Hasil sejauh ini | Belum |
-| Tahap | Blueprint atau mockup |
-| Isi | 8 kebutuhan fungsional, 4 nonfungsional, 4 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Early PRD and SRS draft |
+| Result so far | Not yet |
+| Stage | Blueprint or mockup |
+| Details | 8 functional and 4 non-functional requirements, 4 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Blueprint produk dan desain halaman jual.
-- **Belum:** Pemasangan komponen, pengujian, dan pelanggan.
-- **Kenapa:** Minat pasar harus terbukti sebelum dibangun.
+- **Done:** Product blueprint and a landing page design.
+- **Not done:** Component installation, testing, and customers.
+- **Why:** Demand must be proven before building.
 - **To do:**
-  - [ ] Wawancara 10 calon pelanggan
-  - [ ] Pilih satu segmen
-  - [ ] Jalankan satu uji coba dengan catatan biaya
+  - [ ] Interview 10 potential customers
+  - [ ] Choose one niche
+  - [ ] Run one pilot with cost tracking
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Pendiri tunggal mengerjakan penjualan, administrasi, dan layanan sekaligus.
-- Alat AI yang terpisah sulit diawasi.
-- Tindakan otomatis tanpa persetujuan bisa merugikan usaha.
+- Solo founders handle sales, administration, and service at the same time.
+- Separate AI tools are hard to supervise.
+- Automatic actions without approval can harm the business.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Pekerjaan rutin berkurang | Waktu sebelum dan sesudah dicatat |
-| Pemilik tetap memegang kendali | Semua tindakan berisiko menunggu persetujuan |
-| Mudah dimulai | Satu alur kerja berjalan pada minggu pertama |
+| Less routine work | Time before and after is recorded |
+| The owner stays in control | Every risky action waits for approval |
+| Easy to start | One workflow runs in the first week |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pendiri tunggal | Pekerjaan rutin lebih ringan | Alur siap pakai |
-| Agensi kecil | Tugas klien lebih rapi | Papan tugas dan catatan |
-| Staf | Tahu apa yang perlu diperiksa | Antrean persetujuan |
+| Solo founder | Lighter routine work | Ready-to-use workflows |
+| Small agency | Tidier client tasks | Task board and notes |
+| Staff | Know what to check | Approval queue |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** satu jenis usaha, papan tugas, basis pengetahuan, draf dari AI, dan persetujuan.
-- **Belum termasuk:** pembayaran otomatis, tanda tangan otomatis, dan banyak jenis usaha sekaligus.
+- **First version:** one type of business, a task board, a knowledge base, AI drafts, and approvals.
+- **Not included yet:** automatic payments, automatic signatures, and many business types at once.
 
-### Aturan bisnis
+### Business rules
 
-1. AI hanya membuat draf untuk pesan keluar, uang, dan kontrak.
-2. Pemilik bisa menghentikan semua otomasi kapan saja.
-3. Data satu pelanggan tidak dipakai untuk pelanggan lain.
-4. Pemakaian AI berhenti saat batas anggaran tercapai.
+1. AI only drafts outgoing messages, money matters, and contracts.
+2. The owner can stop all automation at any time.
+3. One customer's data is not used for another customer.
+4. AI use stops when the budget limit is reached.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Rangkaian alat siap pakai untuk tugas, pengetahuan, otomasi, dan model AI. Komponen dipilih setelah lisensi dan keamanannya diperiksa.
+A set of ready-made tools for tasks, knowledge, automation, and AI models. Components are chosen after their licenses and security are checked.
 
-### Alur utama
+### Main flow
 
-1. Pemilik mengisi profil usaha dan aturan kerja.
-2. Permintaan masuk menjadi tugas.
-3. AI menyiapkan draf dari pengetahuan usaha.
-4. Pemilik menyetujui atau memperbaiki.
-5. Hasil dan biaya dicatat.
+1. The owner fills in the business profile and working rules.
+2. Incoming requests become tasks.
+3. AI prepares a draft from the business knowledge.
+4. The owner approves or corrects it.
+5. Results and costs are recorded.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Kebutuhan utama
+#### Main requirements
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Pemilik mengisi profil usaha, layanan, dan aturan | M |
-| FR-02 | Sistem mengubah pesan masuk menjadi tugas | M |
-| FR-03 | AI membuat draf dari pengetahuan yang disetujui | M |
-| FR-04 | Tindakan berisiko menunggu persetujuan | M |
-| FR-05 | Pemilik menghentikan semua otomasi | M |
-| FR-06 | Sistem mencatat pemakaian dan biaya AI | M |
-| FR-07 | Sistem mengirim ringkasan harian | S |
-| FR-08 | Pemilik memasang paket alur untuk jenis usahanya | S |
+| FR-01 | The owner fills in the business profile, services, and rules | M |
+| FR-02 | The system turns incoming messages into tasks | M |
+| FR-03 | AI writes drafts from approved knowledge | M |
+| FR-04 | Risky actions wait for approval | M |
+| FR-05 | The owner stops all automation | M |
+| FR-06 | The system records AI use and cost | M |
+| FR-07 | The system sends a daily summary | S |
+| FR-08 | The owner installs a workflow pack for their type of business | S |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Keamanan | Setiap alat hanya mendapat akses yang diperlukan |
-| NFR-02 | Privasi | Data tiap pelanggan terpisah |
-| NFR-03 | Portabilitas | Data bisa diekspor dalam format terbuka |
-| NFR-04 | Kemudahan | Bisa dipakai tanpa kemampuan coding |
+| NFR-01 | Security | Each tool gets only the access it needs |
+| NFR-02 | Privacy | Each customer's data is separate |
+| NFR-03 | Portability | Data can be exported in open formats |
+| NFR-04 | Ease of use | Usable without coding skills |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Profil usaha | layanan, gaya bahasa, aturan |
-| Tugas | sumber, status, pemilik |
-| Draf dan persetujuan | isi, versi, keputusan |
-| Pemakaian AI | tugas, jumlah, biaya |
+| Business profile | services, tone of voice, rules |
+| Task | source, status, owner |
+| Draft and approval | content, version, decision |
+| AI use | task, amount, cost |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | AI ingin mengirim pesan ke pelanggan | Pesan menunggu persetujuan |
-| UAT-02 | Draf diubah setelah disetujui | Persetujuan batal |
-| UAT-03 | Tombol berhenti ditekan | Tidak ada otomasi baru yang berjalan |
-| UAT-04 | Batas biaya tercapai | Permintaan AI berikutnya ditolak |
+| UAT-01 | AI wants to message a customer | The message waits for approval |
+| UAT-02 | A draft is changed after approval | The approval is void |
+| UAT-03 | The stop button is pressed | No new automation runs |
+| UAT-04 | The cost limit is reached | The next AI request is refused |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Pekerjaan menumpuk | FR-02, FR-03 | UAT-01 |
-| Otomasi tanpa kendali | FR-04, FR-05 | UAT-01, UAT-02, UAT-03 |
-| Biaya tidak terlihat | FR-06 | UAT-04 |
+| Work piles up | FR-02, FR-03 | UAT-01 |
+| Automation without control | FR-04, FR-05 | UAT-01, UAT-02, UAT-03 |
+| Costs are not visible | FR-06 | UAT-04 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Jawaban AI salah | Pelanggan salah informasi | Persetujuan manusia dan sumber jawaban |
-| Terlalu banyak alat | Sulit dipasang | Mulai dari satu alur |
+| AI gives a wrong answer | Customers get wrong information | Human approval and answer sources |
+| Too many tools | Hard to install | Start with one workflow |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf ini disusun dengan bantuan AI dan masih perlu saya tinjau.
+This draft was prepared with AI help and still needs my review.

@@ -1,165 +1,163 @@
 # 09. Olagon AI Gateway
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](09-olagon-ai-gateway.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** One API key for several AI models with prepaid local-currency credit. Requirements document in Indonesian.
+Olagon gives developers one API key for several AI models with prepaid credit.
 
-Olagon memberi pengembang satu kunci API untuk beberapa model AI dengan kredit prabayar.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Ditahan |
-| Tahap | Kebutuhan siap, produk belum dibangun |
-| Isi | 20 kebutuhan fungsional, 5 nonfungsional, 7 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | On hold |
+| Stage | Requirements ready, product not built |
+| Details | 20 functional and 5 non-functional requirements, 7 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Rancangan usaha dan kebutuhan (20 kebutuhan fungsional).
-- **Belum:** Layanan umum yang terverifikasi dan pelanggan.
-- **Kenapa:** Produk lain didahulukan.
+- **Done:** Business design and requirements (20 functional requirements).
+- **Not done:** Verified public service and customers.
+- **Why:** Other products come first.
 - **To do:**
-  - [ ] Selesaikan tinjauan internal
-  - [ ] Uji ketepatan tagihan
-  - [ ] Putuskan lanjut atau berhenti
+  - [ ] Finish internal review
+  - [ ] Test billing accuracy
+  - [ ] Decide to continue or stop
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Pengembang sulit membayar API luar negeri tanpa kartu kredit internasional.
-- Tagihan token bisa naik tanpa peringatan.
-- Kunci tersebar dan biaya per proyek tidak jelas.
+- Developers struggle to pay for foreign APIs without an international credit card.
+- Token bills can rise without warning.
+- Keys are scattered and costs per project are unclear.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Cepat dipakai | Permintaan pertama maksimal 10 menit setelah daftar |
-| Pengguna aktif | 20% pendaftar berhasil memanggil API |
+| Quick to start | First request within 10 minutes of signing up |
+| Active users | 20% of sign-ups successfully call the API |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pengembang mandiri | Bayar rupiah dan mulai cepat | Kredit prabayar |
-| Software house | Biaya per klien | Kunci per proyek |
-| Tim perusahaan | Kontrol dan faktur | Peran dan log |
-| Admin | Cegah penyalahgunaan | Batas dan penonaktifan |
+| Independent developer | Pay in rupiah and start quickly | Prepaid credit |
+| Software house | Cost per client | Key per project |
+| Company team | Control and invoices | Roles and logs |
+| Admin | Prevent abuse | Limits and deactivation |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** akun, kunci, dua penyedia model, kredit prabayar, batas belanja, dan dashboard.
+- **First version:** accounts, keys, two model providers, prepaid credit, spending limits, and a dashboard.
 
-### Aturan bisnis
+### Business rules
 
-1. Isi permintaan tidak disimpan kecuali pengguna menyetujui.
+1. Request content is not stored unless the user agrees.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Gerbang API meneruskan permintaan ke penyedia, mencatat token, dan memotong kredit. Data disimpan di PostgreSQL, batas laju di Redis, dan dashboard dibuat dengan React.
+The API gateway forwards requests to providers, counts tokens, and deducts credit. Data is stored in PostgreSQL, rate limits in Redis, and the dashboard is built with React.
 
-### Alur utama
+### Main flow
 
-1. Pengguna mendaftar dan membuat kunci.
-2. Pengguna mengisi kredit.
-3. Aplikasi mengirim permintaan.
-4. Gerbang memeriksa kunci, batas, dan kredit.
-5. Jawaban diteruskan, lalu token dan biaya dicatat.
+1. The user signs up and creates a key.
+2. The user adds credit.
+3. An app sends a request.
+4. The gateway checks the key, limits, and credit.
+5. The answer is passed on, then tokens and cost are recorded.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Akun dan kunci
+#### Accounts and keys
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Pengguna mendaftar dan memverifikasi email | M |
-| FR-02 | Pengguna membuat, menamai, dan mencabut kunci per proyek | M |
-| FR-03 | Kunci hanya ditampilkan sekali dan disimpan dalam bentuk teracak | M |
-| FR-04 | Pengguna membatasi belanja dan alamat IP per kunci | M |
+| FR-01 | Users sign up and verify their email | M |
+| FR-02 | Users create, name, and revoke keys per project | M |
+| FR-03 | A key is shown only once and stored as a hash | M |
+| FR-04 | Users limit spending and IP addresses per key | M |
 
-#### Gerbang permintaan
+#### Request gateway
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-05 | Satu alamat API menerima format yang umum dipakai pengembang | M |
-| FR-06 | Sistem meneruskan permintaan ke model yang dipilih, termasuk jawaban bertahap | M |
-| FR-07 | Sistem membatasi laju per kunci dan paket | M |
-| FR-08 | Disamarkan: rincian internal perusahaan | S |
-| FR-09 | Jawaban yang sama bisa diambil dari simpanan bila diaktifkan | C |
+| FR-05 | One API address accepts the format developers commonly use | M |
+| FR-06 | The system forwards requests to the chosen model, including streamed answers | M |
+| FR-07 | The system limits the rate per key and plan | M |
+| FR-08 | Masked: internal company details | S |
+| FR-09 | The same answer can be served from cache when enabled | C |
 
-#### Kredit dan tagihan
+#### Credit and billing
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-10 | Pengguna mengisi kredit lewat QRIS, VA, atau dompet digital | M |
-| FR-11 | Kredit dipotong menurut token yang benar-benar terpakai | M |
-| FR-12 | Permintaan ditolak bila kredit atau batas belanja habis | M |
-| FR-13 | Harga per model tampil sebelum dipakai | M |
-| FR-14 | Notifikasi pembayaran ganda tidak menambah kredit dua kali | M |
-| FR-15 | Pengguna mengunduh bukti bayar | S |
+| FR-10 | Users add credit through QRIS, virtual account, or e-wallet | M |
+| FR-11 | Credit is deducted by the tokens actually used | M |
+| FR-12 | Requests are refused when credit or the spending limit runs out | M |
+| FR-13 | The price of each model is shown before use | M |
+| FR-14 | Duplicate payment notifications do not add credit twice | M |
+| FR-15 | Users download payment receipts | S |
 
-#### Pemantauan dan admin
+#### Monitoring and admin
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-16 | Dashboard menampilkan token dan biaya per kunci, proyek, dan hari | M |
-| FR-17 | Admin mengatur model, harga, dan batas | M |
-| FR-18 | Admin menonaktifkan akun yang menyalahgunakan | M |
-| FR-19 | Halaman status menampilkan gangguan | S |
-| FR-20 | Pengguna perusahaan memiliki peran tim dan log audit | S |
+| FR-16 | The dashboard shows tokens and cost per key, project, and day | M |
+| FR-17 | The admin manages models, prices, and limits | M |
+| FR-18 | The admin disables abusive accounts | M |
+| FR-19 | A status page shows outages | S |
+| FR-20 | Company users have team roles and an audit log | S |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Kinerja | Tambahan waktu gerbang di bawah 100 ms untuk 95% permintaan |
-| NFR-02 | Ketersediaan | 99,5% |
-| NFR-03 | Ketepatan | Selisih catatan token dengan penyedia maksimal 1% |
-| NFR-04 | Keamanan | Kunci teracak, TLS, batas laju, log admin |
-| NFR-05 | Privasi | Hanya data pemakaian yang disimpan secara bawaan |
+| NFR-01 | Performance | The gateway adds under 100 ms for 95% of requests |
+| NFR-02 | Availability | 99.5% |
+| NFR-03 | Accuracy | Token counts differ from the provider's by at most 1% |
+| NFR-04 | Security | Hashed keys, TLS, rate limits, admin log |
+| NFR-05 | Privacy | Only usage data is stored by default |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| User, Team | peran, status |
-| ApiKey | hasil acak, batas, proyek |
-| Model, Price | penyedia, harga, berlaku mulai |
-| UsageEvent | token, biaya, waktu, status |
-| CreditLedger, Payment | masuk, keluar, saldo, bukti |
+| User, Team | role, status |
+| ApiKey | hash, limits, project |
+| Model, Price | provider, price, valid from |
+| UsageEvent | tokens, cost, time, status |
+| CreditLedger, Payment | in, out, balance, proof |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Panggil API dengan kunci sah | Jawaban diterima dan pemakaian tercatat |
-| UAT-02 | Pakai kunci yang dicabut | Ditolak |
-| UAT-03 | Kredit habis | Ditolak dan saldo tidak minus |
-| UAT-04 | Notifikasi bayar terkirim dua kali | Kredit bertambah satu kali |
-| UAT-05 | Penyedia gagal menjawab | Galat jelas dan kredit tidak dipotong |
-| UAT-06 | Batas belanja proyek tercapai | Hanya proyek itu yang berhenti |
-| UAT-07 | Bandingkan 1.000 pemakaian dengan data penyedia | Selisih sesuai NFR-03 |
+| UAT-01 | Call the API with a valid key | An answer is received and usage is recorded |
+| UAT-02 | Use a revoked key | Rejected |
+| UAT-03 | Credit runs out | Refused, and the balance does not go negative |
+| UAT-04 | A payment notification is sent twice | Credit increases once |
+| UAT-05 | The provider does not answer | A clear error, and no credit is deducted |
+| UAT-06 | A project's spending limit is reached | Only that project stops |
+| UAT-07 | Compare 1,000 uses with the provider's data | The difference meets NFR-03 |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Sulit membayar | FR-10 | UAT-04 |
-| Tagihan mengejutkan | FR-04, FR-12 | UAT-03, UAT-06 |
-| Biaya per proyek | FR-02, FR-16 | UAT-01, UAT-06 |
+| Difficult payment | FR-10 | UAT-04 |
+| Surprise bills | FR-04, FR-12 | UAT-03, UAT-06 |
+| Cost per project | FR-02, FR-16 | UAT-01, UAT-06 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-Rencana kerja, risiko, dan keputusan project ini tidak dimuat karena bersifat internal.
+The work plan, risks, and decisions for this project are internal and are not included.
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat. Sebanyak 1 kebutuhan disamarkan.
+Prices, capital, partner names, permits, security details, and source code are not included. 1 requirement is masked.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

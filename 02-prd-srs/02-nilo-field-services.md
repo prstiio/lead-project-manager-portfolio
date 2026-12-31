@@ -1,149 +1,147 @@
 # 02. NILO Field Services
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](02-nilo-field-services.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Land mapping service with field surveyors and data quality checks. Requirements document in Indonesian.
+Land mapping service with field surveyors and data quality checks.
 
-Jasa pemetaan lahan dengan surveyor lapangan dan pemeriksaan mutu data.
+**Note:** this is an early draft written on 31 December 2026. It has not been checked with prospective users.
 
-**Catatan:** ini draf awal yang ditulis 31 Desember 2026. Isinya belum diperiksa bersama calon pengguna.
+![NILO Field Services mockup with sample data](../04-images/02-field-services.png)
 
-![Mockup NILO Field Services dengan data contoh](../04-images/02-field-services.png)
+*NILO Field Services mockup with sample data. Screen text is in Indonesian.*
 
-*Mockup NILO Field Services dengan data contoh.*
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | Draf awal PRD dan SRS |
-| Hasil sejauh ini | Belum |
-| Tahap | Blueprint atau mockup |
-| Isi | 8 kebutuhan fungsional, 4 nonfungsional, 4 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Early PRD and SRS draft |
+| Result so far | Not yet |
+| Stage | Blueprint or mockup |
+| Details | 8 functional and 4 non-functional requirements, 4 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Model layanan, dan mockup order kerja dengan data contoh.
-- **Belum:** Tim surveyor, pekerjaan lapangan, dan klien berbayar.
-- **Kenapa:** Permintaan harus terbukti sebelum membentuk tim lapangan.
+- **Done:** Service model, and a work-order mockup with sample data.
+- **Not done:** Surveyor team, field work, and a paying client.
+- **Why:** Demand must be proven before forming a field team.
 - **To do:**
-  - [ ] Cari satu uji coba berbayar
-  - [ ] Uji formulir survei di lapangan
-  - [ ] Ukur jumlah plot nyata per hari
+  - [ ] Find one paid pilot
+  - [ ] Test the survey form in the field
+  - [ ] Measure real plots per day
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Data kebun sering tidak lengkap dan sulit diperiksa ulang.
-- Pekerjaan surveyor di banyak desa sulit dipantau dari kantor.
-- Data yang salah baru diketahui setelah surveyor pulang.
+- Plot data is often incomplete and hard to recheck.
+- Surveyors' work across many villages is hard to monitor from the office.
+- Wrong data is found only after the surveyor has left.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Data lapangan bisa dipakai | Setiap plot lolos pemeriksaan sebelum diserahkan |
-| Kemajuan terlihat | Status per desa diperbarui setiap hari kerja |
-| Pekerjaan bisa dibuktikan | Setiap plot punya petugas, waktu, dan foto |
+| Field data is usable | Every plot passes a check before handover |
+| Progress is visible | Status for each village is updated every working day |
+| Work can be proven | Every plot has an officer, a time, and photos |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Klien | Data kebun yang rapi | Laporan kemajuan dan serah terima |
-| Koordinator | Membagi dan memantau tugas | Papan order kerja |
-| Surveyor | Tugas jelas dan bisa bekerja tanpa internet | Daftar tugas dan formulir |
-| Pemeriksa data | Menemukan kesalahan lebih awal | Antrean pemeriksaan |
+| Client | Well-organized plot data | Progress report and handover |
+| Coordinator | Assign and monitor tasks | Work-order board |
+| Surveyor | Clear tasks that can be done without internet | Task list and form |
+| Data checker | Find errors earlier | Review queue |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** order kerja, pembagian surveyor, pengumpulan data, pemeriksaan mutu, dan laporan kemajuan.
-- **Belum termasuk:** analisis satelit, pembayaran otomatis, dan aplikasi untuk petani.
+- **First version:** work orders, surveyor assignment, data collection, quality checks, and progress reports.
+- **Not included yet:** satellite analysis, automatic payments, and an app for farmers.
 
-### Aturan bisnis
+### Business rules
 
-1. Satu plot dikerjakan oleh satu surveyor pada satu waktu.
-2. Data pribadi diambil setelah pemilik lahan setuju.
-3. Pemeriksa tidak boleh memeriksa hasil kerjanya sendiri.
-4. Plot yang ditolak wajib punya alasan dan dikembalikan ke surveyor.
+1. One surveyor works on a plot at a time.
+2. Personal data is collected after the landowner agrees.
+3. Checkers may not check their own work.
+4. A rejected plot needs a reason and goes back to the surveyor.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Web untuk koordinator dan pemeriksa, serta formulir lapangan yang menyimpan data di perangkat sampai internet tersedia. Data plot memakai struktur yang sama dengan NILOTrace.
+A web app for coordinators and checkers, plus a field form that keeps data on the device until internet is available. Plot data uses the same structure as NILOTrace.
 
-### Alur utama
+### Main flow
 
-1. Koordinator membuat order kerja per desa.
-2. Surveyor menerima tugas dan mengumpulkan data.
-3. Data dikirim saat internet tersedia.
-4. Pemeriksa menerima atau mengembalikan data.
-5. Klien menerima laporan dan data akhir.
+1. The coordinator creates a work order for each village.
+2. The surveyor receives tasks and collects data.
+3. Data is sent when internet is available.
+4. The checker accepts or returns the data.
+5. The client receives the report and final data.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Kebutuhan utama
+#### Main requirements
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Koordinator membuat order kerja berisi wilayah, target plot, dan tenggat | M |
-| FR-02 | Koordinator menugaskan surveyor ke desa | M |
-| FR-03 | Surveyor mencatat pemilik, batas plot, foto, dan persetujuan | M |
-| FR-04 | Formulir menyimpan data tanpa internet lalu mengirimnya | M |
-| FR-05 | Sistem memeriksa kelengkapan dan bentuk plot | M |
-| FR-06 | Pemeriksa menerima atau mengembalikan data dengan alasan | M |
-| FR-07 | Dashboard menampilkan kemajuan per desa dan surveyor | S |
-| FR-08 | Sistem membuat laporan serah terima | S |
+| FR-01 | The coordinator creates a work order with an area, target plots, and a due date | M |
+| FR-02 | The coordinator assigns surveyors to villages | M |
+| FR-03 | The surveyor records the owner, plot boundary, photos, and consent | M |
+| FR-04 | The form stores data offline, then sends it | M |
+| FR-05 | The system checks that each plot is complete and correctly shaped | M |
+| FR-06 | The checker accepts or returns data with a reason | M |
+| FR-07 | The dashboard shows progress by village and surveyor | S |
+| FR-08 | The system creates a handover report | S |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Ketahanan | Data tidak hilang saat internet putus atau aplikasi ditutup |
-| NFR-02 | Privasi | Data pribadi hanya terlihat oleh petugas yang ditugaskan |
-| NFR-03 | Kemudahan | Formulir nyaman di ponsel layar kecil |
-| NFR-04 | Jejak kerja | Setiap perubahan mencatat pelaku dan waktu |
+| NFR-01 | Resilience | Data is not lost when internet drops or the app closes |
+| NFR-02 | Privacy | Only assigned officers can see personal data |
+| NFR-03 | Ease of use | The form works well on small phone screens |
+| NFR-04 | Work trail | Every change records who made it and when |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Order kerja | wilayah, target, tenggat, status |
-| Penugasan | surveyor, desa, jumlah plot |
-| Plot | batas, luas, foto, status pemeriksaan |
-| Pemeriksaan | hasil, alasan, pemeriksa |
+| Work order | area, target, due date, status |
+| Assignment | surveyor, village, number of plots |
+| Plot | boundary, area, photos, check status |
+| Check | result, reason, checker |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Surveyor mengisi data tanpa internet | Data tersimpan dan terkirim saat tersambung |
-| UAT-02 | Plot dikirim tanpa persetujuan pemilik | Ditolak dengan pesan jelas |
-| UAT-03 | Pemeriksa mengembalikan plot | Surveyor melihat alasan perbaikannya |
-| UAT-04 | Semua plot satu desa diterima | Kemajuan desa menjadi 100% |
+| UAT-01 | A surveyor enters data without internet | Data is saved and sent once connected |
+| UAT-02 | A plot is sent without the owner's consent | Rejected with a clear message |
+| UAT-03 | A checker returns a plot | The surveyor sees the reason for correction |
+| UAT-04 | All plots in one village are accepted | Village progress becomes 100% |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Data tidak lengkap | FR-03, FR-05 | UAT-02 |
-| Kerja lapangan sulit dipantau | FR-07 | UAT-04 |
-| Kesalahan terlambat diketahui | FR-06 | UAT-03 |
+| Incomplete data | FR-03, FR-05 | UAT-02 |
+| Field work is hard to monitor | FR-07 | UAT-04 |
+| Errors are found too late | FR-06 | UAT-03 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Internet dan medan sulit | Jadwal mundur | Kerja tanpa internet dan target harian yang wajar |
-| Kualitas antarsurveyor berbeda | Data harus diulang | Pelatihan singkat dan pemeriksaan sejak hari pertama |
+| Poor internet and difficult terrain | The schedule slips | Offline work and realistic daily targets |
+| Quality differs between surveyors | Data must be collected again | Short training and checks from day one |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf ini disusun dengan bantuan AI dan masih perlu saya tinjau.
+This draft was prepared with AI help and still needs my review.

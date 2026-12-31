@@ -1,200 +1,198 @@
 # 12. Kelola Homestay
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](12-kelola-homestay.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Reservations, guests, rooms, and finance in one page. Requirements document in Indonesian.
+Kelola Homestay brings reservations, guests, rooms, and income together in one page. The app already runs with sample data, but there is no record of use by a homestay manager.
 
-Kelola Homestay menyatukan reservasi, tamu, kamar, dan uang masuk dalam satu halaman. Aplikasinya sudah berjalan dengan data contoh, tetapi belum ada catatan pemakaian oleh pengelola.
+![Kelola Homestay app with sample data](../04-images/12-kelola-homestay.png)
 
-![Aplikasi Kelola Homestay dengan data contoh](../04-images/12-kelola-homestay.png)
+*Kelola Homestay app with sample data. Screen text is in Indonesian.*
 
-*Aplikasi Kelola Homestay dengan data contoh.*
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian |
-| Tahap | Prototipe atau aplikasi |
-| Isi | 20 kebutuhan fungsional, 4 nonfungsional, 7 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly |
+| Stage | Prototype or application |
+| Details | 20 functional and 4 non-functional requirements, 7 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Aplikasi web berjalan dengan data contoh, serta PRD dan SRS (20 kebutuhan).
-- **Belum:** Pelaksanaan uji terima dan homestay yang memakainya.
-- **Kenapa:** Butuh akun pengguna dan aturan data tamu sebelum dipakai nyata.
+- **Done:** Running web application with sample data, and a PRD and SRS (20 requirements).
+- **Not done:** Acceptance test run and a homestay that uses it.
+- **Why:** It needs user accounts and guest-data rules before real use.
 - **To do:**
-  - [ ] Jalankan tujuh skenario uji
-  - [ ] Tambah peran pemilik dan staf
-  - [ ] Coba di satu homestay selama 30 hari
+  - [ ] Run the seven test scenarios
+  - [ ] Add owner and staff roles
+  - [ ] Try it at one homestay for 30 days
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Catatan di buku atau obrolan membuat kamar dipesan ganda.
-- Tagihan yang belum lunas mudah terlewat.
-- Pemilik tidak tahu laba per kamar.
+- Notes in books or chats cause double bookings.
+- Unpaid bills are easily missed.
+- Owners do not know the profit per room.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Tidak ada pesanan ganda | 0 bentrok |
-| Tagihan terlihat | Semua sisa bayar muncul di dashboard |
-| Laporan mudah | Laporan bulan berjalan tanpa hitung manual |
+| No double bookings | 0 conflicts |
+| Bills are visible | Every unpaid balance appears on the dashboard |
+| Easy reports | A report for the current month without manual calculation |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Pemilik | Tahu laba dan okupansi | Laporan |
-| Penjaga | Atur tamu harian | Reservasi dan kalender |
-| Tamu | Kamar pasti tersedia | Pencegahan bentrok |
+| Owner | Know profit and occupancy | Reports |
+| Caretaker | Manage daily guests | Reservations and calendar |
+| Guest | A room that is truly available | Conflict prevention |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** satu homestay, reservasi harian, kamar, tamu, uang, laporan, modul sendiri.
-- **Belum termasuk:** banyak cabang, pembayaran otomatis, dan sambungan platform pemesanan.
+- **First version:** one homestay, daily reservations, rooms, guests, money, reports, and custom modules.
+- **Not included yet:** multiple branches, automatic payments, and links to booking platforms.
 
-### Aturan bisnis
+### Business rules
 
-1. Tanggal keluar harus setelah tanggal masuk.
-2. Reservasi maksimal 14 malam.
-3. Reservasi batal tidak menahan kamar.
-4. Pembayaran tetap tercatat walau reservasi dihapus.
-5. Total sama dengan jumlah malam dikali tarif ditambah biaya lain.
+1. The check-out date must be after the check-in date.
+2. Reservations last at most 14 nights.
+3. A canceled reservation does not hold a room.
+4. Payments stay on record even if the reservation is deleted.
+5. The total equals the number of nights times the rate, plus other fees.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Aplikasi satu halaman yang menyimpan data di basis data terkelola dan memperbarui tampilan langsung. Bila basis data tidak tersedia, data hanya bertahan di tampilan itu dan pengguna diberi tahu.
+A single-page app that stores data in a managed database and updates the display directly. If the database is unavailable, data lasts only in that view and the user is told.
 
-### Alur utama
+### Main flow
 
-1. Pengelola membuka kalender dan memilih tanggal kosong.
-2. Data tamu diisi.
-3. Sistem memeriksa bentrok dan menghitung total.
-4. Tamu masuk, membayar, lalu keluar.
-5. Laporan bulanan terbentuk.
+1. The manager opens the calendar and picks a free date.
+2. Guest details are entered.
+3. The system checks for conflicts and calculates the total.
+4. The guest checks in, pays, and checks out.
+5. The monthly report is created.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Reservasi
+#### Reservations
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Pengelola membuat reservasi dengan tamu, kamar, tanggal, tarif, dan biaya tambahan | M |
-| FR-02 | Sistem menolak kamar yang bentrok tanggalnya dan menyebut tamu serta tanggalnya | M |
-| FR-03 | Sistem menolak sewa lebih dari 14 malam | M |
-| FR-04 | Status bergerak dari dipesan, menginap, selesai, atau batal | M |
-| FR-05 | Pembayaran di muka dan pelunasan dicatat per reservasi | M |
-| FR-06 | Pengelola mencari dan menyaring reservasi | M |
+| FR-01 | The manager creates a reservation with a guest, room, dates, rate, and extra fees | M |
+| FR-02 | The system refuses a room with conflicting dates and names the guest and dates involved | M |
+| FR-03 | The system refuses stays longer than 14 nights | M |
+| FR-04 | Status moves between booked, staying, finished, and canceled | M |
+| FR-05 | Deposits and final payments are recorded for each reservation | M |
+| FR-06 | The manager searches and filters reservations | M |
 
-#### Tamu dan kamar
+#### Guests and rooms
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-07 | Pengelola menyimpan data tamu dan riwayat menginap | M |
-| FR-08 | Tamu yang punya reservasi tidak bisa dihapus | M |
-| FR-09 | Pengelola mengatur tipe, kapasitas, tarif, dan status kamar | M |
-| FR-10 | Kalender 21 hari menampilkan kamar kosong, terisi, dan perawatan | M |
-| FR-11 | Kamar dalam perawatan tidak bisa dipesan | M |
+| FR-07 | The manager stores guest details and stay history | M |
+| FR-08 | A guest with a reservation cannot be deleted | M |
+| FR-09 | The manager sets room type, capacity, rate, and status | M |
+| FR-10 | A 21-day calendar shows free, occupied, and maintenance rooms | M |
+| FR-11 | A room under maintenance cannot be booked | M |
 
-#### Uang dan laporan
+#### Money and reports
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-12 | Pemasukan dan pengeluaran dicatat per kategori dan cara bayar | M |
-| FR-13 | Dashboard menampilkan okupansi, kedatangan, dan tagihan belum lunas | M |
-| FR-14 | Laporan bulanan menampilkan laba, okupansi, dan hasil per kamar | M |
-| FR-15 | Data transaksi diunduh sebagai CSV | M |
+| FR-12 | Income and expenses are recorded by category and payment method | M |
+| FR-13 | The dashboard shows occupancy, arrivals, and unpaid bills | M |
+| FR-14 | The monthly report shows profit, occupancy, and results per room | M |
+| FR-15 | Transaction data can be downloaded as CSV | M |
 
-#### Penyesuaian
+#### Customization
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-16 | Pengelola menyembunyikan menu tanpa menghapus data | M |
-| FR-17 | Pengelola membuat modul sendiri dengan kolom pilihan | M |
+| FR-16 | The manager hides menus without deleting data | M |
+| FR-17 | The manager creates custom modules with chosen fields | M |
 
-#### Usulan sebelum dipakai umum
+#### Proposed before public use
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-18 | Akun dan peran pemilik serta staf | S |
-| FR-19 | Persetujuan dan masa simpan data identitas tamu | S |
-| FR-20 | Sambungan ke kalender platform pemesanan | C |
+| FR-18 | Accounts and roles for owners and staff | S |
+| FR-19 | Consent and a retention period for guest identity data | S |
+| FR-20 | Link to booking platform calendars | C |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Kemudahan | Nyaman di layar ponsel dan mendukung mode gelap |
-| NFR-02 | Keamanan | Masukan pengguna diamankan sebelum ditampilkan |
-| NFR-03 | Kejujuran status | Pengguna diberi tahu saat data belum tersimpan |
-| NFR-04 | Privasi | Data identitas tamu perlu batas akses dan masa simpan sebelum dipakai nyata |
+| NFR-01 | Ease of use | Comfortable on phone screens, with dark mode |
+| NFR-02 | Security | User input is secured before it is displayed |
+| NFR-03 | Honest status | Users are told when data has not been saved |
+| NFR-04 | Privacy | Guest identity data needs access limits and a retention period before real use |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| rooms | nama, tipe, kapasitas, tarif, status |
-| guests | nama, kontak, identitas, asal |
-| reservations | tamu, kamar, masuk, keluar, total, status |
-| transactions | jenis, kategori, jumlah, reservasi |
-| features, entries | modul dan isian sendiri |
-| settings | nama homestay |
+| rooms | name, type, capacity, rate, status |
+| guests | name, contact, identity, origin |
+| reservations | guest, room, check-in, check-out, total, status |
+| transactions | type, category, amount, reservation |
+| features, entries | custom modules and entries |
+| settings | homestay name |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Pesan kamar pada tanggal yang terisi | Ditolak dengan nama tamu dan tanggal |
-| UAT-02 | Pesan 15 malam | Ditolak |
-| UAT-03 | 3 malam x Rp250.000 + Rp50.000 | Total Rp800.000 |
-| UAT-04 | Bayar sebagian | Sisa muncul di dashboard |
-| UAT-05 | Hapus tamu yang punya reservasi | Ditolak |
-| UAT-06 | Batalkan reservasi | Kamar kembali kosong |
-| UAT-07 | Unduh laporan bulan | Jumlah sama dengan layar |
+| UAT-01 | Book a room on dates that are taken | Refused, showing the guest name and dates |
+| UAT-02 | Book 15 nights | Rejected |
+| UAT-03 | 3 nights x Rp250,000 + Rp50,000 | Total of Rp800,000 |
+| UAT-04 | Pay part of the bill | The remaining balance appears on the dashboard |
+| UAT-05 | Delete a guest who has a reservation | Rejected |
+| UAT-06 | Cancel a reservation | The room is free again |
+| UAT-07 | Download the monthly report | The amount matches the screen |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Pesanan ganda | FR-02, FR-10 | UAT-01, UAT-06 |
-| Tagihan terlewat | FR-05, FR-13 | UAT-04 |
-| Laba tidak diketahui | FR-14, FR-15 | UAT-07 |
+| Double bookings | FR-02, FR-10 | UAT-01, UAT-06 |
+| Missed bills | FR-05, FR-13 | UAT-04 |
+| Unknown profit | FR-14, FR-15 | UAT-07 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| 1. Uji terima | Tujuh skenario dijalankan |
-| 2. Satu homestay | Dipakai 30 hari |
-| 3. Paket jasa | Pasang dan rawat |
+| 1. Acceptance tests | Seven scenarios are run |
+| 2. One homestay | Used for 30 days |
+| 3. Service package | Setup and maintenance |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Data identitas tamu | Pelanggaran privasi | Kurangi data dan batasi akses |
-| Pesanan dari platform lain | Tetap bisa bentrok | Masukkan manual dulu lalu sambungkan |
-| Satu akun dipakai bersama | Tidak jelas siapa mengubah | Peran dan log |
+| Guest identity data | Privacy breach | Collect less data and limit access |
+| Bookings from other platforms | Conflicts can still happen | Enter them manually first, then connect |
+| One account is shared | It is unclear who made a change | Roles and logs |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| Batas 14 malam | Aplikasi ditujukan untuk sewa harian |
-| Modul bisa dibuat sendiri | Kebutuhan tiap homestay berbeda |
+| 14-night limit | The app is meant for daily rentals |
+| Custom modules | Every homestay has different needs |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

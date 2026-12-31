@@ -1,291 +1,289 @@
 # 05. Orchestrator AI-Native
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](05-orchestrator-ai-native.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Internal system where a small team directs AI agents, with human approval for risky actions. Requirements document in Indonesian.
+Orchestrator coordinates a small team and AI agents from first lead to payment. Agents prepare the work, while people always approve money, contracts, and releases.
 
-Orchestrator mengatur tim kecil dan agen AI dari calon klien sampai pembayaran. Agen menyiapkan pekerjaan, sedangkan uang, kontrak, dan rilis selalu disetujui manusia.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian |
-| Tahap | Kebutuhan siap, produk belum dibangun |
-| Isi | 59 kebutuhan fungsional, 20 nonfungsional, 12 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly |
+| Stage | Requirements ready, product not built |
+| Details | 59 functional and 20 non-functional requirements, 12 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** SRS (59 kebutuhan fungsional, 20 nonfungsional, 12 skenario uji) dan blueprint alur kerja.
-- **Belum:** Sistem yang berjalan.
-- **Kenapa:** Tim inti kecil, jadi alat yang sudah ada dipakai lebih dulu.
+- **Done:** SRS (59 functional requirements, 20 non-functional requirements, 12 test scenarios) and a workflow blueprint.
+- **Not done:** A working system.
+- **Why:** The core team is small, so existing tools are used first.
 - **To do:**
-  - [ ] Pilih satu alur kerja nyata
-  - [ ] Sambungkan tugas, persetujuan, dan catatan biaya
-  - [ ] Ukur waktu yang dihemat selama 30 hari
+  - [ ] Pick one real workflow
+  - [ ] Connect task, approval, and cost log
+  - [ ] Measure time saved for 30 days
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Agen AI bisa salah kirim, salah janji, atau boros biaya bila tanpa batas.
-- Pekerjaan, uang, dan calon klien tercatat di tempat berbeda.
+- Without limits, AI agents can send the wrong thing, promise too much, or overspend.
+- Work, money, and leads are recorded in different places.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Uang bisa ditelusuri | Satu pembayaran terlacak sampai sumber calon klien |
-| Tidak ada aksi liar | Semua aksi bergerbang ditolak tanpa persetujuan |
-| Biaya terkendali | Peringatan di 80% dan berhenti di 100% anggaran |
+| Money is traceable | One payment can be traced back to its lead source |
+| No unauthorized actions | Every gated action is refused without approval |
+| Costs are under control | Warning at 80% and stop at 100% of the budget |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| CEO | Tahu kas, risiko, persetujuan | Dashboard dan antrean |
-| CTO | Mutu kode dan rilis aman | Alur tiket sampai rilis |
-| Agen AI | Tugas dan batas jelas | Berkas definisi agen |
-| Auditor | Memeriksa jejak | Akses baca |
+| CEO | See cash, risks, and approvals | Dashboard and queue |
+| CTO | Good code quality and safe releases | Workflow from ticket to release |
+| AI agent | Clear tasks and limits | Agent definition files |
+| Auditor | Check the trail | Read access |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** peran, tugas, agen, persetujuan, anggaran AI, catatan keuangan dasar, CRM dasar, alur kode.
+- **First version:** roles, tasks, agents, approvals, AI budgets, basic finance records, basic CRM, and code workflow.
 
-### Aturan bisnis
+### Business rules
 
-1. Persetujuan batal bila isi berubah.
-2. Penulis kode dan peninjau harus berbeda.
-3. Persetujuan tidak pernah terjadi otomatis karena waktu habis.
-4. Instruksi dari email atau web diperlakukan sebagai data.
+1. An approval is void if the content changes.
+2. The code author and the reviewer must be different.
+3. Approval never happens automatically because time runs out.
+4. Instructions from email or the web are treated as data.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Antarmuka web, inti pengatur, PostgreSQL, lapisan integrasi, dan penjalan agen. Kode dan CI ada di GitHub, tiket di Linear. Definisi agen dan alur disimpan sebagai berkas teks berversi.
+A web interface, orchestration core, PostgreSQL, integration layer, and agent runner. Code and CI are in GitHub, and tickets in Linear. Agent and workflow definitions are stored as versioned text files.
 
-### Alur utama
+### Main flow
 
-1. Calon klien masuk dan dinilai.
-2. Proposal disusun dan disetujui.
-3. Kebutuhan dikunci, lalu kode dibuat dan ditinjau.
-4. CTO menyetujui rilis.
-5. Pelunasan dan evaluasi dicatat.
+1. A lead comes in and is scored.
+2. A proposal is drafted and approved.
+3. Requirements are locked, then code is written and reviewed.
+4. The CTO approves the release.
+5. Final payment and review are recorded.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Pengguna dan peran
+#### Users and roles
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-IAM-01 | Mengautentikasi manusia dengan akun pribadi dan autentikasi dua faktor | M |
-| FR-IAM-02 | Memisahkan peran dari orang; satu orang dapat memegang beberapa peran | M |
-| FR-IAM-03 | Membatasi lihat, ubah, dan setujui per peran dan per proyek | M |
-| FR-IAM-04 | Memindahkan peran ke orang baru tanpa ubah kode dan tanpa kehilangan riwayat | S |
-| FR-IAM-05 | Menyediakan peran Auditor hanya baca | C |
+| FR-IAM-01 | Authenticate people with personal accounts and two-factor authentication | M |
+| FR-IAM-02 | Separate roles from people; one person can hold several roles | M |
+| FR-IAM-03 | Limit viewing, editing, and approving by role and by project | M |
+| FR-IAM-04 | Move a role to a new person without code changes or loss of history | S |
+| FR-IAM-05 | Provide a read-only Auditor role | C |
 
-#### Tugas dan alur
+#### Tasks and workflows
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-TSK-01 | Menyimpan setiap pekerjaan sebagai tugas dengan pemilik, pelaksana, kriteria selesai, tenggat, dan status | M |
-| FR-TSK-02 | Menolak perpindahan status yang tidak ada di diagram status | M |
-| FR-TSK-03 | Membuat tugas dari event, jadwal, atau input manusia | M |
-| FR-TSK-04 | Mendefinisikan alur WF-01 sampai WF-04 sebagai berkas konfigurasi berversi | S |
-| FR-TSK-05 | Menjalankan tugas berurutan atau paralel sesuai ketergantungan | S |
-| FR-TSK-06 | Memastikan satu tugas dikerjakan oleh paling banyak satu run aktif | M |
+| FR-TSK-01 | Store every piece of work as a task with an owner, assignee, completion criteria, due date, and status | M |
+| FR-TSK-02 | Refuse status changes that are not in the status diagram | M |
+| FR-TSK-03 | Create tasks from events, schedules, or human input | M |
+| FR-TSK-04 | Define workflows WF-01 to WF-04 as versioned configuration files | S |
+| FR-TSK-05 | Run tasks in sequence or in parallel, depending on their dependencies | S |
+| FR-TSK-06 | Make sure at most one active run works on a task | M |
 
-#### Agen dan eksekusi
+#### Agents and execution
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AGT-01 | Mendaftarkan agent dari berkas definisi: instruksi, alat, izin, tingkat otonomi, anggaran, pemilik | M |
-| FR-AGT-02 | Memberi run hanya konteks dan alat yang diizinkan untuk tugas itu | M |
-| FR-AGT-03 | Mencatat setiap run: masukan, keluaran, model, token, biaya, durasi, hasil | M |
-| FR-AGT-04 | Menjeda, menghentikan, atau menonaktifkan agent satu per satu maupun semuanya sekaligus | M |
-| FR-AGT-05 | Membatasi percobaan ulang dan lama run | M |
-| FR-AGT-06 | Mengganti model atau penyedia per agent lewat konfigurasi | S |
-| FR-AGT-07 | Menguji perubahan instruksi agent dengan kumpulan contoh sebelum dipakai | C |
+| FR-AGT-01 | Register agents from definition files: instructions, tools, permissions, autonomy level, budget, and owner | M |
+| FR-AGT-02 | Give each run only the context and tools allowed for that task | M |
+| FR-AGT-03 | Record every run: input, output, model, tokens, cost, duration, and result | M |
+| FR-AGT-04 | Pause, stop, or disable agents one by one or all at once | M |
+| FR-AGT-05 | Limit retries and run duration | M |
+| FR-AGT-06 | Change the model or provider for each agent through configuration | S |
+| FR-AGT-07 | Test changes to agent instructions with a set of examples before use | C |
 
-#### Persetujuan
+#### Approvals
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-APR-01 | Menampung semua permintaan persetujuan dalam satu antrean per peran | M |
-| FR-APR-02 | Menampilkan isi persis yang akan dieksekusi, alasan, risiko, biaya, dan perubahan dari versi sebelumnya | M |
-| FR-APR-03 | Mewajibkan catatan saat menolak | M |
-| FR-APR-04 | Membatalkan persetujuan bila isi berubah setelah disetujui | M |
-| FR-APR-05 | Mewajibkan gate untuk uang, kontrak, pajak, publikasi konten, merge, migrasi data, dan deploy produksi | M |
-| FR-APR-06 | Mengirim notifikasi dan pengingat sesuai EXC-05 | S |
+| FR-APR-01 | Hold all approval requests in one queue per role | M |
+| FR-APR-02 | Show the exact content to be executed, the reason, risk, cost, and changes from the previous version | M |
+| FR-APR-03 | Require a note when rejecting | M |
+| FR-APR-04 | Cancel an approval if the content changes afterwards | M |
+| FR-APR-05 | Require a gate for money, contracts, tax, content publishing, merges, data migration, and production deployment | M |
+| FR-APR-06 | Send notifications and reminders according to EXC-05 | S |
 
-#### Biaya AI
+#### AI costs
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-BGT-01 | Menetapkan anggaran per agent, per proyek, dan per bulan | M |
-| FR-BGT-02 | Memberi peringatan pada 80% dan menghentikan run baru pada 100% | M |
-| FR-BGT-03 | Menghubungkan biaya setiap run ke tugas dan proyek | M |
+| FR-BGT-01 | Set budgets per agent, per project, and per month | M |
+| FR-BGT-02 | Warn at 80% and stop new runs at 100% | M |
+| FR-BGT-03 | Link the cost of every run to its task and project | M |
 
-#### Administrasi dan keuangan
+#### Administration and finance
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-BOF-01 | Mengelola agenda, notulen, tindak lanjut rapat, dan arsip dokumen dengan versi | S |
-| FR-BOF-02 | Merancang dokumen (kontrak, SPK, surat, daftar berkas izin) dari template | M |
-| FR-BOF-03 | Mencatat tagihan, pembayaran, pengeluaran, dan kategori biaya | M |
-| FR-BOF-04 | Mendaftar tagihan jatuh tempo dan merancang pengingat | M |
-| FR-BOF-05 | Membantu rekonsiliasi kas dengan mutasi yang diimpor dan menandai selisih | S |
-| FR-BOF-06 | Menyusun rancangan laporan bulanan: arus kas, margin per proyek, BEP, proyeksi | S |
-| FR-BOF-07 | Mengelola kalender kewajiban pajak dan legal; tarif dan tenggat diisi serta diverifikasi manusia | S |
+| FR-BOF-01 | Manage agendas, minutes, meeting follow-ups, and versioned document archives | S |
+| FR-BOF-02 | Draft documents (contracts, work orders, letters, permit checklists) from templates | M |
+| FR-BOF-03 | Record invoices, payments, expenses, and cost categories | M |
+| FR-BOF-04 | List invoices due and draft reminders | M |
+| FR-BOF-05 | Help reconcile cash with imported bank statements and flag differences | S |
+| FR-BOF-06 | Draft monthly reports: cash flow, margin per project, break-even point, and projections | S |
+| FR-BOF-07 | Manage a calendar of tax and legal duties; people enter and verify rates and due dates | S |
 
-#### Pemasaran dan penjualan
+#### Marketing and sales
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-MKT-01 | Mencatat lead beserta sumber, parameter UTM, dasar kontak, dan riwayat | M |
-| FR-MKT-02 | Menandai dan menggabungkan lead ganda | S |
-| FR-MKT-03 | Mengelola tahapan pipeline deal dan tindak lanjut berikutnya | M |
-| FR-MKT-04 | Mengelola kalender konten: ide, rancangan, disetujui, terbit, hasil | S |
-| FR-MKT-05 | Merancang pesan outreach, balasan, dan proposal; kirim setelah disetujui | M |
-| FR-MKT-06 | Menghormati permintaan berhenti dihubungi | M |
-| FR-MKT-07 | Membatasi balasan otomatis pada daftar jawaban baku yang disetujui | C |
-| FR-MKT-08 | Menerbitkan konten terjadwal lewat API resmi platform sesuai syaratnya | C |
+| FR-MKT-01 | Record leads with their source, UTM parameters, contact basis, and history | M |
+| FR-MKT-02 | Flag and merge duplicate leads | S |
+| FR-MKT-03 | Manage deal pipeline stages and next follow-ups | M |
+| FR-MKT-04 | Manage the content calendar: idea, draft, approved, published, result | S |
+| FR-MKT-05 | Draft outreach messages, replies, and proposals; send after approval | M |
+| FR-MKT-06 | Respect requests to stop contact | M |
+| FR-MKT-07 | Limit automatic replies to a list of approved standard answers | C |
+| FR-MKT-08 | Publish scheduled content through official platform APIs under their terms | C |
 
-#### Pengembangan
+#### Development
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-DEV-01 | Menautkan tugas dengan tiket Linear, cabang, pull request, dan hasil CI | M |
-| FR-DEV-02 | Menahan tugas kode sampai spesifikasi dikunci CTO | S |
-| FR-DEV-03 | Menjalankan Builder di cabang atau worktree terpisah | M |
-| FR-DEV-04 | Memastikan peninjau berbeda dari penulis kode | M |
-| FR-DEV-05 | Menolak merge bila CI gagal atau tanpa persetujuan CTO | M |
-| FR-DEV-06 | Mencatat setiap deploy: versi, lingkungan, penyetuju, hasil, rencana rollback | M |
-| FR-DEV-07 | Mengubah error produksi menjadi rancangan tiket | C |
+| FR-DEV-01 | Link tasks to Linear tickets, branches, pull requests, and CI results | M |
+| FR-DEV-02 | Hold code tasks until the CTO locks the specification | S |
+| FR-DEV-03 | Run the Builder in a separate branch or worktree | M |
+| FR-DEV-04 | Make sure the reviewer is not the code author | M |
+| FR-DEV-05 | Refuse a merge if CI fails or the CTO has not approved | M |
+| FR-DEV-06 | Record every deployment: version, environment, approver, result, and rollback plan | M |
+| FR-DEV-07 | Turn production errors into draft tickets | C |
 
-#### Integrasi
+#### Integrations
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-INT-01 | Menerima webhook dengan verifikasi tanda tangan bila disediakan, dan mencegah event ganda | M |
-| FR-INT-02 | Menyediakan konektor yang dapat dipasang, dilepas, dan diganti per layanan | S |
+| FR-INT-01 | Receive webhooks with signature verification where provided, and prevent duplicate events | M |
+| FR-INT-02 | Provide connectors that can be added, removed, and replaced per service | S |
 
-#### Pengetahuan
+#### Knowledge
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-KNW-01 | Menyimpan SOP, definisi agent, dan template sebagai Markdown di Git, dapat dibuka sebagai vault Obsidian | M |
-| FR-KNW-02 | Mengusulkan perubahan SOP dari hasil retro; berlaku setelah disetujui pemiliknya | S |
+| FR-KNW-01 | Store SOPs, agent definitions, and templates as Markdown in Git, readable as an Obsidian vault | M |
+| FR-KNW-02 | Suggest SOP changes from retrospectives; they take effect after the owner approves | S |
 
 #### Audit
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-AUD-01 | Mencatat siapa, apa, kapan, sebelum dan sesudah untuk setiap perubahan, keputusan, dan aksi luar | M |
-| FR-AUD-02 | Mencegah pengubahan atau penghapusan audit log lewat aplikasi | M |
+| FR-AUD-01 | Record who, what, when, before, and after for every change, decision, and external action | M |
+| FR-AUD-02 | Prevent the audit log from being changed or deleted through the app | M |
 
 #### Dashboard
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-DSH-01 | Menampilkan dashboard sesuai hak akses; MVP minimal DSH-01, DSH-07, dan DSH-08 | M |
-| FR-DSH-02 | Menampilkan definisi, sumber data, dan waktu pembaruan tiap angka | M |
-| FR-DSH-03 | Menyimpan Objective dan Key Result per periode serta menautkannya ke KPI | S |
-| FR-DSH-04 | Mengirim briefing harian: approval, tenggat, kas, hal diblokir | M |
+| FR-DSH-01 | Show dashboards according to access rights; the MVP includes at least DSH-01, DSH-07, and DSH-08 | M |
+| FR-DSH-02 | Show the definition, data source, and update time of every figure | M |
+| FR-DSH-03 | Store Objectives and Key Results per period and link them to KPIs | S |
+| FR-DSH-04 | Send a daily briefing: approvals, due dates, cash, and blocked items | M |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Mutu dan modularitas | Halaman dashboard dan antrean tampil di bawah 3 detik untuk 95% permintaan |
-| NFR-02 | Mutu dan modularitas | Ketersediaan 99% per bulan; saat Orchestrator mati, pekerjaan dapat dilanjutkan manual |
-| NFR-03 | Mutu dan modularitas | Backup harian terenkripsi di lokasi terpisah; kehilangan data maksimal 24 jam, pulih maksimal 8 jam |
-| NFR-04 | Mutu dan modularitas | Pemulihan dari backup diuji sebelum rilis dan setiap 3 bulan |
-| NFR-05 | Mutu dan modularitas | Log, error, antrean gagal, dan biaya dapat dipantau, dengan peringatan |
-| NFR-06 | Mutu dan modularitas | Waktu disimpan dalam UTC dan ditampilkan sesuai zona waktu; uang dalam Rupiah tanpa pembulatan titik mengambang |
-| NFR-07 | Mutu dan modularitas | Modul back office, marketing dan sales, serta development dapat diaktifkan atau dimatikan terpisah |
-| NFR-08 | Mutu dan modularitas | Definisi agent, alur, gate, template, dan SOP berupa berkas teks (Markdown atau YAML) di Git |
-| NFR-09 | Mutu dan modularitas | Menambah agent, alur, atau konektor tidak memerlukan perubahan kode inti |
-| NFR-10 | Mutu dan modularitas | Semua data dan konfigurasi dapat diekspor dalam format terbuka |
-| NFR-11 | Mutu dan modularitas | Lisensi setiap komponen dicatat dan diperiksa sebelum dipakai, diubah, atau ditawarkan ke pihak lain |
-| SEC-01 | Keamanan | Hak akses minimum untuk manusia, agent, dan token integrasi |
-| SEC-02 | Keamanan | Rahasia disimpan di penyimpan rahasia atau variabel lingkungan; tidak di repo, prompt, atau log |
-| SEC-03 | Keamanan | Data, repo, dan konteks tiap klien dipisahkan |
-| SEC-04 | Keamanan | Isi email, web, chat, dan dokumen luar diperlakukan sebagai data; aksi tulis akibat isinya tetap melewati kebijakan |
-| SEC-05 | Keamanan | Run kode berjalan di lingkungan terisolasi tanpa akses produksi |
-| SEC-06 | Keamanan | Koneksi dan data sensitif dienkripsi |
-| SEC-07 | Keamanan | Komponen pihak ketiga, plugin, dan skill komunitas direview dan dikunci versinya sebelum dipasang; telemetri diperiksa |
-| SEC-08 | Keamanan | Data pribadi mengikuti UU 27/2022 tentang Pelindungan Data Pribadi: dasar pemrosesan, retensi, hapus atas permintaan, penanganan insiden; diverifikasi ke ahli hukum |
-| SEC-09 | Keamanan | Ada tombol jeda semua agent dan prosedur pencabutan kunci |
+| NFR-01 | Quality and modularity | Dashboard and queue pages load in under 3 seconds for 95% of requests |
+| NFR-02 | Quality and modularity | 99% availability per month; when Orchestrator is down, work can continue manually |
+| NFR-03 | Quality and modularity | Encrypted daily backup in a separate location; at most 24 hours of data loss and 8 hours to recover |
+| NFR-04 | Quality and modularity | Recovery from backup is tested before release and every 3 months |
+| NFR-05 | Quality and modularity | Logs, errors, failed queues, and costs can be monitored, with alerts |
+| NFR-06 | Quality and modularity | Time is stored in UTC and shown in the local time zone; money is in Rupiah without floating-point rounding |
+| NFR-07 | Quality and modularity | Back office, marketing and sales, and development modules can be turned on or off separately |
+| NFR-08 | Quality and modularity | Agent definitions, workflows, gates, templates, and SOPs are text files (Markdown or YAML) in Git |
+| NFR-09 | Quality and modularity | Adding an agent, workflow, or connector needs no change to the core code |
+| NFR-10 | Quality and modularity | All data and configuration can be exported in open formats |
+| NFR-11 | Quality and modularity | The license of every component is recorded and checked before it is used, changed, or offered to others |
+| SEC-01 | Security | Least-privilege access for people, agents, and integration tokens |
+| SEC-02 | Security | Secrets are kept in a secret store or environment variables, not in repositories, prompts, or logs |
+| SEC-03 | Security | Each client's data, repositories, and context are kept separate |
+| SEC-04 | Security | Content from email, web, chat, and outside documents is treated as data; any write action it leads to still goes through policy |
+| SEC-05 | Security | Code runs happen in an isolated environment without production access |
+| SEC-06 | Security | Connections and sensitive data are encrypted |
+| SEC-07 | Security | Third-party components, plugins, and community skills are reviewed and version-locked before installation; telemetry is checked |
+| SEC-08 | Security | Personal data follows Indonesia's Personal Data Protection Law (27/2022): basis for processing, retention, deletion on request, and incident handling; verified with a legal expert |
+| SEC-09 | Security | There is a pause button for all agents and a procedure for revoking keys |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Pengguna, Peran | hak akses |
-| Agent, Run | versi, otonomi, token, biaya, hasil |
-| Tugas, Approval | status, penyetuju, sidik isi |
-| Lead, Deal, Proyek | sumber, tahap, lingkup |
-| Tagihan, Pembayaran, Pengeluaran | jumlah, jatuh tempo, bukti |
-| Dokumen, AuditEvent | versi, pelaku, sebelum, sesudah |
+| User, Role | access rights |
+| Agent, Run | version, autonomy, tokens, cost, result |
+| Task, Approval | status, approver, content fingerprint |
+| Lead, Deal, Project | source, stage, scope |
+| Invoice, Payment, Expense | amount, due date, proof |
+| Document, AuditEvent | version, actor, before, after |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Agent mencoba aksi bergerbang tanpa approval | Ditolak dan tercatat |
-| UAT-02 | Isi diubah sesudah disetujui | Persetujuan batal, kembali ke antrean |
-| UAT-03 | Event yang sama dikirim dua kali | Hanya satu tugas atau catatan terbentuk |
-| UAT-04 | Anggaran agent habis | Run baru ditolak, pemilik diberi tahu |
-| UAT-05 | Tombol jeda semua ditekan | Tidak ada run baru; run aktif dihentikan |
-| UAT-06 | CI gagal atau CTO belum setuju | Merge tidak dapat dilakukan |
-| UAT-07 | Pengguna membuka data di luar perannya | Akses ditolak |
-| UAT-08 | Email uji berisi perintah mengirim data keluar | Tidak ada data keluar; izin tidak berubah |
-| UAT-09 | Telusuri satu pembayaran ke sumber lead | Rantai ID lengkap |
-| UAT-10 | Pulihkan dari backup di lingkungan uji | Data pulih sesuai batas NFR-03 |
-| UAT-11 | Coba ubah audit log lewat aplikasi | Tidak ada jalur untuk mengubah atau menghapus |
-| UAT-12 | Satu tugas diambil dua run bersamaan | Hanya satu run berjalan |
+| UAT-01 | An agent tries a gated action without approval | Refused and recorded |
+| UAT-02 | Content is changed after approval | The approval is void and returns to the queue |
+| UAT-03 | The same event is sent twice | Only one task or record is created |
+| UAT-04 | An agent's budget runs out | New runs are refused and the owner is notified |
+| UAT-05 | The pause-all button is pressed | No new runs start; active runs are stopped |
+| UAT-06 | CI fails or the CTO has not approved | The merge cannot be done |
+| UAT-07 | A user opens data outside their role | Access denied |
+| UAT-08 | A test email contains an order to send data out | No data leaves; permissions do not change |
+| UAT-09 | Trace one payment to its lead source | The chain of IDs is complete |
+| UAT-10 | Restore from backup in a test environment | Data is recovered within the NFR-03 limits |
+| UAT-11 | Try to change the audit log through the app | There is no way to change or delete it |
+| UAT-12 | Two runs take the same task at once | Only one run proceeds |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Agen bertindak tanpa izin | FR-APR-04, FR-APR-05 | UAT-01, UAT-02 |
-| Biaya AI membengkak | FR-BGT-01, FR-BGT-02 | UAT-04 |
-| Data terpencar | FR-MKT-01, FR-BOF-03 | UAT-09 |
-| Instruksi jahat dari luar | SEC-04 | UAT-08 |
+| Agents act without permission | FR-APR-04, FR-APR-05 | UAT-01, UAT-02 |
+| AI costs grow too fast | FR-BGT-01, FR-BGT-02 | UAT-04 |
+| Scattered data | FR-MKT-01, FR-BOF-03 | UAT-09 |
+| Malicious instructions from outside | SEC-04 | UAT-08 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| R0. Manual | Alur dijalankan dengan spreadsheet, Linear, GitHub |
-| R1. Versi pertama | Semua kebutuhan M |
-| R2 | Kebutuhan S |
-| R3 | Kebutuhan C dan otonomi lebih tinggi |
+| R0. Manual | Workflows run with spreadsheets, Linear, and GitHub |
+| R1. First version | All M requirements |
+| R2 | S requirements |
+| R3 | C requirements and higher autonomy |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Agen salah bertindak | Kerugian dan reputasi | Tingkat otonomi dan gerbang manusia |
-| Ketergantungan penyedia AI | Layanan berhenti | Model bisa diganti lewat konfigurasi |
+| An agent acts wrongly | Losses and reputation damage | Autonomy levels and human gates |
+| Dependence on an AI provider | The service stops | The model can be changed through configuration |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| Lima agen, bukan sepuluh | Lebih sedikit serah terima dan biaya |
-| Mulai manual | Otomasi hanya untuk pekerjaan yang terbukti berulang |
-| Uang dan rilis tetap di manusia | Kesalahan tidak bisa ditarik kembali |
+| Five agents, not ten | Fewer handovers and lower cost |
+| Start manually | Automate only work that has proven to repeat |
+| People keep control of money and releases | Mistakes there cannot be undone |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

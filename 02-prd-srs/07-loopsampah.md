@@ -1,198 +1,196 @@
 # 07. LoopSampah
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](07-loopsampah.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Digital waste bank and marketplace for non-organic waste. Requirements document in Indonesian.
+LoopSampah records deposits, member balances, and sales to collectors for many waste banks in one web app. The first version replaces the notebook, then opens a marketplace.
 
-LoopSampah mencatat setoran, saldo nasabah, dan penjualan ke pengepul untuk banyak bank sampah dalam satu aplikasi web. Versi pertama mengganti buku catatan dulu, baru membuka pasar.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | PRD dan SRS lengkap, versi publik |
-| Hasil sejauh ini | Sebagian |
-| Tahap | Kebutuhan siap, produk belum dibangun |
-| Isi | 16 kebutuhan fungsional, 8 nonfungsional, 8 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Complete PRD and SRS, public version |
+| Result so far | Partly |
+| Stage | Requirements ready, product not built |
+| Details | 16 functional and 8 non-functional requirements, 8 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** PRD, SRS (16 kebutuhan fungsional), dan Business Model Canvas.
-- **Belum:** Aplikasi dan mitra bank sampah.
-- **Kenapa:** Lokasi uji coba dan mitra belum pasti.
+- **Done:** PRD, SRS (16 functional requirements), and Business Model Canvas.
+- **Not done:** Application and a waste bank partner.
+- **Why:** The pilot location and partner are not settled.
 - **To do:**
-  - [ ] Tetapkan satu lokasi uji coba
-  - [ ] Amati kerja harian bank sampah
-  - [ ] Bangun pencatatan setoran dan saldo lebih dulu
+  - [ ] Choose one pilot location
+  - [ ] Observe a waste bank's daily work
+  - [ ] Build only deposit and balance records first
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Setoran dicatat di buku sehingga rawan salah hitung dan sulit dilaporkan.
-- Pengepul sulit menemukan pasokan dan harga antarwilayah tidak terbuka.
-- Nasabah tidak tahu nilai sampah dan jadwal jemput.
-- Internet di lapangan sering putus.
+- Deposits are written in a notebook, which leads to miscalculations and difficult reporting.
+- Collectors struggle to find supply, and prices between areas are not transparent.
+- Members do not know the value of their waste or the pickup schedule.
+- Internet in the field often drops.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Bank sampah pindah dari buku | 3 bank sampah aktif dalam 90 hari uji |
-| Pencatatan cepat | Satu setoran di bawah 30 detik |
-| Volume tercatat | 5 ton per bulan |
+| Waste banks move away from notebooks | 3 active waste banks in a 90-day trial |
+| Fast recording | One deposit in under 30 seconds |
+| Recorded volume | 5 tons a month |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Admin bank sampah | Mencatat dan melapor | Pencatatan dan laporan otomatis |
-| Nasabah | Tahu saldo dan jadwal | Halaman saldo dan permintaan jemput |
-| Pengepul | Pasokan stabil | Daftar stok dan tawaran |
-| Kurir | Tugas jelas | Daftar jemput dengan bukti foto |
-| Produsen | Bukti pengelolaan limbah | Pelacakan batch |
+| Waste bank admin | Record and report | Automatic records and reports |
+| Member | Know the balance and schedule | Balance page and pickup request |
+| Collector | Steady supply | Stock list and offers |
+| Courier | Clear tasks | Pickup list with photo proof |
+| Producer | Proof of waste management | Batch tracking |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** nasabah, setoran, harga, saldo, laporan, dan pencatatan tanpa internet.
-- **Belum termasuk:** pembayaran digital, pelacakan penuh, dan aplikasi toko.
+- **First version:** members, deposits, prices, balances, reports, and offline recording.
+- **Not included yet:** digital payments, full tracking, and an app store version.
 
-### Aturan bisnis
+### Business rules
 
-1. Satu bank sampah adalah satu tenant dan datanya tidak terlihat oleh tenant lain.
-2. Perubahan harga tidak mengubah nilai setoran lama.
-3. Penarikan saldo dicatat manual pada versi pertama.
-4. Setiap setoran tersimpan tepat satu kali setelah sinkron.
+1. Each waste bank is one tenant, and other tenants cannot see its data.
+2. A price change does not affect the value of past deposits.
+3. Balance withdrawals are recorded manually in the first version.
+4. Each deposit is stored exactly once after syncing.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Aplikasi web progresif React memakai Supabase untuk login, data, dan foto. Perubahan data memicu n8n untuk notifikasi dan ekspor harian. Semua tabel memuat penanda tenant dan dilindungi row-level security.
+A React progressive web app uses Supabase for login, data, and photos. Data changes trigger n8n for notifications and daily exports. Every table has a tenant marker and is protected by row-level security.
 
-### Alur utama
+### Main flow
 
-1. Admin memilih nasabah, jenis, dan berat.
-2. Sistem mengambil harga yang berlaku dan menghitung nilai.
-3. Tanpa internet, data disimpan di perangkat dengan status menunggu.
-4. Saat tersambung, data dikirim dan saldo diperbarui.
-5. Laporan bulanan dibuat dari setoran dan penarikan.
+1. The admin selects a member, type, and weight.
+2. The system takes the current price and calculates the value.
+3. Without internet, data stays on the device with a waiting status.
+4. Once connected, data is sent and the balance is updated.
+5. A monthly report is created from deposits and withdrawals.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Akses dan tenant
+#### Access and tenants
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Pengguna masuk dengan hak akses sesuai peran: admin, nasabah, pengepul, kurir, super admin | M |
-| FR-02 | Super admin membuat dan menonaktifkan tenant bank sampah | M |
+| FR-01 | Users log in with access rights for their role: admin, member, collector, courier, super admin | M |
+| FR-02 | The super admin creates and disables waste bank tenants | M |
 
-#### Nasabah dan setoran
+#### Members and deposits
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-03 | Admin menambah, mengubah, dan menonaktifkan nasabah | M |
-| FR-04 | Admin mengatur jenis sampah dan harga per kg dengan riwayat perubahan | M |
-| FR-05 | Admin mencatat setoran; nilai dihitung otomatis dan saldo bertambah | M |
-| FR-06 | Admin mencatat penarikan saldo | M |
-| FR-07 | Sistem membuat laporan bulanan dan mengekspor ke PDF serta Excel | M |
-| FR-08 | Nasabah melihat saldo dan riwayat, serta meminta penjemputan | M |
-| FR-09 | Setoran tetap bisa dicatat tanpa internet dan disinkronkan kemudian | M |
+| FR-03 | The admin adds, changes, and disables members | M |
+| FR-04 | The admin sets waste types and prices per kg, with a change history | M |
+| FR-05 | The admin records a deposit; the value is calculated automatically and the balance increases | M |
+| FR-06 | The admin records balance withdrawals | M |
+| FR-07 | The system creates monthly reports and exports them to PDF and Excel | M |
+| FR-08 | Members see their balance and history, and request a pickup | M |
+| FR-09 | Deposits can still be recorded without internet and synced later | M |
 
-#### Pasar dan penjemputan
+#### Marketplace and pickup
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-10 | Admin mengunggah stok: jenis, perkiraan berat, lokasi | S |
-| FR-11 | Pengepul mengirim tawaran, admin menyetujui, sistem menghitung komisi | S |
-| FR-12 | Admin menugaskan kurir; kurir mengunggah foto dan lokasi sebagai bukti | S |
-| FR-13 | Sistem mengirim notifikasi setoran dan jadwal jemput | S |
+| FR-10 | The admin uploads stock: type, estimated weight, location | S |
+| FR-11 | A collector sends an offer, the admin approves, and the system calculates the commission | S |
+| FR-12 | The admin assigns a courier; the courier uploads a photo and location as proof | S |
+| FR-13 | The system sends deposit and pickup notifications | S |
 
-#### Pelacakan dan edukasi
+#### Tracking and education
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-14 | Sistem membuat kode batch yang menghubungkan setoran dan penjualan | C |
-| FR-15 | Produsen melihat asal dan tujuan batch | C |
-| FR-16 | Chatbot menjawab panduan pemilahan | C |
+| FR-14 | The system creates a batch code that links deposits and sales | C |
+| FR-15 | Producers see where a batch came from and where it went | C |
+| FR-16 | A chatbot answers questions about sorting waste | C |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Kinerja | Halaman utama di bawah 3 detik pada 4G; satu setoran di bawah 30 detik |
-| NFR-02 | Keamanan | HTTPS, akses berbasis peran, isolasi tenant, log perubahan |
-| NFR-03 | Privasi | Hanya nama, kontak, dan alamat; mengikuti UU Pelindungan Data Pribadi |
-| NFR-04 | Ketersediaan | 99% pada masa uji |
-| NFR-05 | Kapasitas | 10 tenant dan 5.000 nasabah tanpa ubah arsitektur |
-| NFR-06 | Kompatibilitas | Dua versi terakhir Chrome, layar mulai 360 px |
-| NFR-07 | Cadangan | Ekspor data harian |
-| NFR-08 | Kemudahan | Bahasa Indonesia sederhana untuk pengguna awam |
+| NFR-01 | Performance | Main page in under 3 seconds on 4G; one deposit in under 30 seconds |
+| NFR-02 | Security | HTTPS, role-based access, tenant isolation, change log |
+| NFR-03 | Privacy | Only name, contact, and address; follows Indonesia's Personal Data Protection Law |
+| NFR-04 | Availability | 99% during the trial |
+| NFR-05 | Capacity | 10 tenants and 5,000 members without architecture changes |
+| NFR-06 | Compatibility | The last two Chrome versions, screens from 360 px |
+| NFR-07 | Backup | Daily data export |
+| NFR-08 | Ease of use | Simple Indonesian for everyday users |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| tenant | nama, kota, status |
-| pengguna dan nasabah | peran, kontak, alamat, saldo |
-| jenis_sampah dan harga | kategori, harga per kg, mulai berlaku |
-| setoran dan setoran_item | waktu, pencatat, berat, nilai, status sinkron |
-| penarikan | jumlah, waktu |
-| listing_stok, tawaran, transaksi | berat, harga, komisi, status |
-| jemputan | kurir, jadwal, foto, lokasi |
-| batch dan audit_log | kode, jejak perubahan |
+| tenant | name, city, status |
+| users and members | role, contact, address, balance |
+| waste_type and price | category, price per kg, valid from |
+| deposit and deposit_item | time, recorder, weight, value, sync status |
+| withdrawal | amount, time |
+| stock_listing, offer, transaction | weight, price, commission, status |
+| pickup | courier, schedule, photo, location |
+| batch and audit_log | code, change trail |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Harga Rp2.000 per kg, setoran 3,5 kg | Nilai Rp7.000 dan saldo bertambah Rp7.000 |
-| UAT-02 | Berat kosong, nol, atau negatif | Ditolak dan kolom yang salah ditunjukkan |
-| UAT-03 | Harga naik setelah setoran tersimpan | Nilai setoran lama tetap |
-| UAT-04 | Setoran saat internet mati | Tersimpan dengan status menunggu sinkron |
-| UAT-05 | Internet kembali | Setiap setoran tercatat tepat satu kali |
-| UAT-06 | Admin tenant A membuka data tenant B | Akses ditolak |
-| UAT-07 | Tarik saldo melebihi saldo | Ditolak dan saldo tidak berubah |
-| UAT-08 | Ekspor laporan bulanan | Total sama dengan jumlah setoran dan penarikan |
+| UAT-01 | Price of Rp2,000 per kg, deposit of 3.5 kg | Value is Rp7,000 and the balance increases by Rp7,000 |
+| UAT-02 | Weight is empty, zero, or negative | Rejected, and the wrong field is shown |
+| UAT-03 | The price rises after a deposit is saved | The value of the old deposit stays the same |
+| UAT-04 | A deposit is made while internet is down | Saved with a waiting-to-sync status |
+| UAT-05 | Internet returns | Each deposit is recorded exactly once |
+| UAT-06 | A tenant A admin opens tenant B data | Access denied |
+| UAT-07 | Withdraw more than the balance | Rejected, and the balance does not change |
+| UAT-08 | Export a monthly report | The total equals all deposits and withdrawals |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Rawan salah hitung | FR-04, FR-05 | UAT-01, UAT-02, UAT-03 |
-| Internet putus | FR-09 | UAT-04, UAT-05 |
-| Sulit dilaporkan | FR-07 | UAT-08 |
-| Data tidak boleh bercampur | FR-01, FR-02 | UAT-06 |
+| Miscalculations | FR-04, FR-05 | UAT-01, UAT-02, UAT-03 |
+| Internet drops | FR-09 | UAT-04, UAT-05 |
+| Difficult reporting | FR-07 | UAT-08 |
+| Data must not be mixed | FR-01, FR-02 | UAT-06 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Fase
+### Phases
 
-| Fase | Hasil kerja |
+| Phase | Deliverable |
 | --- | --- |
-| 1. Uji satu bank sampah | Pencatatan, saldo, laporan |
-| 2. Pasar dan jemput | Stok, tawaran, kurir |
-| 3. Pelacakan | Batch dan laporan produsen |
+| 1. Trial at one waste bank | Recording, balances, reports |
+| 2. Marketplace and pickup | Stock, offers, couriers |
+| 3. Tracking | Batches and producer reports |
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Bank sampah enggan pindah dari buku | Uji tidak jalan | Pendampingan awal dan tampilan sesederhana buku |
-| Data gagal tersimpan | Saldo salah | Simpan di perangkat dan sinkron tepat satu kali |
-| Transaksi di luar platform | Komisi hilang | Tawarkan langganan sebagai pilihan |
-| Aturan limbah berubah | Laporan tidak sesuai | Modul laporan dibuat fleksibel |
+| Waste banks are unwilling to leave notebooks | The trial does not run | Early guidance and a screen as simple as a notebook |
+| Data fails to save | Wrong balance | Store on the device and sync exactly once |
+| Transactions happen outside the platform | Lost commission | Offer a subscription as an option |
+| Waste rules change | Reports no longer comply | Keep the report module flexible |
 
-### Keputusan
+### Decisions
 
-| Keputusan | Alasan |
+| Decision | Reason |
 | --- | --- |
-| Pencatatan tanpa internet masuk prioritas tertinggi | Setoran terjadi di lapangan |
-| Riwayat harga disimpan | Nilai lama harus tetap benar |
+| Offline recording is a top priority | Deposits happen in the field |
+| Price history is kept | Old values must stay correct |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf dibantu AI. Lingkup, prioritas, dan keputusan ditetapkan dan ditinjau oleh saya.
+AI helped with the draft. I set and reviewed the scope, priorities, and decisions.

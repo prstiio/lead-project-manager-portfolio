@@ -1,145 +1,143 @@
 # 18. NILO Agri Suite (FarmCloud, FarmRetail, Trade, Pay)
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](18-nilo-agri-suite.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Idea for a set of farm business tools in four parts. Requirements document in Indonesian.
+Idea for a set of farm business tools in four parts.
 
-Gagasan rangkaian alat usaha tani dalam empat bagian.
+**Note:** this is an early draft written on 31 December 2026. It has not been checked with prospective users.
 
-**Catatan:** ini draf awal yang ditulis 31 Desember 2026. Isinya belum diperiksa bersama calon pengguna.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | Draf awal PRD dan SRS |
-| Hasil sejauh ini | Belum |
-| Tahap | Kajian atau konsep |
-| Isi | 8 kebutuhan fungsional, 4 nonfungsional, 4 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Early PRD and SRS draft |
+| Result so far | Not yet |
+| Stage | Study or concept |
+| Details | 8 functional and 4 non-functional requirements, 4 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Konsep serta draf pertama PRD dan SRS.
-- **Belum:** Validasi pengguna dan prototipe.
-- **Kenapa:** Produk lain didahulukan.
+- **Done:** Concept and a first PRD and SRS draft.
+- **Not done:** User validation and prototype.
+- **Why:** Other products come first.
 - **To do:**
-  - [ ] Uraikan masalah satu kelompok tani
-  - [ ] Pilih satu dari empat bagian
-  - [ ] Periksa draf bersama pengguna
+  - [ ] Describe the problem of one farmer group
+  - [ ] Choose one of the four parts
+  - [ ] Review the draft with users
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Catatan tanam, panen, dan penjualan sering terpisah.
-- Petani sulit mengetahui biaya dan hasil per lahan.
-- Stok hasil panen dan pesanan pembeli tidak selalu cocok.
+- Records of planting, harvest, and sales are often separate.
+- Farmers find it hard to know the cost and result of each field.
+- Harvest stock and buyer orders do not always match.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Catatan jadi satu | Panen, stok, dan penjualan bisa ditelusuri |
-| Biaya terlihat | Setiap lahan punya catatan biaya dan hasil |
-| Mulai kecil | Satu kelompok tani memakai satu bagian lebih dulu |
+| Records in one place | Harvests, stock, and sales can be traced |
+| Costs are visible | Every field has a record of costs and results |
+| Start small | One farmer group uses one part first |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Petani | Mencatat dengan mudah | FarmCloud |
-| Toko tani | Stok dan penjualan | FarmRetail |
-| Pembeli | Mencari hasil panen | Trade |
-| Pengurus kelompok | Catatan pembayaran | Pay |
+| Farmer | Record easily | FarmCloud |
+| Farm shop | Stock and sales | FarmRetail |
+| Buyer | Find harvests | Trade |
+| Group administrator | Payment records | Pay |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** FarmCloud untuk catatan lahan, kegiatan, biaya, dan panen.
-- **Belum termasuk:** FarmRetail, Trade, dan Pay sampai FarmCloud terbukti dipakai.
+- **First version:** FarmCloud for field, activity, cost, and harvest records.
+- **Not included yet:** FarmRetail, Trade, and Pay until FarmCloud is proven in use.
 
-### Aturan bisnis
+### Business rules
 
-1. Setiap panen terhubung ke satu lahan.
-2. Stok terjual tidak boleh melebihi stok tersedia.
-3. Data petani hanya dibagikan setelah ia setuju.
-4. Pay hanya mencatat pembayaran pada tahap awal.
+1. Every harvest links to one field.
+2. Stock sold cannot exceed available stock.
+3. Farmer data is shared only after the farmer agrees.
+4. Pay only records payments in the early stage.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Empat bagian memakai data pengguna, lahan, dan produk yang sama. Setiap bagian bisa diaktifkan terpisah.
+The four parts use the same user, field, and product data. Each part can be turned on separately.
 
-### Alur utama
+### Main flow
 
-1. Petani mencatat lahan.
-2. Kegiatan dan biaya dicatat selama musim tanam.
-3. Hasil panen menjadi stok.
-4. Stok dijual melalui toko atau pembeli.
-5. Pembayaran dicatat.
+1. The farmer records a field.
+2. Activities and costs are recorded during the growing season.
+3. The harvest becomes stock.
+4. Stock is sold through a shop or to a buyer.
+5. Payment is recorded.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Kebutuhan utama
+#### Main requirements
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | FarmCloud: petani mencatat lahan dan tanaman | M |
-| FR-02 | FarmCloud: petani mencatat kegiatan dan biaya | M |
-| FR-03 | FarmCloud: petani mencatat panen per lahan | M |
-| FR-04 | FarmCloud: sistem merangkum biaya dan hasil | M |
-| FR-05 | FarmRetail: toko mencatat stok dan penjualan | S |
-| FR-06 | Trade: petani menawarkan hasil panen dan menerima pesanan | C |
-| FR-07 | Trade: pembeli melihat asal hasil panen | C |
-| FR-08 | Pay: pengurus mencatat pembayaran dan sisa tagihan | C |
+| FR-01 | FarmCloud: farmers record fields and crops | M |
+| FR-02 | FarmCloud: farmers record activities and costs | M |
+| FR-03 | FarmCloud: farmers record the harvest of each field | M |
+| FR-04 | FarmCloud: the system summarizes costs and results | M |
+| FR-05 | FarmRetail: shops record stock and sales | S |
+| FR-06 | Trade: farmers offer harvests and receive orders | C |
+| FR-07 | Trade: buyers see where a harvest came from | C |
+| FR-08 | Pay: administrators record payments and remaining bills | C |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Kemudahan | Bahasa sederhana dan tombol besar di ponsel |
-| NFR-02 | Ketahanan | Catatan bisa dibuat tanpa internet |
-| NFR-03 | Privasi | Petani menentukan data yang dibagikan |
-| NFR-04 | Modularitas | Setiap bagian bisa dipakai terpisah |
+| NFR-01 | Ease of use | Simple language and large buttons on phones |
+| NFR-02 | Resilience | Records can be made without internet |
+| NFR-03 | Privacy | Farmers decide which data to share |
+| NFR-04 | Modularity | Each part can be used separately |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Lahan | lokasi umum, luas, tanaman |
-| Kegiatan | jenis, tanggal, biaya |
-| Panen dan stok | lahan, jumlah, mutu |
-| Penjualan dan pembayaran | pembeli, jumlah, status |
+| Field | general location, area, crop |
+| Activity | type, date, cost |
+| Harvest and stock | field, amount, quality |
+| Sales and payments | buyer, amount, status |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Panen dicatat tanpa memilih lahan | Ditolak |
-| UAT-02 | Penjualan melebihi stok | Ditolak |
-| UAT-03 | Catatan dibuat tanpa internet | Tersimpan dan terkirim kemudian |
-| UAT-04 | Petani belum setuju berbagi data | Pembeli tidak melihat data pribadinya |
+| UAT-01 | A harvest is recorded without choosing a field | Rejected |
+| UAT-02 | A sale exceeds the stock | Rejected |
+| UAT-03 | A record is made without internet | Saved and sent later |
+| UAT-04 | A farmer has not agreed to share data | Buyers do not see the farmer's personal data |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Catatan terpisah | FR-01, FR-03 | UAT-01 |
-| Biaya tidak diketahui | FR-02, FR-04 | UAT-03 |
-| Stok dan pesanan tidak cocok | FR-05, FR-06 | UAT-02 |
+| Separate records | FR-01, FR-03 | UAT-01 |
+| Unknown costs | FR-02, FR-04 | UAT-03 |
+| Stock and orders do not match | FR-05, FR-06 | UAT-02 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-### Risiko
+### Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Response |
 | --- | --- | --- |
-| Petani tidak sempat mencatat | Data kosong | Catatan sesingkat mungkin dan pendampingan |
-| Empat bagian dibuat sekaligus | Tidak ada yang selesai | Mulai dari FarmCloud |
+| Farmers have no time to record | Empty data | Keep records as short as possible and offer guidance |
+| All four parts are built at once | None of them gets finished | Start with FarmCloud |
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf ini disusun dengan bantuan AI dan masih perlu saya tinjau.
+This draft was prepared with AI help and still needs my review.

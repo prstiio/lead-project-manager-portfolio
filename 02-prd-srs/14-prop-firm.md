@@ -1,133 +1,131 @@
 # 14. Prop Firm
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](14-prop-firm.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Study of a business that funds traders who pass an evaluation. Requirements document in Indonesian.
+Study of a business that funds traders who pass an evaluation.
 
-Kajian usaha yang mendanai trader yang lulus evaluasi.
+**Note:** this is an early draft written on 31 December 2026. It has not been checked with prospective users.
 
-**Catatan:** ini draf awal yang ditulis 31 Desember 2026. Isinya belum diperiksa bersama calon pengguna.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | Draf awal PRD dan SRS |
-| Hasil sejauh ini | Ditahan |
-| Tahap | Kajian atau konsep |
-| Isi | 6 kebutuhan fungsional, 3 nonfungsional, 3 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Early PRD and SRS draft |
+| Result so far | On hold |
+| Stage | Study or concept |
+| Details | 6 functional and 3 non-functional requirements, 3 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Kajian awal serta draf pertama PRD dan SRS.
-- **Belum:** Produk.
-- **Kenapa:** Hanya kajian. Tidak ada yang ditawarkan ke umum.
+- **Done:** Early study and a first PRD and SRS draft.
+- **Not done:** Product.
+- **Why:** Study only. Nothing is offered to the public.
 - **To do:**
-  - [ ] Selesaikan tinjauan internal
-  - [ ] Putuskan lanjut atau berhenti
+  - [ ] Finish internal review
+  - [ ] Decide to continue or stop
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Calon trader butuh aturan evaluasi yang jelas.
-- Batas risiko harus diterapkan sama untuk semua peserta.
-- Keputusan lulus atau gagal harus bisa diperiksa.
+- Prospective traders need clear evaluation rules.
+- Risk limits must apply equally to every participant.
+- Pass or fail decisions must be checkable.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Aturan jelas | Peserta melihat semua batas sebelum mulai |
-| Penilaian adil | Setiap keputusan punya bukti |
-| Risiko terpantau | Pelanggaran batas langsung tercatat |
+| Clear rules | Participants see every limit before they start |
+| Fair assessment | Every decision has evidence |
+| Risk is monitored | Limit breaches are recorded at once |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Peserta | Tahu aturan dan posisinya | Halaman kemajuan |
-| Pengelola risiko | Melihat pelanggaran | Dashboard risiko |
-| Admin | Memeriksa keputusan | Jejak audit |
+| Participant | Know the rules and their position | Progress page |
+| Risk manager | See breaches | Risk dashboard |
+| Admin | Check decisions | Audit trail |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** simulasi evaluasi, aturan risiko, dan halaman kemajuan untuk kajian internal.
-- **Belum termasuk:** penerimaan peserta umum, dana nyata, dan pembayaran.
+- **First version:** evaluation simulation, risk rules, and a progress page for internal study.
+- **Not included yet:** public participants, real funds, and payments.
 
-### Aturan bisnis
+### Business rules
 
-1. Kajian hanya memakai akun simulasi.
-2. Aturan tidak berubah di tengah evaluasi.
-3. Setiap pelanggaran menyimpan waktu dan angkanya.
-4. Keputusan akhir diperiksa manusia.
+1. The study uses only simulated accounts.
+2. Rules do not change during an evaluation.
+3. Every breach stores its time and figures.
+4. A person checks the final decision.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Mesin aturan membaca transaksi simulasi, menghitung risiko, dan menampilkan hasilnya di dashboard.
+A rules engine reads simulated trades, calculates risk, and shows results on a dashboard.
 
-### Alur utama
+### Main flow
 
-1. Aturan evaluasi ditetapkan.
-2. Transaksi simulasi dibaca.
-3. Sistem menghitung batas risiko.
-4. Pelanggaran dicatat.
-5. Petugas memeriksa hasil akhir.
+1. Evaluation rules are set.
+2. Simulated trades are read.
+3. The system calculates risk limits.
+4. Breaches are recorded.
+5. An officer checks the final result.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Kebutuhan utama
+#### Main requirements
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Admin menetapkan aturan evaluasi berversi | M |
-| FR-02 | Sistem membaca transaksi simulasi | M |
-| FR-03 | Sistem menghitung kerugian harian dan total | M |
-| FR-04 | Sistem mencatat pelanggaran aturan | M |
-| FR-05 | Peserta melihat kemajuan dan sisa batas | S |
-| FR-06 | Admin memeriksa dan mengesahkan hasil | M |
+| FR-01 | The admin sets versioned evaluation rules | M |
+| FR-02 | The system reads simulated trades | M |
+| FR-03 | The system calculates daily and total losses | M |
+| FR-04 | The system records rule breaches | M |
+| FR-05 | Participants see their progress and remaining limits | S |
+| FR-06 | The admin checks and confirms results | M |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Ketepatan | Perhitungan bisa diulang dari data transaksi |
-| NFR-02 | Audit | Perubahan aturan dan keputusan tercatat |
-| NFR-03 | Keamanan | Peserta hanya melihat datanya sendiri |
+| NFR-01 | Accuracy | Calculations can be repeated from trade data |
+| NFR-02 | Audit | Rule changes and decisions are recorded |
+| NFR-03 | Security | Participants see only their own data |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Aturan evaluasi | versi dan batas |
-| Akun simulasi | peserta, status |
-| Transaksi | waktu, ukuran, hasil |
-| Keputusan | status, bukti, pemeriksa |
+| Evaluation rules | version and limits |
+| Simulated account | participant, status |
+| Transaction | time, size, result |
+| Decision | status, evidence, checker |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Batas kerugian harian terlewati | Pelanggaran tercatat pada waktu yang benar |
-| UAT-02 | Aturan diubah di tengah evaluasi | Evaluasi berjalan tetap memakai versi lama |
-| UAT-03 | Peserta membuka data peserta lain | Akses ditolak |
+| UAT-01 | The daily loss limit is exceeded | The breach is recorded at the correct time |
+| UAT-02 | Rules are changed during an evaluation | The current evaluation keeps the old version |
+| UAT-03 | A participant opens another participant's data | Access denied |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Aturan kurang jelas | FR-01, FR-05 | UAT-02 |
-| Keputusan harus bisa diperiksa | FR-04, FR-06 | UAT-01 |
+| Unclear rules | FR-01, FR-05 | UAT-02 |
+| Decisions must be checkable | FR-04, FR-06 | UAT-01 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-Rencana kerja, risiko, dan keputusan project ini tidak dimuat karena bersifat internal.
+The work plan, risks, and decisions for this project are internal and are not included.
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf ini disusun dengan bantuan AI dan masih perlu saya tinjau.
+This draft was prepared with AI help and still needs my review.

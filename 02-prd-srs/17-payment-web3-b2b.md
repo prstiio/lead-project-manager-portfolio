@@ -1,132 +1,130 @@
-# 17. Payment Web3 B2B
+# 17. Web3 B2B payment
 
-[Semua dokumen](README.md) · [Status 18 project](../01-project-status/README.id.md) · [Halaman utama](../README.id.md)
+[Versi Bahasa Indonesia](17-payment-web3-b2b.id.md) · [All documents](README.md) · [Status of 18 projects](../01-project-status/README.md) · [Home](../README.md)
 
-> **In English:** Idea for business payments using stablecoins. Requirements document in Indonesian.
+Idea for business payments using stablecoins.
 
-Gagasan pembayaran antarbisnis memakai stablecoin.
+**Note:** this is an early draft written on 31 December 2026. It has not been checked with prospective users.
 
-**Catatan:** ini draf awal yang ditulis 31 Desember 2026. Isinya belum diperiksa bersama calon pengguna.
+## Summary
 
-## Ringkasan
-
-| Hal | Isi |
+| Item | Details |
 | --- | --- |
-| Jenis dokumen | Draf awal PRD dan SRS |
-| Hasil sejauh ini | Ditahan |
-| Tahap | Kajian atau konsep |
-| Isi | 6 kebutuhan fungsional, 3 nonfungsional, 3 skenario uji |
-| Peran saya | Menentukan masalah, lingkup, prioritas, dan syarat lanjut, lalu meninjau hasil |
+| Document type | Early PRD and SRS draft |
+| Result so far | On hold |
+| Stage | Study or concept |
+| Details | 6 functional and 3 non-functional requirements, 3 test scenarios |
+| My role | Define the problem, scope, priorities, and conditions to continue, then review the results |
 
-- **Terlaksana:** Konsep awal serta draf pertama PRD dan SRS.
-- **Belum:** Produk.
-- **Kenapa:** Hanya kajian. Tidak ada yang ditawarkan ke umum.
+- **Done:** Early concept and a first PRD and SRS draft.
+- **Not done:** Product.
+- **Why:** Study only. Nothing is offered to the public.
 - **To do:**
-  - [ ] Selesaikan tinjauan internal
-  - [ ] Putuskan lanjut atau berhenti
+  - [ ] Finish internal review
+  - [ ] Decide to continue or stop
 
-## Bagian A. PRD (analis bisnis)
+## Part A. PRD (business analyst)
 
-### Masalah
+### Problems
 
-- Pembayaran antarbisnis lintas negara bisa lambat dan sulit dilacak.
-- Tagihan dan pembayaran sering tidak cocok.
-- Kesalahan alamat tujuan sulit dibatalkan.
+- Payments between businesses across borders can be slow and hard to track.
+- Invoices and payments often do not match.
+- A wrong destination address is hard to undo.
 
-### Tujuan dan ukuran
+### Goals and measures
 
-| Tujuan | Ukuran |
+| Goal | Measure |
 | --- | --- |
-| Status jelas | Setiap tagihan menampilkan status pembayarannya |
-| Pencocokan mudah | Pembayaran terhubung ke tagihan |
-| Kesalahan berkurang | Jumlah, jaringan, dan alamat dikonfirmasi |
+| Clear status | Every invoice shows its payment status |
+| Easy matching | Payments link to invoices |
+| Fewer mistakes | Amount, network, and address are confirmed |
 
-### Pengguna
+### Users
 
-| Pengguna | Kebutuhan | Yang disediakan |
+| User | Need | What is provided |
 | --- | --- | --- |
-| Penerbit tagihan | Tahu tagihan sudah dibayar | Halaman tagihan |
-| Pembayar | Detail pembayaran yang benar | Halaman bayar |
-| Bagian keuangan | Pencocokan | Laporan transaksi |
+| Invoice issuer | Know that an invoice is paid | Invoice page |
+| Payer | Correct payment details | Payment page |
+| Finance team | Matching | Transaction report |
 
-### Lingkup
+### Scope
 
-- **Versi pertama:** tagihan, pembayaran di jaringan uji, status, dan laporan.
-- **Belum termasuk:** dana nyata, penyimpanan dana pengguna, dan penukaran mata uang.
+- **First version:** invoices, test-network payments, status, and reports.
+- **Not included yet:** real funds, holding user funds, and currency exchange.
 
-### Aturan bisnis
+### Business rules
 
-1. Purwarupa hanya berjalan di jaringan uji.
-2. Sistem tidak menyimpan kunci pribadi pengguna.
-3. Pembayaran dengan jumlah atau jaringan yang salah ditandai.
-4. Satu transaksi hanya dipakai untuk satu tagihan.
+1. The prototype runs only on a test network.
+2. The system does not store users' private keys.
+3. Payments with a wrong amount or network are flagged.
+4. One transaction is used for one invoice only.
 
-## Bagian B. SRS (analis sistem)
+## Part B. SRS (system analyst)
 
-### Arsitektur
+### Architecture
 
-Web membuat tagihan, pengguna membayar dari dompetnya, lalu layanan pembaca blok mencocokkan transaksi dengan tagihan.
+The web app creates an invoice, the user pays from their wallet, then a block reader service matches the transaction with the invoice.
 
-### Alur utama
+### Main flow
 
-1. Penerbit membuat tagihan.
-2. Pembayar memeriksa detail.
-3. Pembayar menyetujui transaksi di dompetnya.
-4. Sistem menunggu konfirmasi jaringan.
-5. Status tagihan berubah.
+1. The issuer creates an invoice.
+2. The payer checks the details.
+3. The payer approves the transaction in their wallet.
+4. The system waits for network confirmation.
+5. The invoice status changes.
 
-### Kebutuhan fungsional
+### Functional requirements
 
-Prioritas: M wajib, S sebaiknya ada, C bisa menyusul, W tidak dikerjakan di versi ini.
+Priority: M must have, S should have, C could follow later, W will not be done in this version.
 
-#### Kebutuhan utama
+#### Main requirements
 
-| ID | Kebutuhan | Prioritas |
+| ID | Requirement | Priority |
 | --- | --- | --- |
-| FR-01 | Pengguna membuat tagihan dengan jumlah dan tenggat | M |
-| FR-02 | Pembayar melihat jumlah, jaringan, dan alamat tujuan | M |
-| FR-03 | Pembayar menyetujui transaksi di dompetnya sendiri | M |
-| FR-04 | Sistem mencocokkan transaksi dengan tagihan | M |
-| FR-05 | Sistem menandai pembayaran kurang, lebih, atau salah jaringan | M |
-| FR-06 | Pengguna mengunduh laporan transaksi | S |
+| FR-01 | Users create an invoice with an amount and due date | M |
+| FR-02 | Payers see the amount, network, and destination address | M |
+| FR-03 | Payers approve the transaction in their own wallet | M |
+| FR-04 | The system matches transactions with invoices | M |
+| FR-05 | The system flags underpayment, overpayment, or the wrong network | M |
+| FR-06 | Users download a transaction report | S |
 
-### Kebutuhan nonfungsional
+### Non-functional requirements
 
-| ID | Kategori | Kebutuhan |
+| ID | Category | Requirement |
 | --- | --- | --- |
-| NFR-01 | Keamanan | Kunci pribadi tidak pernah diminta |
-| NFR-02 | Keandalan | Transaksi yang sama tidak dihitung dua kali |
-| NFR-03 | Kejelasan | Biaya dan jaringan tampil sebelum persetujuan |
+| NFR-01 | Security | Private keys are never requested |
+| NFR-02 | Reliability | The same transaction is not counted twice |
+| NFR-03 | Clarity | Fees and network are shown before approval |
 
-### Data inti
+### Core data
 
-| Data | Isi |
+| Data | Details |
 | --- | --- |
-| Tagihan | pihak, jumlah, tenggat, status |
-| Transaksi | kode, jaringan, jumlah, waktu |
-| Pencocokan | tagihan, transaksi, hasil |
+| Invoice | parties, amount, due date, status |
+| Transaction | code, network, amount, time |
+| Matching | invoice, transaction, result |
 
-### Uji terima
+### Acceptance tests
 
-| ID | Skenario | Hasil yang diharapkan |
+| ID | Scenario | Expected result |
 | --- | --- | --- |
-| UAT-01 | Pembayaran sesuai tagihan | Status menjadi lunas |
-| UAT-02 | Jumlah kurang | Status menjadi kurang bayar |
-| UAT-03 | Transaksi yang sama dikirim dua kali | Dihitung satu kali |
+| UAT-01 | The payment matches the invoice | The status becomes paid |
+| UAT-02 | The amount is too low | The status becomes underpaid |
+| UAT-03 | The same transaction is sent twice | Counted once |
 
-### Hubungan masalah, kebutuhan, dan uji
+### How problems, requirements, and tests connect
 
-| Masalah | Kebutuhan | Diuji oleh |
+| Problem | Requirement | Tested by |
 | --- | --- | --- |
-| Status sulit dilacak | FR-04 | UAT-01 |
-| Tagihan tidak cocok | FR-04, FR-05 | UAT-01, UAT-02 |
+| Status is hard to track | FR-04 | UAT-01 |
+| Invoices do not match | FR-04, FR-05 | UAT-01, UAT-02 |
 
-## Bagian C. Rencana (manajer project)
+## Part C. Plan (project manager)
 
-Rencana kerja, risiko, dan keputusan project ini tidak dimuat karena bersifat internal.
+The work plan, risks, and decisions for this project are internal and are not included.
 
-## Yang tidak dimuat
+## What is left out
 
-Harga, modal, nama mitra, izin, rincian keamanan, dan kode sumber tidak dimuat.
+Prices, capital, partner names, permits, security details, and source code are not included.
 
-Draf ini disusun dengan bantuan AI dan masih perlu saya tinjau.
+This draft was prepared with AI help and still needs my review.
