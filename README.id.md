@@ -1,4 +1,4 @@
-# Portofolio Lead Project Manager: Prasetio Hadi Kuncoro
+# Portofolio Lead Project Manager: Prasetio Hadi
 
 [English version](README.md) · [LinkedIn: linkedin.com/in/prstio](https://www.linkedin.com/in/prstio) · [CV](https://github.com/prstiio/My-Curriculum-Vitae) · [GitHub: prstiio](https://github.com/prstiio)
 
