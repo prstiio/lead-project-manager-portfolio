@@ -46,5 +46,5 @@ Halaman ini menjelaskan 20 repositori publik: kegunaannya, dan apakah masih akti
 
 | Repositori | Isi | Status |
 | --- | --- | --- |
-| [My-Curriculum-Vitae](https://github.com/prstiio/My-Curriculum-Vitae) | CV saya dalam bahasa Inggris dan Indonesia, bisa dibaca langsung atau diunduh sebagai PDF dan Word | **Aktif.** Diperbarui Desember 2026 |
+| [My-Curriculum-Vitae](https://github.com/prstiio/My-Curriculum-Vitae) | CV saya dalam bahasa Inggris dan Indonesia, bisa dibaca langsung atau sebagai PDF | **Aktif.** Diperbarui Desember 2026 |
 | [prstiio](https://github.com/prstiio/prstiio) | Perkenalan yang tampil di profil GitHub saya | **Aktif** |

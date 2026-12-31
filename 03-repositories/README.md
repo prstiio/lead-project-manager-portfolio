@@ -46,5 +46,5 @@ This page explains all 20 public repositories: what each one is for, and whether
 
 | Repository | What it is | Status |
 | --- | --- | --- |
-| [My-Curriculum-Vitae](https://github.com/prstiio/My-Curriculum-Vitae) | My CV in English and Indonesian, online and as PDF and Word files | **Active.** Updated in December 2026 |
+| [My-Curriculum-Vitae](https://github.com/prstiio/My-Curriculum-Vitae) | My CV in English and Indonesian, online and as PDF | **Active.** Updated in December 2026 |
 | [prstiio](https://github.com/prstiio/prstiio) | Introduction shown on my GitHub profile | **Active** |
