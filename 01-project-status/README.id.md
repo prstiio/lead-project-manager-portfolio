@@ -1,6 +1,6 @@
 # Project: yang terlaksana, yang belum, dan langkah berikutnya
 
-[English version](README.md) · [Dokumen PRD dan SRS](../02-prd-srs/README.md) · [Halaman utama](../README.id.md)
+[English version](README.md) · [Dokumen PRD dan SRS](../02-prd-srs/README.id.md) · [Halaman utama](../README.id.md)
 
 Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belum ada yang punya pelanggan berbayar.** Status per 31 Desember 2026.
 
@@ -17,30 +17,30 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 | No | Project | Tahap | Hasil sejauh ini |
 | --- | --- | --- | --- |
-| 1 | [NILOTrace EUDR](../02-prd-srs/01-nilotrace-eudr.md) | Prototipe atau aplikasi | Sebagian |
-| 2 | [NILO Field Services](../02-prd-srs/02-nilo-field-services.md) | Blueprint atau mockup | Belum |
-| 3 | [NILO Monitor](../02-prd-srs/03-nilo-monitor.md) | Blueprint atau mockup | Belum |
-| 4 | [AI Life Assistant Orchestra](../02-prd-srs/04-ai-life-assistant-orchestra.md) | Prototipe atau aplikasi | Sebagian |
-| 5 | [Orchestrator AI-Native](../02-prd-srs/05-orchestrator-ai-native.md) | Kebutuhan siap, produk belum dibangun | Sebagian |
-| 6 | [Solo Orchestra](../02-prd-srs/06-solo-orchestra.md) | Blueprint atau mockup | Belum |
-| 7 | [LoopSampah](../02-prd-srs/07-loopsampah.md) | Kebutuhan siap, produk belum dibangun | Sebagian |
-| 8 | [FitTap (ERP gym)](../02-prd-srs/08-fittap-erp-gym.md) | Prototipe atau aplikasi | Sebagian |
-| 9 | [Olagon AI Gateway](../02-prd-srs/09-olagon-ai-gateway.md) | Kebutuhan siap, produk belum dibangun | Ditahan |
-| 10 | [Distributor e-Meterai](../02-prd-srs/10-distributor-e-meterai.md) | Kebutuhan siap, produk belum dibangun | Ditahan |
-| 11 | [Platform NILO Web2/Web3 (termasuk HERO)](../02-prd-srs/11-nilo-web2-web3.md) | Prototipe atau aplikasi | Sebagian, sedang dikerjakan |
-| 12 | [Kelola Homestay](../02-prd-srs/12-kelola-homestay.md) | Prototipe atau aplikasi | Sebagian |
-| 13 | [Quant Trading](../02-prd-srs/13-quant-trading.md) | Kajian atau konsep | Tahap belajar |
-| 14 | [Prop Firm](../02-prd-srs/14-prop-firm.md) | Kajian atau konsep | Ditahan |
-| 15 | [Mesin Penjualan Produk Digital](../02-prd-srs/15-mesin-penjualan-produk-digital.md) | Kebutuhan siap, produk belum dibangun | Sebagian, sedang dikerjakan |
-| 16 | [SaaS GEO](../02-prd-srs/16-saas-geo.md) | Kebutuhan siap, produk belum dibangun | Sebagian |
-| 17 | [Payment Web3 B2B](../02-prd-srs/17-payment-web3-b2b.md) | Kajian atau konsep | Ditahan |
-| 18 | [NILO Agri Suite (FarmCloud, FarmRetail, Trade, Pay)](../02-prd-srs/18-nilo-agri-suite.md) | Kajian atau konsep | Belum |
+| 1 | [NILOTrace EUDR](../02-prd-srs/01-nilotrace-eudr.id.md) | Prototipe atau aplikasi | Sebagian |
+| 2 | [NILO Field Services](../02-prd-srs/02-nilo-field-services.id.md) | Blueprint atau mockup | Belum |
+| 3 | [NILO Monitor](../02-prd-srs/03-nilo-monitor.id.md) | Blueprint atau mockup | Belum |
+| 4 | [AI Life Assistant Orchestra](../02-prd-srs/04-ai-life-assistant-orchestra.id.md) | Prototipe atau aplikasi | Sebagian |
+| 5 | [Orchestrator AI-Native](../02-prd-srs/05-orchestrator-ai-native.id.md) | Kebutuhan siap, produk belum dibangun | Sebagian |
+| 6 | [Solo Orchestra](../02-prd-srs/06-solo-orchestra.id.md) | Blueprint atau mockup | Belum |
+| 7 | [LoopSampah](../02-prd-srs/07-loopsampah.id.md) | Kebutuhan siap, produk belum dibangun | Sebagian |
+| 8 | [FitTap (ERP gym)](../02-prd-srs/08-fittap-erp-gym.id.md) | Prototipe atau aplikasi | Sebagian |
+| 9 | [Olagon AI Gateway](../02-prd-srs/09-olagon-ai-gateway.id.md) | Kebutuhan siap, produk belum dibangun | Ditahan |
+| 10 | [Distributor e-Meterai](../02-prd-srs/10-distributor-e-meterai.id.md) | Kebutuhan siap, produk belum dibangun | Ditahan |
+| 11 | [Platform NILO Web2/Web3 (termasuk HERO)](../02-prd-srs/11-nilo-web2-web3.id.md) | Prototipe atau aplikasi | Sebagian, sedang dikerjakan |
+| 12 | [Kelola Homestay](../02-prd-srs/12-kelola-homestay.id.md) | Prototipe atau aplikasi | Sebagian |
+| 13 | [Quant Trading](../02-prd-srs/13-quant-trading.id.md) | Kajian atau konsep | Tahap belajar |
+| 14 | [Prop Firm](../02-prd-srs/14-prop-firm.id.md) | Kajian atau konsep | Ditahan |
+| 15 | [Mesin Penjualan Produk Digital](../02-prd-srs/15-mesin-penjualan-produk-digital.id.md) | Kebutuhan siap, produk belum dibangun | Sebagian, sedang dikerjakan |
+| 16 | [SaaS GEO](../02-prd-srs/16-saas-geo.id.md) | Kebutuhan siap, produk belum dibangun | Sebagian |
+| 17 | [Payment Web3 B2B](../02-prd-srs/17-payment-web3-b2b.id.md) | Kajian atau konsep | Ditahan |
+| 18 | [NILO Agri Suite (FarmCloud, FarmRetail, Trade, Pay)](../02-prd-srs/18-nilo-agri-suite.id.md) | Kajian atau konsep | Belum |
 
 ## Rincian
 
 ### 1. NILOTrace EUDR
 
-[Baca PRD dan SRS](../02-prd-srs/01-nilotrace-eudr.md)
+[Baca PRD dan SRS](../02-prd-srs/01-nilotrace-eudr.id.md)
 
 - **Apa:** Platform ketertelusuran yang membantu eksportir membuktikan asal lahan sesuai regulasi deforestasi Uni Eropa (EUDR).
 - **Terlaksana:** PRD dan SRS (126 kebutuhan fungsional, 23 skenario uji), mockup layar, dan formulir survei yang bisa dicoba.
@@ -53,7 +53,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 2. NILO Field Services
 
-[Baca PRD dan SRS](../02-prd-srs/02-nilo-field-services.md)
+[Baca PRD dan SRS](../02-prd-srs/02-nilo-field-services.id.md)
 
 - **Apa:** Jasa pemetaan lahan dengan surveyor lapangan dan pemeriksaan mutu data.
 - **Terlaksana:** Model layanan, dan mockup order kerja dengan data contoh.
@@ -66,7 +66,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 3. NILO Monitor
 
-[Baca PRD dan SRS](../02-prd-srs/03-nilo-monitor.md)
+[Baca PRD dan SRS](../02-prd-srs/03-nilo-monitor.id.md)
 
 - **Apa:** Langganan yang memantau plot terpetakan dari kemungkinan deforestasi.
 - **Terlaksana:** Model layanan, dan mockup pemeriksaan peringatan dengan data contoh.
@@ -79,7 +79,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 4. AI Life Assistant Orchestra
 
-[Baca PRD dan SRS](../02-prd-srs/04-ai-life-assistant-orchestra.md)
+[Baca PRD dan SRS](../02-prd-srs/04-ai-life-assistant-orchestra.id.md)
 
 - **Apa:** Asisten untuk rencana, kebiasaan, dan evaluasi diri berkala.
 - **Terlaksana:** SRS (86 kebutuhan fungsional, 21 skenario uji), prototipe web, dan uji otomatis yang tercatat lulus pada Desember 2026.
@@ -92,7 +92,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 5. Orchestrator AI-Native
 
-[Baca PRD dan SRS](../02-prd-srs/05-orchestrator-ai-native.md)
+[Baca PRD dan SRS](../02-prd-srs/05-orchestrator-ai-native.id.md)
 
 - **Apa:** Sistem internal agar tim kecil mengarahkan agen AI, dengan persetujuan manusia untuk tindakan berisiko.
 - **Terlaksana:** SRS (59 kebutuhan fungsional, 20 nonfungsional, 12 skenario uji) dan blueprint alur kerja.
@@ -105,7 +105,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 6. Solo Orchestra
 
-[Baca PRD dan SRS](../02-prd-srs/06-solo-orchestra.md)
+[Baca PRD dan SRS](../02-prd-srs/06-solo-orchestra.id.md)
 
 - **Apa:** Paket operasional berbantuan AI untuk pendiri tunggal dan agensi kecil.
 - **Terlaksana:** Blueprint produk dan desain halaman jual.
@@ -118,7 +118,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 7. LoopSampah
 
-[Baca PRD dan SRS](../02-prd-srs/07-loopsampah.md)
+[Baca PRD dan SRS](../02-prd-srs/07-loopsampah.id.md)
 
 - **Apa:** Bank sampah digital dan pasar limbah nonorganik.
 - **Terlaksana:** PRD, SRS (16 kebutuhan fungsional), dan Business Model Canvas.
@@ -131,7 +131,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 8. FitTap (ERP gym)
 
-[Baca PRD dan SRS](../02-prd-srs/08-fittap-erp-gym.md)
+[Baca PRD dan SRS](../02-prd-srs/08-fittap-erp-gym.id.md)
 
 - **Apa:** Keanggotaan, pembayaran, dan check-in kartu untuk gym kecil.
 - **Terlaksana:** SRS (18 kebutuhan fungsional) dan demo web.
@@ -144,7 +144,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 9. Olagon AI Gateway
 
-[Baca PRD dan SRS](../02-prd-srs/09-olagon-ai-gateway.md)
+[Baca PRD dan SRS](../02-prd-srs/09-olagon-ai-gateway.id.md)
 
 - **Apa:** Satu kunci API untuk beberapa model AI dengan kredit prabayar rupiah.
 - **Terlaksana:** Rancangan usaha dan kebutuhan (20 kebutuhan fungsional).
@@ -157,7 +157,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 10. Distributor e-Meterai
 
-[Baca PRD dan SRS](../02-prd-srs/10-distributor-e-meterai.md)
+[Baca PRD dan SRS](../02-prd-srs/10-distributor-e-meterai.id.md)
 
 - **Apa:** Portal pembelian dan pembubuhan meterai elektronik untuk dokumen digital.
 - **Terlaksana:** SRS (34 kebutuhan fungsional).
@@ -170,7 +170,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 11. Platform NILO Web2/Web3 (termasuk HERO)
 
-[Baca PRD dan SRS](../02-prd-srs/11-nilo-web2-web3.md)
+[Baca PRD dan SRS](../02-prd-srs/11-nilo-web2-web3.id.md)
 
 - **Apa:** Situs profil perusahaan yang menggabungkan web biasa dengan fitur Web3.
 - **Terlaksana:** SRS, prototipe interaktif, dan situs yang pernah tayang pada November 2026. Pengujian web dan pengembangan Web3 masih berjalan.
@@ -183,7 +183,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 12. Kelola Homestay
 
-[Baca PRD dan SRS](../02-prd-srs/12-kelola-homestay.md)
+[Baca PRD dan SRS](../02-prd-srs/12-kelola-homestay.id.md)
 
 - **Apa:** Reservasi, tamu, kamar, dan keuangan dalam satu halaman.
 - **Terlaksana:** Aplikasi web berjalan dengan data contoh, serta PRD dan SRS (20 kebutuhan).
@@ -196,7 +196,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 13. Quant Trading
 
-[Baca PRD dan SRS](../02-prd-srs/13-quant-trading.md)
+[Baca PRD dan SRS](../02-prd-srs/13-quant-trading.id.md)
 
 - **Apa:** Belajar trading berbasis aturan, dari data sampai backtest.
 - **Terlaksana:** Rencana belajar, catatan materi, dan latihan backtest.
@@ -209,7 +209,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 14. Prop Firm
 
-[Baca PRD dan SRS](../02-prd-srs/14-prop-firm.md)
+[Baca PRD dan SRS](../02-prd-srs/14-prop-firm.id.md)
 
 - **Apa:** Kajian usaha yang mendanai trader yang lulus evaluasi.
 - **Terlaksana:** Kajian awal serta draf pertama PRD dan SRS.
@@ -221,7 +221,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 15. Mesin Penjualan Produk Digital
 
-[Baca PRD dan SRS](../02-prd-srs/15-mesin-penjualan-produk-digital.md)
+[Baca PRD dan SRS](../02-prd-srs/15-mesin-penjualan-produk-digital.id.md)
 
 - **Apa:** Alur dari konten sampai pembayaran, lengkap dengan sasaran dan ukuran.
 - **Terlaksana:** SRS (43 kebutuhan fungsional), naskah penjualan, dan konten media sosial yang sudah tayang.
@@ -234,7 +234,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 16. SaaS GEO
 
-[Baca PRD dan SRS](../02-prd-srs/16-saas-geo.md)
+[Baca PRD dan SRS](../02-prd-srs/16-saas-geo.id.md)
 
 - **Apa:** Alat untuk memeriksa apakah asisten AI menyebut sebuah merek (Generative Engine Optimization).
 - **Terlaksana:** SRS (14 kebutuhan fungsional) dan panduan teknis.
@@ -247,7 +247,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 17. Payment Web3 B2B
 
-[Baca PRD dan SRS](../02-prd-srs/17-payment-web3-b2b.md)
+[Baca PRD dan SRS](../02-prd-srs/17-payment-web3-b2b.id.md)
 
 - **Apa:** Gagasan pembayaran antarbisnis memakai stablecoin.
 - **Terlaksana:** Konsep awal serta draf pertama PRD dan SRS.
@@ -259,7 +259,7 @@ Ini 18 inisiatif yang saya kerjakan di NILO sebagai Lead Project Manager. **Belu
 
 ### 18. NILO Agri Suite (FarmCloud, FarmRetail, Trade, Pay)
 
-[Baca PRD dan SRS](../02-prd-srs/18-nilo-agri-suite.md)
+[Baca PRD dan SRS](../02-prd-srs/18-nilo-agri-suite.id.md)
 
 - **Apa:** Gagasan rangkaian alat usaha tani dalam empat bagian.
 - **Terlaksana:** Konsep serta draf pertama PRD dan SRS.

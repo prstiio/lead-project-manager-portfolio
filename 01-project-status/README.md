@@ -40,7 +40,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 1. NILOTrace EUDR
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/01-nilotrace-eudr.md)
+[Read the PRD and SRS](../02-prd-srs/01-nilotrace-eudr.md)
 
 - **What it is:** Traceability platform that helps exporters prove land origin under the EU deforestation regulation (EUDR).
 - **Done:** PRD and SRS (126 functional requirements, 23 test scenarios), screen mockup, and a survey form that can be tried.
@@ -53,7 +53,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 2. NILO Field Services
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/02-nilo-field-services.md)
+[Read the PRD and SRS](../02-prd-srs/02-nilo-field-services.md)
 
 - **What it is:** Land mapping service with field surveyors and data quality checks.
 - **Done:** Service model, and a work-order mockup with sample data.
@@ -66,7 +66,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 3. NILO Monitor
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/03-nilo-monitor.md)
+[Read the PRD and SRS](../02-prd-srs/03-nilo-monitor.md)
 
 - **What it is:** Subscription that watches mapped plots for possible deforestation alerts.
 - **Done:** Service model, and an alert-review mockup with sample data.
@@ -79,7 +79,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 4. AI Life Assistant Orchestra
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/04-ai-life-assistant-orchestra.md)
+[Read the PRD and SRS](../02-prd-srs/04-ai-life-assistant-orchestra.md)
 
 - **What it is:** Assistant for planning, habits, and regular self-review.
 - **Done:** SRS (86 functional requirements, 21 test scenarios), a web prototype, and automated tests recorded as passing in December 2026.
@@ -92,7 +92,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 5. Orchestrator AI-Native
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/05-orchestrator-ai-native.md)
+[Read the PRD and SRS](../02-prd-srs/05-orchestrator-ai-native.md)
 
 - **What it is:** Internal system where a small team directs AI agents, with human approval for risky actions.
 - **Done:** SRS (59 functional requirements, 20 non-functional requirements, 12 test scenarios) and a workflow blueprint.
@@ -105,7 +105,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 6. Solo Orchestra
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/06-solo-orchestra.md)
+[Read the PRD and SRS](../02-prd-srs/06-solo-orchestra.md)
 
 - **What it is:** AI-assisted operations package for solo founders and small agencies.
 - **Done:** Product blueprint and a landing page design.
@@ -118,7 +118,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 7. LoopSampah
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/07-loopsampah.md)
+[Read the PRD and SRS](../02-prd-srs/07-loopsampah.md)
 
 - **What it is:** Digital waste bank and marketplace for non-organic waste.
 - **Done:** PRD, SRS (16 functional requirements), and Business Model Canvas.
@@ -131,7 +131,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 8. FitTap (gym ERP)
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/08-fittap-erp-gym.md)
+[Read the PRD and SRS](../02-prd-srs/08-fittap-erp-gym.md)
 
 - **What it is:** Membership, payment, and card check-in for small gyms.
 - **Done:** SRS (18 functional requirements) and a web demo.
@@ -144,7 +144,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 9. Olagon AI Gateway
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/09-olagon-ai-gateway.md)
+[Read the PRD and SRS](../02-prd-srs/09-olagon-ai-gateway.md)
 
 - **What it is:** One API key for several AI models with prepaid local-currency credit.
 - **Done:** Business design and requirements (20 functional requirements).
@@ -157,7 +157,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 10. e-Meterai distributor
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/10-distributor-e-meterai.md)
+[Read the PRD and SRS](../02-prd-srs/10-distributor-e-meterai.md)
 
 - **What it is:** Portal to buy and apply electronic stamps on digital documents.
 - **Done:** SRS (34 functional requirements).
@@ -170,7 +170,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 11. NILO Web2/Web3 platform (including HERO)
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/11-nilo-web2-web3.md)
+[Read the PRD and SRS](../02-prd-srs/11-nilo-web2-web3.md)
 
 - **What it is:** Company profile website that combines a normal website with Web3 features.
 - **Done:** SRS, an interactive prototype, and a website that went live in November 2026. Web testing and Web3 development are still in progress.
@@ -183,7 +183,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 12. Kelola Homestay
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/12-kelola-homestay.md)
+[Read the PRD and SRS](../02-prd-srs/12-kelola-homestay.md)
 
 - **What it is:** Reservations, guests, rooms, and finance in one page.
 - **Done:** Running web application with sample data, and a PRD and SRS (20 requirements).
@@ -196,7 +196,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 13. Quant Trading
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/13-quant-trading.md)
+[Read the PRD and SRS](../02-prd-srs/13-quant-trading.md)
 
 - **What it is:** Study of rule-based trading, from data to backtesting.
 - **Done:** Study plan, learning notes, and backtesting practice.
@@ -209,7 +209,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 14. Prop Firm
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/14-prop-firm.md)
+[Read the PRD and SRS](../02-prd-srs/14-prop-firm.md)
 
 - **What it is:** Study of a business that funds traders who pass an evaluation.
 - **Done:** Early study and a first PRD and SRS draft.
@@ -221,7 +221,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 15. Digital product sales engine
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/15-mesin-penjualan-produk-digital.md)
+[Read the PRD and SRS](../02-prd-srs/15-mesin-penjualan-produk-digital.md)
 
 - **What it is:** Workflow from content to payment, with targets and measurement.
 - **Done:** SRS (43 functional requirements), sales scripts, and social content that is already published.
@@ -234,7 +234,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 16. GEO SaaS
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/16-saas-geo.md)
+[Read the PRD and SRS](../02-prd-srs/16-saas-geo.md)
 
 - **What it is:** Tool to check whether AI assistants mention a brand (Generative Engine Optimization).
 - **Done:** SRS (14 functional requirements) and a technical guide.
@@ -247,7 +247,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 17. Web3 B2B payment
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/17-payment-web3-b2b.md)
+[Read the PRD and SRS](../02-prd-srs/17-payment-web3-b2b.md)
 
 - **What it is:** Idea for business payments using stablecoins.
 - **Done:** Early concept and a first PRD and SRS draft.
@@ -259,7 +259,7 @@ These are 18 initiatives I have worked on at NILO as Lead Project Manager. **Non
 
 ### 18. NILO Agri Suite (FarmCloud, FarmRetail, Trade, Pay)
 
-[Read the PRD and SRS (Indonesian)](../02-prd-srs/18-nilo-agri-suite.md)
+[Read the PRD and SRS](../02-prd-srs/18-nilo-agri-suite.md)
 
 - **What it is:** Idea for a set of farm business tools in four parts.
 - **Done:** Concept and a first PRD and SRS draft.
