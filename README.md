@@ -11,7 +11,7 @@ I co-founded NILO (CV Alur Kerja Semesta), an early-stage software house in Jemb
 | Section | What you will find |
 | --- | --- |
 | [1. Project status](01-project-status/README.md) | 18 projects: what is done, what is not, why, and the to-do list |
-| [2. PRD and SRS](02-prd-srs/README.md) | One document per project (Indonesian, with an English summary line) |
+| [2. PRD and SRS](02-prd-srs/README.md) | One document per project, in English and Indonesian |
 | [3. My repositories](03-repositories/README.md) | What each public repository is for |
 
 **Short on time?** Read the [homestay document](02-prd-srs/12-kelola-homestay.md), then the four case studies below.
@@ -81,7 +81,7 @@ I compared my work with 14 tasks expected of a Lead Project Manager: 4 done, 7 p
 - **Why:** notes in books and chats cause double bookings and missed payments.
 - **How:** I turned daily work into rules, such as rejecting overlapping dates.
 - **Result:** a running web application with sample data. No homestay uses it yet.
-- **Read the document:** [full PRD and SRS (Indonesian)](02-prd-srs/12-kelola-homestay.md)
+- **Read the document:** [full PRD and SRS](02-prd-srs/12-kelola-homestay.md)
 
 ## Beyond projects
 

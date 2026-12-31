@@ -11,10 +11,10 @@ Saya salah satu pendiri NILO (CV Alur Kerja Semesta), software house rintisan di
 | Bagian | Isi |
 | --- | --- |
 | [1. Status project](01-project-status/README.id.md) | 18 project: yang terlaksana, yang belum, alasannya, dan to-do |
-| [2. PRD dan SRS](02-prd-srs/README.md) | Satu dokumen untuk setiap project |
+| [2. PRD dan SRS](02-prd-srs/README.id.md) | Satu dokumen untuk setiap project |
 | [3. Repositori saya](03-repositories/README.id.md) | Kegunaan setiap repositori publik |
 
-**Punya sedikit waktu?** Baca [dokumen Kelola Homestay](02-prd-srs/12-kelola-homestay.md) lebih dulu.
+**Punya sedikit waktu?** Baca [dokumen Kelola Homestay](02-prd-srs/12-kelola-homestay.id.md) lebih dulu.
 
 ## Hasil
 
@@ -41,9 +41,9 @@ Bukti tiap tugas dan empat studi kasus ada di [versi bahasa Inggris](README.md).
 
 ## Contoh dokumen
 
-- [Kelola Homestay](02-prd-srs/12-kelola-homestay.md)
-- [NILOTrace EUDR](02-prd-srs/01-nilotrace-eudr.md)
-- [Orchestrator AI-Native](02-prd-srs/05-orchestrator-ai-native.md)
+- [Kelola Homestay](02-prd-srs/12-kelola-homestay.id.md)
+- [NILOTrace EUDR](02-prd-srs/01-nilotrace-eudr.id.md)
+- [Orchestrator AI-Native](02-prd-srs/05-orchestrator-ai-native.id.md)
 
 ## Pelajaran
 
